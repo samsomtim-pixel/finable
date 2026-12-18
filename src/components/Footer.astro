@@ -19,7 +19,7 @@ const footerStyle = 'border-top:1px solid var(--line)' + (marginTop ? `;margin-t
     </div>
     {lang === 'en' ? (
       <div class="ft-links" style="display:flex;align-items:center;gap:26px;font-size:15px;color:var(--body)">
-        <span class="ft-group"><a href="/en/how-it-works" class="ft-link">How Finable works</a><a href="/en/finance-team" class="ft-link">Finance team</a><a href="/en/about" class="ft-link">About</a></span>
+        <span class="ft-group"><a href="/en/how-it-works" class="ft-link">How Finable works</a><a href="/en/finance-team" class="ft-link">Finance team</a><a href="/en/finance-outsourcing" class="ft-link">Finance outsourcing</a><a href="/en/about" class="ft-link">About</a></span>
         <span class="ft-group"><a href="/en/estimate" class="ft-link">Get an estimate</a><a href="/en/finance-hire" class="ft-link">Hiring for finance?</a><a href="/en/book-a-call" class="ft-link">Book a call</a></span>
         <span class="ft-group"><a href="/en/finance-for-scaleups" class="ft-link">Growing businesses</a><a href="/en/privacy" class="ft-link">Privacy &amp; cookies</a><a href="/algemene-voorwaarden" hreflang="nl" class="ft-link">Terms (in Dutch)</a></span>
         <LanguageSwitch />
@@ -39,6 +39,7 @@ const footerStyle = 'border-top:1px solid var(--line)' + (marginTop ? `;margin-t
 </footer>
 
 <style is:global>
+  .ft-links{flex-wrap:wrap}
   .ft-link{color:var(--body)}
   .ft-link:hover{color:var(--terracotta)}
   .ft-group{display:inline-flex;align-items:center;gap:26px}

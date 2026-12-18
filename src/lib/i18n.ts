@@ -13,6 +13,8 @@ export const PAGE_MAP: { nl: string; en: string }[] = [
   { nl: '/voor-boekhouders', en: '/en/for-accounting-firms' },
   { nl: '/privacy', en: '/en/privacy' },
   { nl: '/finance-hire', en: '/en/finance-hire' },
+  { nl: '/finance-uitbesteden', en: '/en/finance-outsourcing' },
+  { nl: '/kennis/finance-afdeling-inrichten', en: '/en/insights/build-finance-function' },
   { nl: '/cases/the-good-roll', en: '/en/cases/the-good-roll' },
 ];
 

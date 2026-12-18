@@ -76,6 +76,10 @@ const articleSchema = article
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CookieYes is loaded by GTM. Set the route language before its tag runs. -->
+  <script define:vars={{ lang }}>
+    window.ckySettings = { ...window.ckySettings, documentLang: lang };
+  </script>
   <!-- Google Tag Manager -->
   <script is:inline>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

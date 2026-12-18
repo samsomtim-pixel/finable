@@ -1,0 +1,397 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Button from '../../../components/Button.astro';
+
+const headline = 'How to build a finance function for a growing company';
+const author = 'Tim Samsom';
+const published = '2026-12-18';
+const sections = [
+  { id: 'five-columns', label: 'The five columns' },
+  { id: 'worksheet', label: 'The worksheet' },
+  { id: 'work-by-cadence', label: 'Work to map' },
+  { id: 'month-end-close', label: 'Define a completed close' },
+  { id: 'review-and-approval', label: 'Review and approval' },
+  { id: 'next-step', label: 'Decide what to change' },
+];
+
+const columns = [
+  { label: 'Work', prompt: 'Name a task with a clear output, such as preparing the supplier payment batch.' },
+  { label: 'Owner', prompt: 'Assign one person to complete the task. Record their cover in your handover notes.' },
+  { label: 'Cadence', prompt: 'Agree when the work starts, when it is due and which step depends on it.' },
+  { label: 'System', prompt: 'Record where the inputs come from, where the work happens and where the evidence is kept.' },
+  { label: 'Reviewer', prompt: 'Name the person who checks the work and agree what evidence they need.' },
+];
+
+const examples = [
+  ['Prepare the supplier payment batch', 'Finance coordinator', 'Tuesday by 12:00', 'Invoice workflow and bank portal', 'Authorised director checks and releases the batch'],
+  ['Reconcile bank balances to the ledger', 'Bookkeeper', 'Working day 3 after month-end', 'Bank feed and accounting system', 'Financial controller checks unresolved differences'],
+  ['Prepare the monthly management report', 'Financial controller', 'Working day 8 after month-end', 'Ledger, budget and reporting workbook', 'Finance lead reviews commentary and proposed actions'],
+];
+
+const cadences = [
+  { title: 'Daily or weekly', work: 'Process purchase invoices, send sales invoices, match bank transactions, follow up on receivables and prepare payment batches.' },
+  { title: 'Monthly', work: 'Reconcile balance-sheet accounts, confirm the timing of revenue and costs, review the results and update the cash forecast.' },
+  { title: 'Quarterly', work: 'Refresh assumptions in the forecast, review aged balances and prepare the numbers for management or board discussions.' },
+  { title: 'Annually', work: 'Prepare year-end schedules for your accountant, agree the next budget and review system access and payment permissions.' },
+];
+---
+<Layout
+  title="How to Build a Finance Function | Finable"
+  description="Set up finance for a growing company with a five-column worksheet for work, owner, cadence, system and reviewer. Includes month-end close and approval examples."
+  breadcrumbs={[{ name: 'Finable', path: '/en' }, { name: 'Build a finance function' }]}
+  article={{ headline, author, datePublished: published }}
+>
+  <Header />
+  <main>
+    <div class="hero-navy guide-hero">
+      <div class="wrap guide-hero-inner">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="/en">Finable</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Build a finance function</span>
+        </nav>
+        <h1>{headline}</h1>
+        <p>List the recurring work and give each task an owner, a deadline, a system and a reviewer. Use the worksheet to find the gaps before deciding who to hire or what to delegate.</p>
+        <div class="byline">
+          <span><a href="/en/about">{author}</a>, founder of Finable</span>
+          <time datetime={published}>18 December 2026</time>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap guide-grid">
+      <nav class="guide-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>{sections.map(({ id, label }) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+
+      <article class="guide-article" aria-label={headline}>
+        <section id="five-columns">
+          <h2>Start by mapping the work</h2>
+          <p>For a startup or scale-up, a job title rarely tells you who chases an overdue invoice, reconciles the bank or explains why margin fell. Write those tasks down first. Use one row per task, then work through these five questions.</p>
+          <dl class="guide-definitions">
+            {columns.map(({ label, prompt }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{prompt}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>Review the list with the people who do the work. Ask what would still get done if your busiest finance colleague were away for two weeks. Tasks that stop tell you where to add cover, document a handover or change who owns the work.</p>
+        </section>
+
+        <section id="worksheet">
+          <h2>Finance ownership worksheet</h2>
+          <p>Use the three illustrative rows as a starting point. Add two of your own tasks below, or copy the five column headings into a spreadsheet for the rest of the team. Entries stay on this page until you reload or leave.</p>
+          <p class="scroll-hint" id="worksheet-scroll-hint">Scroll across the worksheet to see all five columns.</p>
+          <div class="worksheet-scroll" role="region" aria-label="Finance worksheet" aria-describedby="worksheet-scroll-hint" tabindex="0">
+            <table>
+              <caption>Examples and editable rows for mapping finance work</caption>
+              <thead>
+                <tr>{columns.map(({ label }) => <th scope="col">{label}</th>)}</tr>
+              </thead>
+              <tbody>
+                {examples.map(([work, owner, cadence, system, reviewer]) => (
+                  <tr>
+                    <th scope="row">{work}</th>
+                    <td>{owner}</td>
+                    <td>{cadence}</td>
+                    <td>{system}</td>
+                    <td>{reviewer}</td>
+                  </tr>
+                ))}
+                {[1, 2].map((row) => (
+                  <tr class="worksheet-entry">
+                    {columns.map(({ label }) => (
+                      <td><input type="text" aria-label={`Entry ${row}: ${label}`} placeholder={label} autocomplete="off" /></td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="work-by-cadence">
+          <h2>What work goes in the worksheet?</h2>
+          <p>Start with the tasks below and adjust the cadence to your business, reporting needs and external deadlines. Add a row whenever a task has a different owner, output or review step.</p>
+          <dl class="guide-definitions">
+            {cadences.map(({ title, work }) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>{work}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>Extra entities, stock or project-based billing add work even when headcount is steady. For example, a second entity introduces intercompany balances to reconcile. Record each handover between systems and name who checks that the numbers still match. See <a href="/en/finance-for-scaleups">finance support for growing companies</a> for ways to add capacity as the work changes.</p>
+        </section>
+
+        <section id="month-end-close">
+          <h2>Agree when the month is closed</h2>
+          <p>Agree a definition of done before you set a deadline. For example, a closed month has reconciled balance-sheet accounts, costs and revenue in the right period, and reviewed results with explanations for material variances. It also has a rule for how the period is locked and who can approve late adjustments.</p>
+          <p>Work backwards from the day management needs the report. Give invoice cut-off, reconciliations, review and delivery their own rows. This makes it easier to find the step delaying reporting and to hand that step over with clear expectations.</p>
+        </section>
+
+        <section id="review-and-approval">
+          <h2>Separate preparation, review and approval</h2>
+          <p>A finance owner can prepare a payment batch. A separate authorised person checks the payee and amount before releasing the payments. Apply the same principle to supplier details and bank reconciliations. Record who verifies bank-detail changes, who checks unmatched transactions and where their approval is captured.</p>
+          <p>In a small team, use a second reviewer for high-risk steps, such as supplier bank changes and payment release. Give each person the system access their role requires and review access when responsibilities change.</p>
+        </section>
+
+        <section id="next-step">
+          <h2>Use the gaps to decide what to change</h2>
+          <p>Look for tasks without an owner, recurring deadlines that slip, reviews performed by the preparer and handovers that depend on one person. Fix the gaps that affect payments, cash visibility or management decisions first.</p>
+          <p>Map which tasks can be handed over with an agreed process and which need company judgement. Payment authority, commercial decisions and approval of budgets can stay with your team while a partner prepares the work. See <a href="/en/finance-outsourcing">which finance tasks you can outsource</a> or <a href="/en/finance-hire">compare hiring a controller with using an external finance team</a>.</p>
+
+          <div class="guide-cta" data-cta-location="article_close">
+            <p>Want to map the finance work you need covered?</p>
+            <Button href="/en/book-a-call">Book a call &rarr;</Button>
+          </div>
+
+          <p class="source-note">Adapted from <a href="/kennis/finance-afdeling-inrichten" hreflang="nl">the original Dutch guide by Tim Samsom</a>, first published <time datetime="2026-09-22">22 September 2026</time>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .guide-hero {
+    background: var(--navy);
+  }
+
+  .guide-hero-inner {
+    padding-block: 42px 58px;
+  }
+
+  .crumb, .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    color: var(--on-dark-secondary);
+    font-size: 14px;
+  }
+
+  .crumb {
+    margin-bottom: 24px;
+  }
+
+  .guide-hero h1 {
+    max-width: 760px;
+    font-size: clamp(32px, 4.5vw, 56px);
+    text-wrap: balance;
+  }
+
+  .guide-hero p {
+    max-width: 680px;
+    margin-top: 20px;
+    color: var(--on-dark-secondary);
+    font-size: clamp(16px, 1.8vw, 19px);
+    text-wrap: pretty;
+  }
+
+  .crumb a, .byline a {
+    color: var(--warm-white);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .byline {
+    margin-top: 24px;
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 64px);
+    padding-block: 48px 80px;
+    align-items: start;
+  }
+
+  .guide-toc {
+    position: sticky;
+    top: 24px;
+    padding: 18px;
+    background: var(--section);
+    font-size: 14px;
+  }
+
+  .guide-toc p {
+    font-weight: 600;
+  }
+
+  .guide-toc ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+
+  .guide-toc a {
+    display: block;
+    padding-block: 5px;
+  }
+
+  .guide-article {
+    min-width: 0;
+  }
+
+  .guide-article section + section {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  .guide-article h2 {
+    margin-bottom: 16px;
+    font-size: clamp(24px, 2.8vw, 34px);
+    text-wrap: balance;
+  }
+
+  .guide-article p {
+    max-width: 70ch;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .guide-article p + p {
+    margin-top: 14px;
+  }
+
+  .guide-article p a, .guide-toc a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .guide-definitions {
+    max-width: 720px;
+    border-top: 1px solid var(--line);
+    margin-block: 20px;
+  }
+
+  .guide-definitions div {
+    display: grid;
+    grid-template-columns: minmax(104px, 0.2fr) minmax(0, 1fr);
+    gap: 8px 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .guide-definitions dt {
+    font-weight: 600;
+  }
+
+  .guide-definitions dd {
+    color: var(--body);
+  }
+
+  .scroll-hint {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .worksheet-scroll {
+    max-width: 100%;
+    margin-top: 8px;
+    overflow-x: auto;
+  }
+
+  .worksheet-scroll:focus-visible, .worksheet-scroll input:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: -2px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    border: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  caption {
+    padding-block: 10px;
+    color: var(--body);
+    text-align: left;
+  }
+
+  th, td {
+    padding: 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--section);
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  td {
+    color: var(--body);
+  }
+
+  .worksheet-entry td {
+    padding: 7px;
+  }
+
+  .worksheet-entry input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--navy);
+    font: inherit;
+  }
+
+  .worksheet-entry input::placeholder {
+    color: var(--body);
+    opacity: 1;
+  }
+
+  .guide-cta {
+    max-width: 720px;
+    margin-block: 28px 20px;
+    padding: 24px;
+    background: var(--navy);
+  }
+
+  .guide-cta p {
+    margin-bottom: 12px;
+    color: var(--warm-white);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+  }
+
+  .source-note {
+    font-size: 14px;
+  }
+
+  @media (max-width: 1023px) {
+    .guide-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .guide-toc {
+      position: static;
+    }
+
+    .guide-toc a {
+      padding-block: 8px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .guide-definitions div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

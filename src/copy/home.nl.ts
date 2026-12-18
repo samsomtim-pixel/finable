@@ -20,15 +20,15 @@ export const bronnen = [
 export const nl: HomeCopy = {
   meta: {
     title: 'Finable | Finance-as-a-Service voor groeiende bedrijven',
-    description: 'Finable is je externe finance-team voor dagelijkse finance, maandafsluiting, controlling en rapportage. Een vast team voor één vaste maandprijs.',
+    description: 'Een extern finance-team voor groeiende bedrijven in Nederland. Financiële administratie, maandafsluiting, controlling en rapportage voor een vaste maandprijs.',
   },
   hero: {
-    eyebrowA: 'Outsourced that feels like ',
+    eyebrowA: 'Outsourced finance that feels ',
     eyebrowB: 'in-house.',
     h1a: 'Wij runnen je finance.',
     h1b: 'Elke maand.',
-    sub: 'Van financiële administratie en maandafsluiting tot controlling en managementrapportage. Één team met verschillende expertises, zonder dat je al die rollen zelf hoeft op te bouwen.',
-    start: 'Begin met \u00e9\u00e9n onderdeel, versterk je bestaande team of laat ons je dagelijkse finance breder verzorgen.',
+    sub: 'Voor groeiende bedrijven in Nederland verzorgen we de financiële administratie, maandafsluiting, controlling en managementrapportage. Met één Nederlands aanspreekpunt en een vaste maandprijs.',
+    start: 'Draag één onderdeel over, versterk je bestaande team of laat ons je dagelijkse finance verzorgen.',
     cta: { href: '/gesprek', label: 'Plan een gesprek' },
     secondary: { href: '/hoe-het-werkt', label: 'Bekijk hoe Finable werkt' },
     imgAlt: 'Overleg via videobellen, met een spreadsheet op het scherm',
@@ -90,7 +90,7 @@ export const nl: HomeCopy = {
     aside: 'Een samenwerking die met je meegroeit.',
     items: [
       { label: 'Vast team', p: 'Een vaste bezetting die je organisatie leert kennen.' },
-      { label: 'Vast aanspreekpunt', p: 'Eén persoon die de samenwerking kent en met je bespreekt wat er speelt.' },
+      { label: 'Vast aanspreekpunt', p: 'Eén persoon in Nederland die je bedrijf kent en met je bespreekt wat er in de cijfers opvalt.' },
       { label: 'Controle in het proces', p: 'Inhoudelijke controles en reviews horen bij het vaste werkproces.' },
       { label: 'Vaste maandprijs', p: 'Vooraf duidelijk wat we overnemen en wat het kost.' },
     ],

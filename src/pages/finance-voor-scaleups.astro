@@ -24,10 +24,10 @@ const volgorde = [
 ];
 
 const model = [
-  { n: '01', h: 'Dagelijkse finance', p: 'Administratie, facturen, bank, debiteuren en crediteuren.' },
-  { n: '02', h: 'Maandafsluiting', p: 'Reconciliaties, controles en een voorspelbaar afsluitproces.' },
-  { n: '03', h: 'Financial control', p: 'Financiële kwaliteit, afwijkingen, marges en cashflow.' },
-  { n: '04', h: 'Rapportage & inzicht', p: 'Managementinformatie, KPI’s en forecasting waar passend.' },
+  { n: '01', h: 'Dagelijkse finance', p: 'Verwerkte facturen, bijgewerkte bankmutaties en een overzicht van openstaande posten.' },
+  { n: '02', h: 'Maandafsluiting', p: 'Een afgesproken afsluitkalender, balansaansluitingen en een overzicht van punten die nog aandacht vragen.' },
+  { n: '03', h: 'Financial control', p: 'Toelichting op afwijkingen in kosten, marges en cashflow.' },
+  { n: '04', h: 'Rapportage & inzicht', p: 'Een managementrapportage met cijfers en toelichting voor het gesprek met je team.' },
 ];
 
 const waarom = [
@@ -39,10 +39,10 @@ const waarom = [
 ];
 
 const doelgroepen = [
-  { h: 'SaaS & AI', p: 'Snelle groei, terugkerende omzet, investeerders en behoefte aan financiële stuurinformatie.' },
+  { h: 'SaaS & AI', p: 'Terugkerende omzet, steeds meer transacties en investeerders die actuele cijfers nodig hebben.' },
   { h: 'Fintech', p: 'Toenemende complexiteit, controles en rapportagebehoeften.' },
-  { h: 'E-commerce & D2C', p: 'Transacties, verkoopkanalen, marges en cashflow.' },
-  { h: 'Zakelijke dienstverlening', p: 'Groeiende teams, projecten en behoefte aan betrouwbare managementinformatie.' },
+  { h: 'E-commerce & D2C', p: 'Meer verkoopkanalen, uitbetalingen die op de administratie moeten aansluiten en inzicht in marges.' },
+  { h: 'Bureaus & zakelijke dienstverlening', p: 'Meer projectfacturen, openstaande posten en vragen over de marge per project.' },
 ];
 
 /** Koopaanleidingen als herkenbare situatie in plaats van een label: de bezoeker moet zichzelf
@@ -71,7 +71,7 @@ const caseKolommen = [
 
 const faq = [
   { q: 'Is Finable een vervanging voor onze boekhouder?', a: 'Dat kan, maar het hoeft niet. We kijken eerst wat er nu goed werkt. Soms neemt Finable de administratie over, soms werken we naast je boekhouder of accountant. Vóór de start spreken we af welke werkzaamheden bij welke partij liggen.' },
-  { q: 'Hebben we een eigen CFO nodig?', a: 'Dat is een andere vraag dan deze pagina beantwoordt. Finable verzorgt de uitvoering, de afsluiting, de controle en de rapportage. Strategische keuzes, budgetbesluiten en de financiële koers blijven bij jullie, eventueel samen met een eigen of fractional CFO. Finable neemt die rol niet over.' },
+  { q: 'Wat blijft bij onze CFO of finance manager?', a: 'Je CFO of finance manager houdt de regie over budgetten en financiële keuzes. Je team bepaalt wie betalingen goedkeurt. Finable verzorgt het afgesproken werk en levert de cijfers en toelichting voor die beslissingen.' },
   { q: 'Wie voert het werk uit?', a: 'Je hebt één vast aanspreekpunt in Nederland. Het uitvoerende team werkt vanuit India, met een vaste bezetting die je bedrijf, processen en systemen leert kennen. Inhoudelijke controles en reviews horen bij het vaste werkproces.' },
   { q: 'Wat kost Finable?', a: 'Eén vaste maandprijs, gebaseerd op de werkzaamheden die Finable overneemt, het volume en de complexiteit van je finance. Die spreken we vooraf af. Er is geen standaardpakket en geen prijs op basis van omzet.' },
   { q: 'Kunnen we klein beginnen?', a: 'Ja. Veel samenwerkingen starten met een afgebakend deel, zoals de dagelijkse administratie, en breiden uit als het goed werkt. De verdeling kan later worden aangepast wanneer de organisatie of de behoefte verandert.' },
@@ -79,7 +79,7 @@ const faq = [
 ---
 <Layout
   title="Finance voor scale-ups en groeiende bedrijven | Finable"
-  description="Groeit je bedrijf sneller dan je finance-organisatie? Finable runt je dagelijkse finance, maandafsluiting, controlling en rapportage, met één vast aanspreekpunt."
+  description="Extra financecapaciteit voor scale-ups. Finable verzorgt administratie, maandafsluiting, controlling en rapportage naast je boekhouder, controller of CFO."
   breadcrumbs={[{ name: 'Finable', path: '/' }, { name: 'Finance voor scale-ups' }]}
 >
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
@@ -92,8 +92,8 @@ const faq = [
       <div>
         <div class="lbl" style="margin-bottom:24px">Finance voor scale-ups</div>
         <h1 style="font-size:clamp(38px,4.8vw,62px);line-height:1.05;margin-bottom:26px;text-wrap:balance">Je bedrijf groeit. <span class="em">Je finance moet meegroeien.</span></h1>
-        <p style="font-size:clamp(17px,1.7vw,19px);line-height:1.6;color:var(--on-dark-secondary);max-width:560px;margin-bottom:14px;text-wrap:pretty">Meer klanten, meer transacties, meer complexiteit. Maar je finance is vaak nog ingericht zoals toen je begon.</p>
-        <p style="font-size:16px;line-height:1.65;color:var(--on-dark-tertiary);max-width:560px;text-wrap:pretty">Finable organiseert en runt je finance-functie: van dagelijkse administratie en maandafsluiting tot controlling en rapportage. E&eacute;n vast aanspreekpunt en een gespecialiseerd team, in plaats van losse finance-rollen die je zelf moet werven en aansturen.</p>
+        <p style="font-size:clamp(17px,1.7vw,19px);line-height:1.6;color:var(--on-dark-secondary);max-width:560px;margin-bottom:14px;text-wrap:pretty">Je boekhouder houdt de administratie bij. Door meer transacties, een tweede entiteit of vragen van investeerders heb je ook een vaste maandafsluiting en actuele managementcijfers nodig.</p>
+        <p style="font-size:16px;line-height:1.65;color:var(--on-dark-tertiary);max-width:560px;text-wrap:pretty">Finable neemt afgesproken werk over, van dagelijkse administratie tot afsluiting, controlling en rapportage. We werken waar nodig naast je boekhouder, controller of CFO, met &eacute;&eacute;n vast aanspreekpunt in Nederland.</p>
         <div class="sc-ctas" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px">
           <Button href="/gesprek">Plan een gesprek &rarr;</Button>
           <a href="/hoe-het-werkt" class="sc-on-dark" style="font-weight:600;font-size:16px;color:var(--white)">Zo werkt Finable &rarr;</a>
@@ -170,7 +170,7 @@ const faq = [
       </div>
       <div class="om-slot">
         <p class="om-claim">E&eacute;n samenhangende finance-functie. <span style="color:var(--terracotta)">Niet vier losse leveranciers.</span></p>
-        <a href="/aanpak" style="font-weight:600;font-size:16px;color:var(--terracotta)">Bekijk hoe het team is opgebouwd &rarr;</a>
+        <a href="/finance-uitbesteden" style="font-weight:600;font-size:16px;color:var(--terracotta)">Bekijk welke financewerkzaamheden je kunt uitbesteden &rarr;</a>
       </div>
     </div>
   </section>

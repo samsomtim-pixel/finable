@@ -27,26 +27,26 @@ const signalen: { t: string; d: string; hire?: boolean }[] = [
   { t: 'Je hebt meer nodig, maar nog geen afdeling', d: 'Meer capaciteit en meer expertise dan nu, zonder meteen een compleet intern finance-team op te bouwen.' },
 ];
 
-/** De vier lagen. Voorbeelden komen één op één uit de bestaande flow op /aanpak en /hoe-het-werkt. */
+/** De vier werkstromen, met voorbeelden uit /aanpak en /hoe-het-werkt. */
 const lagen = [
   {
     n: '01', t: 'Dagelijkse finance',
-    d: 'De financiële administratie: het werk dat elke week doorgaat en dat vastloopt zodra er één persoon uitvalt.',
+    d: 'Een bijgewerkte administratie en een overzicht van openstaande klantfacturen.',
     items: ['Facturen verwerken', 'Bank verwerken', 'Debiteuren en betalingen', 'Payroll'],
   },
   {
     n: '02', t: 'Maandafsluiting',
-    d: 'De stap die het vaakst blijft liggen als de dagelijkse finance al alle tijd opeet.',
+    d: 'Een maanddossier met aansluitingen, controles en openstaande punten.',
     items: ['Aansluitingen', 'Btw', 'Maanddossier', 'Controles'],
   },
   {
     n: '03', t: 'Controlling',
-    d: 'Niet alleen kloppende cijfers, maar de vraag wat ze betekenen.',
+    d: 'Een overzicht van afwijkingen van het budget, met uitleg over wat ze veroorzaakt.',
     items: ['Marge', 'Cash en werkkapitaal', 'Afwijkingen verklaren', 'Budget versus realisatie'],
   },
   {
     n: '04', t: 'Rapportage & inzicht',
-    d: 'De cijfers op tijd, met duiding, klaar voor het gesprek met directie of stakeholders.',
+    d: 'Een managementrapportage met de belangrijkste cijfers en punten om te bespreken.',
     items: ['Managementrapportage', 'Duiding bij de cijfers', 'Stakeholders', 'Periodiek bespreken'],
   },
 ];
@@ -66,7 +66,7 @@ const niveaus = [
   {
     k: 'Besluitvorming & formele verantwoordelijkheid',
     t: 'Blijft bij jou',
-    d: 'Beslissingen over prijzen, investeringen en personeel blijven bij het management, net als de verantwoordelijkheden die bij het bestuur horen.',
+    d: 'Je houdt de goedkeuring van betalingen en beslissingen over budget, investeringen en personeel. De formele verantwoordelijkheden blijven bij je bestuur.',
   },
 ];
 
@@ -108,8 +108,8 @@ const modellen = [
 /** De vier stappen van /hoe-het-werkt, hier commercieel samengevat. Geen nieuw onboardingproces. */
 const stappen = [
   { n: '1', t: 'We beginnen met een scan', d: 'We brengen in kaart wat er al staat: welk werk wordt gedaan, wie waarvoor verantwoordelijk is en waar capaciteit of expertise ontbreekt.' },
-  { n: '2', t: 'Samen bepalen we de scope', d: 'Wat goed werkt, laten we staan. We spreken af welke werkzaamheden Finable overneemt en welke bij jou blijven.' },
-  { n: '3', t: 'We richten de samenwerking in', d: 'Werkafspraken, toegang en systemen worden geregeld en het afgesproken werk wordt gecontroleerd overgedragen.' },
+  { n: '2', t: 'Samen verdelen we het werk', d: 'Je kunt met één onderdeel beginnen, bijvoorbeeld de maandafsluiting. We spreken af wie uitvoert, wie controleert en wie goedkeurt.' },
+  { n: '3', t: 'We dragen het werk over', d: 'We leggen vast wie welke toegang nodig heeft en doorlopen samen de afgesproken werkzaamheden in je bestaande systemen.' },
   { n: '4', t: 'Daarna elke maand', d: 'Uitvoeren, afsluiten, controleren, rapporteren en bespreken. Een vaste cyclus in plaats van losse werkzaamheden.' },
 ];
 
@@ -166,9 +166,8 @@ const faq = [
 ];
 ---
 <Layout
-  title="Financiële administratie uitbesteden | Finable"
-  description="Je financiële administratie uitbesteden is vaak de eerste stap. Finable runt ook je maandafsluiting, controlling en rapportage. Één team, één vaste maandprijs."
-  hreflang={false}
+  title="Finance en financiële administratie uitbesteden · Finable"
+  description="Besteed je financiële administratie, maandafsluiting, controlling en rapportage uit. Eén vast team en een maandprijs op basis van het afgesproken werk."
   breadcrumbs={[{ name: 'Finable', path: '/' }, { name: 'Finance uitbesteden' }]}
 >
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
@@ -182,7 +181,7 @@ const faq = [
         <div>
           <div class="lbl" style="margin-bottom:26px">Finance uitbesteden</div>
           <h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.06;margin-bottom:26px">Je finance uitbesteden <span class="em">zonder de controle uit handen te geven.</span></h1>
-          <p style="font-size:clamp(17px,1.7vw,20px);color:rgba(255,255,255,.78);max-width:520px;text-wrap:pretty">Finable runt je dagelijkse finance, maandafsluiting, controlling en rapportage. Eén vast team, één aanspreekpunt en één vaste maandprijs.</p>
+          <p style="font-size:clamp(17px,1.7vw,20px);color:rgba(255,255,255,.78);max-width:520px;text-wrap:pretty">Besteed je financiële administratie, maandafsluiting, controlling en managementrapportage uit aan één vast team. Begin met één onderdeel, met een Nederlands aanspreekpunt en een vaste maandprijs voor het afgesproken werk.</p>
           <div class="fu-cta" data-cta-location="hero">
             <Button href="/gesprek">Plan een gesprek &rarr;</Button>
             <a href="/indicatie" class="on-dark-link fu-cta-alt">Vraag je indicatie aan &rarr;</a>
@@ -240,7 +239,7 @@ const faq = [
       <div style="max-width:660px;margin-bottom:48px">
         <div class="lbl" style="margin-bottom:18px">Wat kun je uitbesteden?</div>
         <h2 class="fu-h2" style="font-size:clamp(26px,3.4vw,42px);color:var(--white);line-height:1.1;margin-bottom:18px">Welke financewerkzaamheden kun je uitbesteden?</h2>
-        <p style="font-size:clamp(16px,1.35vw,18px);color:var(--on-dark-secondary);text-wrap:pretty">Je financiële administratie uitbesteden is vaak de eerste stap. Daarboven liggen de maandafsluiting, de controle op de cijfers, de controlling en de rapportage. Het zijn vier lagen, en je kiest zelf welke je bij Finable neerlegt.</p>
+        <p style="font-size:clamp(16px,1.35vw,18px);color:var(--on-dark-secondary);text-wrap:pretty">Begin bij het werk waar je hulp bij nodig hebt. Hieronder zie je per onderdeel wat we kunnen opleveren.</p>
       </div>
       <div class="fu-lagen">
         {lagen.map((l) => (
@@ -267,9 +266,9 @@ const faq = [
     <div class="fu-head">
       <div>
         <div class="lbl" style="margin-bottom:18px">Controle</div>
-        <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Uitbesteden betekent niet dat je afstand neemt van je cijfers.</h2>
+        <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wie doet het werk en wie houdt de eindcontrole?</h2>
       </div>
-      <p class="fu-head-p">De grootste zorg bij uitbesteden is controleverlies. Daarom scheiden we drie dingen die vaak op één hoop gaan.</p>
+      <p class="fu-head-p">Voor de overdracht leggen we samen vast wie het werk uitvoert, wie de cijfers controleert en welke beslissingen bij jou liggen.</p>
     </div>
     <div class="fu-niv">
       {niveaus.map((n) => (
@@ -405,7 +404,7 @@ const faq = [
           <div class="lbl" style="margin-bottom:18px">Prijs</div>
           <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wat kost finance uitbesteden?</h2>
         </div>
-        <p class="fu-head-p">Er is geen standaardpakket en geen prijs op basis van omzet. Eerst bepalen we de scope, daarna volgt een vaste maandprijs.</p>
+        <p class="fu-head-p">We bepalen de vaste maandprijs vooraf op basis van het werk dat je overdraagt, het volume en de complexiteit.</p>
       </div>
       <div class="fu-prijs">
         {prijsfactoren.map((p) => (

@@ -1,0 +1,534 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Button from '../../components/Button.astro';
+
+const workstreams = [
+  {
+    title: 'Bookkeeping, payables and receivables',
+    description: 'We process supplier invoices and bank transactions, and handle agreed work on customer invoicing, accounts payable and accounts receivable.',
+    output: 'An up-to-date invoice register and an overview of overdue customer balances.'
+  },
+  {
+    title: 'Month-end close',
+    description: 'We reconcile accounts, review balances and document open items before the month’s figures are used for reporting.',
+    output: 'A monthly close file with reconciliations and open items for review.'
+  },
+  {
+    title: 'Financial control',
+    description: 'We review margins, cash flow and working capital, compare actuals with the budget and flag variances that need attention.',
+    output: 'A budget-versus-actuals overview with an explanation of the main variances.'
+  },
+  {
+    title: 'Management reporting',
+    description: 'We put the figures into a report for your management team and discuss what moved and what needs follow-up.',
+    output: 'A monthly management report covering the agreed KPIs, performance and cash position.'
+  },
+];
+
+const responsibilities = [
+  {
+    work: 'Invoices and payments',
+    prepare: 'Finable processes invoices and prepares payment proposals if agreed.',
+    review: 'Finable carries out the agreed checks and flags exceptions.',
+    approve: 'Your authorised team member approves payments.'
+  },
+  {
+    work: 'Month-end close and reporting',
+    prepare: 'Finable reconciles balances and prepares the close file or management report.',
+    review: 'The agreed reviewer checks the figures. Where substantive review is required, a senior Chartered Accountant within the Finable team carries it out.',
+    approve: 'Your team decides how to act on the figures and who receives them.'
+  },
+  {
+    work: 'Budgets and business decisions',
+    prepare: 'Finable provides the agreed figures, analysis or forecasts.',
+    review: 'Your finance lead or CFO reviews assumptions and recommendations with you.',
+    approve: 'Management retains strategy, budgets and other business decisions.'
+  },
+];
+
+const onboarding = [
+  {
+    title: 'Map your current setup',
+    description: 'We look at the work, who owns it today and where capacity or expertise is missing.'
+  },
+  {
+    title: 'Agree what we take over',
+    description: 'Choose one workflow to start with or a wider set of tasks. We agree deliverables, cadence, responsibilities and the monthly fee.'
+  },
+  {
+    title: 'Set up the handover',
+    description: 'We agree system access, document the process and transfer the work with the people who do it today.'
+  },
+  {
+    title: 'Run the work each month',
+    description: 'The team follows the agreed schedule. When we handle the full cycle, we execute the work, close the month, review the figures, report and discuss what needs attention.'
+  },
+];
+
+const pricing = [
+  { title: 'Work we take over', description: 'The tasks and deliverables you want Finable to own.' },
+  { title: 'Volume', description: 'The number of invoices, transactions and accounts to process.' },
+  { title: 'Complexity', description: 'The entities, countries or sets of books involved.' },
+  { title: 'Current setup', description: 'The systems, processes and documentation already in place.' },
+  { title: 'Close and reporting', description: 'The depth and frequency of the close, review and management reporting.' },
+];
+
+const questions = [
+  {
+    question: 'Can we outsource just one part of finance?',
+    answer: 'Yes. Start with a defined workflow such as supplier invoice processing or the month-end close. Agree who handles the rest of the work, then revisit the split as your needs change.'
+  },
+  {
+    question: 'Can we keep our current bookkeeper, accountant or CFO?',
+    answer: 'Yes. Finable can run the agreed operational work alongside them. Your accountant can continue to handle annual accounts and statutory work, and your CFO can use the numbers for planning and decisions. We agree the handover between teams before work starts.'
+  },
+  {
+    question: 'Can Finable work in our existing finance software?',
+    answer: 'Where possible, yes. During onboarding, we review the systems you use and agree which access the team needs for the work it handles.'
+  },
+  {
+    question: 'How much does finance outsourcing cost?',
+    answer: 'We quote a fixed monthly fee after agreeing the work. The fee reflects the transaction volume, complexity, current systems and level of close and reporting required.'
+  },
+];
+
+const pageLinks = [
+  { href: '#workstreams', label: 'What you can outsource' },
+  { href: '#responsibilities', label: 'Who does and approves the work' },
+  { href: '#handover', label: 'How the handover works' },
+  { href: '#pricing', label: 'How we price the work' },
+];
+---
+
+<Layout
+  title="Finance Outsourcing in the Netherlands | Finable"
+  description="Outsource bookkeeping, month-end close, financial control and reporting to a dedicated team. Start with one workflow and agree a fixed monthly fee."
+  breadcrumbs={[{ name: 'Finable', path: '/en' }, { name: 'Finance outsourcing' }]}
+>
+  <Header />
+
+  <main>
+    <section class="hero-navy dark">
+      <div class="wrap section hero-grid">
+        <div>
+          <h1>Finance outsourcing in the Netherlands</h1>
+          <p class="hero-intro">A dedicated Finable team runs bookkeeping, month-end close, financial control and management reporting for growing companies. Start with one workflow or hand over more of your day-to-day finance. You get one point of contact in the Netherlands and a fixed monthly fee for the work we agree with you.</p>
+          <div class="actions" data-cta-location="hero">
+            <Button href="/en/book-a-call">Book a call &rarr;</Button>
+            <a href="/en/estimate" class="text-link">Get an estimate &rarr;</a>
+          </div>
+        </div>
+        <nav class="page-nav" aria-label="On this page">
+          <ul>
+            {pageLinks.map(({ href, label }) => (
+              <li><a href={href}>{label} <span aria-hidden="true">&rarr;</span></a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section id="workstreams" class="wrap section" aria-labelledby="workstreams-title">
+      <header class="section-head">
+        <h2 id="workstreams-title">What finance work can you outsource?</h2>
+        <p>Choose the parts that need support. These are examples of what the team can take on and what you can expect to receive.</p>
+      </header>
+      <div class="two-col">
+        {workstreams.map(({ title, description, output }) => (
+          <article class="bordered">
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <p class="output"><strong>Example output</strong> {output}</p>
+          </article>
+        ))}
+      </div>
+      <p class="follow-up">As you grow, you can add workstreams or keep the team focused on one part of finance. <a href="/en/finance-for-scaleups">See how Finable supports growing businesses &rarr;</a></p>
+    </section>
+
+    <section id="responsibilities" class="muted" aria-labelledby="responsibilities-title">
+      <div class="wrap section">
+        <header class="section-head">
+          <h2 id="responsibilities-title">Who prepares, reviews and approves the work?</h2>
+          <p>Your point of contact is in the Netherlands, and the delivery team is based in India. Before work starts, we agree who can access each system, who reviews the work and what your team approves.</p>
+        </header>
+        <div class="table-wrap" role="region" aria-label="Example allocation of finance responsibilities" tabindex="0">
+          <table>
+            <caption>Example of how the work is divided</caption>
+            <thead>
+              <tr><th scope="col">Workstream</th><th scope="col">Preparation</th><th scope="col">Review</th><th scope="col">Your approval or decision</th></tr>
+            </thead>
+            <tbody>
+              {responsibilities.map(({ work, prepare, review, approve }) => (
+                <tr>
+                  <th scope="row">{work}</th>
+                  <td>{prepare}</td>
+                  <td>{review}</td>
+                  <td>{approve}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="follow-up">Your accountant can stay involved in annual accounts and specialist tax work. We agree the split with your existing team, accountant or CFO. <a href="/en/finance-team">Meet the finance team &rarr;</a></p>
+      </div>
+    </section>
+
+    <section id="handover" class="wrap section" aria-labelledby="handover-title">
+      <header class="section-head">
+        <h2 id="handover-title">How does the handover work?</h2>
+        <p>We start with the people and systems you already have, then build the handover around the work you want us to take over.</p>
+      </header>
+      <ol class="steps">
+        {onboarding.map(({ title, description }) => (
+          <li class="bordered"><h3>{title}</h3><p>{description}</p></li>
+        ))}
+      </ol>
+      <p class="follow-up"><a href="/en/how-it-works">See how working with Finable starts &rarr;</a></p>
+    </section>
+
+    <section id="pricing" class="muted" aria-labelledby="pricing-title">
+      <div class="wrap section">
+        <header class="section-head">
+          <h2 id="pricing-title">What does finance outsourcing cost?</h2>
+          <p>Finable quotes a fixed monthly fee once we agree what the team will take over. The fee reflects the work involved and the setup needed to deliver it.</p>
+        </header>
+        <dl class="pricing-grid">
+          {pricing.map(({ title, description }) => (
+            <div class="bordered"><dt>{title}</dt><dd>{description}</dd></div>
+          ))}
+        </dl>
+        <div class="actions" data-cta-location="pricing">
+          <Button href="/en/estimate">Get an estimate &rarr;</Button>
+          <a href="/en/finance-hire" class="text-link">Compare outsourcing with hiring &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section case" aria-labelledby="client-case-title">
+      <img src="/images/the-good-roll.png" alt="" width="662" height="663" loading="lazy" decoding="async">
+      <div>
+        <h2 id="client-case-title">How The Good Roll started with bookkeeping</h2>
+        <p>The Good Roll started with basic bookkeeping and expanded the scope over time. Finable now handles much of its day-to-day finance, including the month-end close and management reporting.</p>
+        <a href="/en/cases/the-good-roll" data-case-link="the_good_roll">Read The Good Roll case &rarr;</a>
+      </div>
+    </section>
+
+    <section class="dark" aria-labelledby="faq-title">
+      <div class="wrap section ending">
+        <div>
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <div class="questions">
+            {questions.map(({ question, answer }) => (
+              <details>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <div data-cta-location="closing">
+          <h2>Which part of finance do you want to hand over?</h2>
+          <p>Book a call with Tim to discuss what your team handles today and where Finable could help.</p>
+          <div class="actions">
+            <Button href="/en/book-a-call">Book a call &rarr;</Button>
+            <a href="/en/estimate" class="text-link">Get an estimate &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .section {
+    padding-block: clamp(44px, 6vw, 80px);
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  .dark {
+    background: var(--navy);
+    color: var(--on-dark-secondary);
+  }
+
+  .dark h2 {
+    color: var(--warm-white);
+  }
+
+  .muted {
+    background: var(--section);
+  }
+
+  .hero-grid,
+  .section-head,
+  .ending {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    gap: clamp(24px, 6vw, 88px);
+  }
+
+  .hero-grid {
+    align-items: center;
+  }
+
+  h1,
+  h2,
+  h3,
+  dt {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: clamp(36px, 4.7vw, 60px);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(27px, 3.2vw, 42px);
+    text-wrap: balance;
+  }
+
+  h3,
+  dt {
+    font-size: clamp(19px, 1.9vw, 23px);
+    line-height: 1.25;
+    color: var(--navy);
+  }
+
+  p,
+  dd,
+  td {
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .dark p {
+    color: var(--on-dark-secondary);
+  }
+
+  .hero-intro {
+    margin-top: 20px;
+    font-size: clamp(16px, 1.65vw, 19px);
+    max-width: 62ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 26px;
+    margin-top: 28px;
+  }
+
+  .text-link,
+  .follow-up a,
+  .case a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .dark .text-link,
+  .page-nav a {
+    color: var(--warm-white);
+  }
+
+  .page-nav ul {
+    list-style: none;
+    border-top: 1px solid var(--on-dark-line);
+  }
+
+  .page-nav li {
+    border-bottom: 1px solid var(--on-dark-line);
+  }
+
+  .page-nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding-block: 14px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .page-nav a:hover,
+  .page-nav a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .section-head {
+    align-items: end;
+    margin-bottom: clamp(24px, 4vw, 40px);
+  }
+
+  .two-col,
+  .steps,
+  .pricing-grid {
+    display: grid;
+    gap: clamp(20px, 3vw, 36px);
+  }
+
+  .two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bordered {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  .bordered p,
+  .bordered dd {
+    margin-top: 10px;
+  }
+
+  .output strong {
+    color: var(--navy);
+  }
+
+  .output strong::after {
+    content: ' · ';
+  }
+
+  .follow-up {
+    margin-top: 26px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .table-wrap:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    text-align: left;
+    background: var(--white);
+  }
+
+  caption {
+    color: var(--body);
+    font-size: 14px;
+    padding-bottom: 10px;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 15px;
+  }
+
+  thead th {
+    background: var(--navy);
+    color: var(--warm-white);
+  }
+
+  tbody th {
+    width: 18%;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style-position: inside;
+  }
+
+  .steps li::marker {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .steps h3 {
+    margin-top: 6px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .pricing-grid .bordered {
+    border-top-color: var(--terracotta);
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(18px, 4vw, 44px);
+  }
+
+  .case img {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+  }
+
+  .case p,
+  .ending h2 + p {
+    margin-top: 14px;
+  }
+
+  .case a {
+    display: inline-block;
+    margin-top: 12px;
+  }
+
+  .questions {
+    margin-top: 18px;
+    border-top: 1px solid var(--on-dark-line);
+  }
+
+  .questions details {
+    border-bottom: 1px solid var(--on-dark-line);
+    padding-block: 14px;
+  }
+
+  .questions summary {
+    color: var(--warm-white);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .questions details p {
+    margin-top: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .section-head,
+    .ending {
+      grid-template-columns: 1fr;
+    }
+
+    .steps,
+    .pricing-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .two-col,
+    .steps,
+    .pricing-grid,
+    .case {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
