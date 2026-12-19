@@ -397,12 +397,12 @@ const faq = [
   </section>
 
   <!-- PRIJS -->
-  <section style="background:var(--section)">
+  <section id="prijs" style="background:var(--section)" aria-labelledby="fu-prijs-title">
     <div class="wrap" style="padding-top:72px;padding-bottom:72px">
       <div class="fu-head">
         <div>
           <div class="lbl" style="margin-bottom:18px">Prijs</div>
-          <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wat kost finance uitbesteden?</h2>
+          <h2 id="fu-prijs-title" class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wat kost finance uitbesteden?</h2>
         </div>
         <p class="fu-head-p">We bepalen de vaste maandprijs vooraf op basis van het werk dat je overdraagt, het volume en de complexiteit.</p>
       </div>
@@ -411,9 +411,20 @@ const faq = [
           <div><div class="fu-prijs-t">{p.t}</div><p>{p.d}</p></div>
         ))}
       </div>
+      <h3 class="fu-prijs-voorbeelden-title">Twee voorbeelden van werkpakketten</h3>
+      <div class="fu-prijs fu-prijs-voorbeelden">
+        <div>
+          <h4 class="fu-prijs-t">Alleen de maandafsluiting</h4>
+          <p>Je eigen team houdt de boekhouding bij. Finable sluit de bank en de afgesproken balansrekeningen aan. Elke maand krijg je een afsluitdossier met de aansluitingen en punten die nog aandacht vragen.</p>
+        </div>
+        <div>
+          <h4 class="fu-prijs-t">Facturen, afsluiting en rapportage</h4>
+          <p>Finable verwerkt ook de inkoopfacturen, zet betaalvoorstellen klaar en levert een managementrapportage met toelichting op afwijkingen. Jij keurt de betalingen goed. De maandprijs omvat dan ook het afgesproken werk rond facturen en rapportage.</p>
+        </div>
+      </div>
       <div class="fu-prijs-cta" data-cta-location="pricing">
-        <p class="fu-prijs-anchor">De finance-expertise die je nodig hebt. In één team.</p>
         <Button href="/indicatie">Vraag je indicatie aan &rarr;</Button>
+        <a href="/finance-hire" class="fu-prijs-link">Vergelijk uitbesteden met een controller aannemen &rarr;</a>
       </div>
     </div>
   </section>
@@ -573,7 +584,9 @@ const faq = [
   .fu-prijs-t{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--navy);margin-bottom:8px}
   .fu-prijs p{font-size:14.5px;color:var(--body);line-height:1.6;text-wrap:pretty}
   .fu-prijs-cta{margin-top:clamp(36px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:28px;border-top:1px solid var(--line)}
-  .fu-prijs-anchor{font-family:'Playfair Display',Georgia,serif;font-size:clamp(19px,2vw,25px);color:var(--navy);line-height:1.28;text-wrap:balance}
+  .fu-prijs-voorbeelden-title{margin:clamp(32px,4vw,48px) 0 18px;font-size:clamp(20px,2.4vw,26px);color:var(--navy)}
+  .fu-prijs.fu-prijs-voorbeelden{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+  .fu-prijs-link{color:var(--navy);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 
   /* Verdieping: redactioneel, geen tweede CTA. */
   .fu-verd{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(24px,3.4vw,56px);align-items:start;padding-top:32px;border-top:1px solid var(--line)}

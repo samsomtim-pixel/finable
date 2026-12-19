@@ -199,6 +199,17 @@ const pageLinks = [
             <div class="bordered"><dt>{title}</dt><dd>{description}</dd></div>
           ))}
         </dl>
+        <h3 class="pricing-examples-title">Two examples of what the monthly fee can cover</h3>
+        <div class="two-col">
+          <div class="bordered">
+            <h4>Month-end close only</h4>
+            <p>Your team keeps the books up to date. Finable reconciles the bank and the agreed balance-sheet accounts. Each month you get a close file with the reconciliations and anything that still needs attention.</p>
+          </div>
+          <div class="bordered">
+            <h4>Invoices, month-end close and reporting</h4>
+            <p>Finable also processes supplier invoices, prepares payment proposals and delivers a management report that explains variances. Your team approves payments. The monthly fee also covers the agreed invoice processing and reporting work.</p>
+          </div>
+        </div>
         <div class="actions" data-cta-location="pricing">
           <Button href="/en/estimate">Get an estimate &rarr;</Button>
           <a href="/en/finance-hire" class="text-link">Compare outsourcing with hiring &rarr;</a>
@@ -465,6 +476,10 @@ const pageLinks = [
 
   .pricing-grid .bordered {
     border-top-color: var(--terracotta);
+  }
+
+  .pricing-examples-title {
+    margin: clamp(32px, 4vw, 48px) 0 18px;
   }
 
   .case {

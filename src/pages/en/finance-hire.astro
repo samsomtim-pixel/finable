@@ -87,9 +87,9 @@ const vormen = [
     <div class="lbl" style="margin-bottom:22px">The decision</div>
     <h2 style="font-size:clamp(26px,3.2vw,38px);margin-bottom:18px">When should you hire, use interim cover or outsource?</h2>
     <div style="max-width:700px;margin-bottom:40px">
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Permanent financial controller.</strong> A good fit when you have enough ongoing work for a defined role and want to build that expertise in-house.</p>
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Interim controller.</strong> Useful for a gap in your team or a defined project. Agree upfront who takes over when the assignment ends.</p>
-      <p style="font-size:16px;color:var(--body)"><strong>Outsourced finance team.</strong> Suits recurring work that calls for several skills, from bookkeeping to month-end close and reporting. Your team stays in charge of budgets and approvals.</p>
+      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Permanent financial controller.</strong> Your bookkeeping is already covered. You need someone to work with budget owners, investigate variances and update the forecast every week. If that adds up to an ongoing role, hiring in-house makes sense.</p>
+      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Interim controller.</strong> Your controller is away for a set period. Bring someone in to cover the upcoming month-end closes and reports. Agree when and to whom they’ll hand the work back.</p>
+      <p style="font-size:16px;color:var(--body)"><strong>Outsourced finance team.</strong> Invoice processing, month-end close and reporting recur every month and call for different skills. Finable can take on those tasks alongside your own controller. Your team makes budget decisions and approves payments.</p>
     </div>
 
     <div class="vgl">
@@ -116,7 +116,7 @@ const vormen = [
       <div class="vgl-row">
         <div class="vgl-dim">Cost</div>
         <div class="vgl-a"><span class="vgl-lbl">One internal employee</span>Salary, employer costs and recruitment</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>A monthly fee for the agreed scope</div>
+        <div class="vgl-b"><span class="vgl-lbl">Finable</span>A fixed monthly fee for the agreed work</div>
       </div>
       <div class="vgl-row">
         <div class="vgl-dim">Start</div>
@@ -124,7 +124,8 @@ const vormen = [
         <div class="vgl-b"><span class="vgl-lbl">Finable</span>Onboarding the team onto your business</div>
       </div>
     </div>
-    <p class="vgl-note">An internal employee can work alongside your bookkeeper or accountant. With Finable we agree capacity, onboarding and cover up front. Which setup fits best depends on your organisation.</p>
+    <p class="vgl-note">Compare the cost of the same work in each setup. If your controller reviews the monthly figures, factor in who keeps the books and prepares those figures. For interim cover, compare the rate, the length of the assignment and the handover.</p>
+    <p class="vgl-note"><a href="/en/finance-outsourcing#pricing">See two examples of what the monthly fee can cover</a> or read <a href="/en/cases/the-good-roll" data-case-link="the_good_roll">how The Good Roll started with bookkeeping and added month-end close and reporting</a>.</p>
   </section>
 
   <!-- THE ALTERNATIVE · NAVY ANCHOR -->
@@ -294,6 +295,8 @@ const vormen = [
   .vgl-row:last-of-type .vgl-b{border-radius:0 0 10px 10px}
   .vgl-lbl{display:none}
   .vgl-note{margin-top:28px;max-width:720px;font-size:15px;color:var(--body);line-height:1.65;text-wrap:pretty}
+  .vgl-note + .vgl-note{margin-top:12px}
+  .vgl-note a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
   @media (max-width:767px){
     .vgl{border-top:none}
     .vgl-head{display:none}

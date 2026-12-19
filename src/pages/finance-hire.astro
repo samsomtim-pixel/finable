@@ -94,9 +94,9 @@ const vormen = [
     <div class="lbl" style="margin-bottom:22px">De afweging</div>
     <h2 style="font-size:clamp(26px,3.2vw,38px);margin-bottom:18px">Wanneer past een controller, interim of extern team?</h2>
     <div style="max-width:700px;margin-bottom:40px">
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Controller in dienst.</strong> Past als er structureel voldoende werk is voor één duidelijke rol en je die expertise in je organisatie wilt opbouwen.</p>
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Interim controller.</strong> Past bij een tijdelijke vacature, uitval of een afgebakend project. Spreek vooraf af aan wie het werk wordt overgedragen.</p>
-      <p style="font-size:16px;color:var(--body)"><strong>Extern finance-team.</strong> Past bij terugkerend werk dat meerdere expertises vraagt, van administratie tot afsluiting en rapportage. Je team houdt de regie over budgetten en goedkeuringen.</p>
+      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Controller in dienst.</strong> Je administratie loopt al. Je hebt elke week iemand nodig die budgethouders spreekt, afwijkingen uitzoekt en de forecast bijwerkt. Als dat een vaste rol vult, past iemand in dienst.</p>
+      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Interim controller.</strong> Je controller is tijdelijk afwezig. Iemand vangt de komende maandafsluitingen en rapportages op. Voor de start spreek je af wanneer en aan wie diegene het werk overdraagt.</p>
+      <p style="font-size:16px;color:var(--body)"><strong>Extern finance-team.</strong> Factuurverwerking, maandafsluiting en rapportage lopen elke maand door en vragen elk om andere expertise. Finable kan die taken overnemen, ook naast je eigen controller. Jij blijft beslissen over budgetten en keurt betalingen goed.</p>
     </div>
 
     <div class="vgl">
@@ -123,7 +123,7 @@ const vormen = [
       <div class="vgl-row">
         <div class="vgl-dim">Kosten</div>
         <div class="vgl-a"><span class="vgl-lbl">Eén interne medewerker</span>Salaris, werkgeverslasten en werving</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Maandprijs voor de afgesproken scope</div>
+        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Vaste maandprijs voor de afgesproken taken</div>
       </div>
       <div class="vgl-row">
         <div class="vgl-dim">Start</div>
@@ -131,7 +131,8 @@ const vormen = [
         <div class="vgl-b"><span class="vgl-lbl">Finable</span>Team onboarden op jouw bedrijf</div>
       </div>
     </div>
-    <p class="vgl-note">Een interne medewerker kan samenwerken met je boekhouder of accountant. Bij Finable spreken we capaciteit, onboarding en vervanging vooraf af. Welke inrichting het beste past, hangt af van je organisatie.</p>
+    <p class="vgl-note">Vergelijk de kosten van hetzelfde werk. Beoordeelt je controller de maandcijfers? Neem dan ook mee wie de administratie doet en de cijfers voorbereidt. Kijk bij interim naar het tarief, de looptijd en de overdracht.</p>
+    <p class="vgl-note"><a href="/finance-uitbesteden#prijs">Bekijk twee voorbeelden van werkpakketten</a> of lees <a href="/cases/the-good-roll" data-case-link="the_good_roll">hoe The Good Roll begon met boekhouding en uitbreidde naar afsluiting en rapportage</a>.</p>
   </section>
 
   <!-- HET ALTERNATIEF · NAVY ANKER -->
@@ -290,6 +291,8 @@ const vormen = [
   .vgl-row:last-of-type .vgl-b{border-radius:0 0 10px 10px}
   .vgl-lbl{display:none}
   .vgl-note{margin-top:28px;max-width:720px;font-size:15px;color:var(--body);line-height:1.65;text-wrap:pretty}
+  .vgl-note + .vgl-note{margin-top:12px}
+  .vgl-note a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
   /* De eind-CTA stond tussen 1024 en 1199px in een kolom die te smal is voor de knoplabel; die heeft
      white-space:nowrap en liep daardoor buiten beeld. Daar stapelt het slot nu, net als onder 1024px. */
   @media (max-width:1199px){
