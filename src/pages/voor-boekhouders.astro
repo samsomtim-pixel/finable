@@ -87,8 +87,8 @@ const arrow = 'M0 9h24M18 2l8 7-8 7';
 
   <!-- 1 · HERO (navy) -->
   <section class="hero-navy" style="background:var(--navy)">
-    <div class="wrap" style="padding-top:56px;padding-bottom:64px">
-      <div style="max-width:840px">
+    <div class="wrap vb-hero" style="padding-top:56px;padding-bottom:64px">
+      <div class="vb-hero-copy">
         <div class="lbl" style="margin-bottom:22px">Voor boekhoud- en accountantskantoren</div>
         <h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin-bottom:24px;text-wrap:balance">Meer klanten bedienen. <span class="em">Zonder je team even hard te laten groeien.</span></h1>
         <p style="font-size:clamp(17px,1.7vw,20px);color:var(--on-dark-secondary);max-width:640px;text-wrap:pretty">Finable geeft administratie- en accountantskantoren extra boekhoudcapaciteit. We helpen met terugkerende verwerking, achterstanden, maandafsluiting en werkdossiers voor het jaarwerk. Jouw kantoor houdt het klantcontact en de eindcontrole.</p>
@@ -101,6 +101,23 @@ const arrow = 'M0 9h24M18 2l8 7-8 7';
           <div><span aria-hidden="true"></span>Controle in het proces</div>
           <div><span aria-hidden="true"></span>Flexibel op- en afschalen</div>
         </div>
+      </div>
+      <div class="vb-pilot">
+        <h2 id="vb-pilot-title">Zo werkt een pilot</h2>
+        <ol aria-labelledby="vb-pilot-title">
+          <li>
+            <strong>Start met één administratie</strong>
+            <p>We spreken samen af welk werk je overdraagt.</p>
+          </li>
+          <li>
+            <strong>Finable verwerkt en reconcilieert</strong>
+            <p>We boeken inkoopfacturen, sluiten de bank aan en leggen verschillen vast.</p>
+          </li>
+          <li>
+            <strong>Jouw kantoor geeft akkoord</strong>
+            <p>Je beoordeelt het werkdossier en houdt de eindcontrole.</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -249,6 +266,60 @@ const arrow = 'M0 9h24M18 2l8 7-8 7';
 </div>
 </Layout>
 
+<style>
+  .vb-hero{
+    display:grid;
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+    gap:clamp(32px,5vw,68px);
+    align-items:center;
+  }
+  .vb-hero-copy{max-width:840px}
+  .vb-pilot{
+    width:100%;
+    max-width:30rem;
+    justify-self:end;
+    padding:clamp(22px,3vw,34px);
+    border:1px solid var(--on-dark-line);
+    border-radius:14px;
+    background:rgba(255,255,255,.06);
+  }
+  .vb-pilot h2{
+    margin-bottom:18px;
+    color:var(--warm-white);
+    font-size:clamp(22px,2.2vw,28px);
+  }
+  .vb-pilot ol{
+    margin:0;
+    padding-left:30px;
+    list-style:decimal-leading-zero;
+  }
+  .vb-pilot li{
+    padding:13px 0 0 6px;
+    border-top:1px solid var(--on-dark-line);
+  }
+  .vb-pilot li + li{margin-top:13px}
+  .vb-pilot li::marker{
+    color:var(--terracotta-on-dark);
+    font-size:13px;
+    font-weight:600;
+  }
+  .vb-pilot strong{
+    color:var(--warm-white);
+    font-size:16px;
+    font-weight:600;
+  }
+  .vb-pilot p{
+    margin-top:4px;
+    color:var(--on-dark-secondary);
+    font-size:14px;
+    line-height:1.5;
+  }
+  @media (max-width:1023px){
+    .vb-hero{grid-template-columns:1fr}
+    .vb-pilot{justify-self:start}
+  }
+</style>
+
 <style is:global>
   a{transition:opacity .15s}
   a:hover{opacity:.72}
@@ -256,7 +327,7 @@ const arrow = 'M0 9h24M18 2l8 7-8 7';
   /* --- Hero --- */
   .vb-hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
   .vb-hero-alt{font-weight:600;font-size:16px;color:var(--white)}
-  .vb-hero-alt:hover{color:var(--terracotta);opacity:1}
+  .vb-hero-alt:hover{color:var(--terracotta-on-dark);opacity:1}
   .vb-trust{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:30px}
   .vb-trust>div{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.82)}
   .vb-trust>div>span{width:6px;height:6px;border-radius:999px;background:var(--terracotta);flex-shrink:0}

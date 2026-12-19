@@ -83,6 +83,10 @@ const resultaat = [
         <div style="font-size:15px;color:var(--on-dark-tertiary);margin-bottom:26px">The Good Roll <span style="color:var(--terracotta)">&times;</span> Finable</div>
         <h1 style="font-size:clamp(38px,5vw,62px);line-height:1.04;margin-bottom:24px">Finance die meegroeit. <span class="em">Zonder een heel team aan te nemen.</span></h1>
         <p style="font-size:clamp(17px,1.7vw,20px);color:var(--on-dark-secondary);max-width:500px;text-wrap:pretty">The Good Roll begon met het uitbesteden van de boekhouding. Finable verzorgt nu ook de maandafsluiting, managementrapportages en dashboards, met één vast aanspreekpunt.</p>
+        <p class="case-result">
+          <strong><span>Ongeveer</span> 50%</strong>
+          <span>lagere uitgaven aan het financeteam van The Good Roll sinds de overstap.</span>
+        </p>
         <div style="margin-top:32px"><Button href="/gesprek">Plan een gesprek &rarr;</Button></div>
       </div>
       <div style="position:relative">
@@ -223,7 +227,6 @@ const resultaat = [
     <div style="max-width:720px;margin-bottom:44px">
       <div class="lbl" style="margin-bottom:18px">Het resultaat</div>
       <h2 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:20px;text-wrap:balance">Meer rust. Meer inzicht. Meer ruimte om te groeien.</h2>
-      <p style="font-size:16px;color:var(--body);line-height:1.7;text-wrap:pretty;margin-bottom:12px">Sinds de overstap naar Finable geeft The Good Roll <strong>ongeveer 50% minder</strong> uit aan zijn financeteam dan voorheen.</p>
       <p style="font-size:16px;color:var(--body);line-height:1.7;text-wrap:pretty">Met Finable heeft The Good Roll een finance-organisatie die meebeweegt met de ambities van het bedrijf. Een schaalbaar team dat zorgt voor structuur, inzicht en continuïteit.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:18px">
@@ -276,6 +279,37 @@ const resultaat = [
 
 </div>
 </Layout>
+
+<style>
+  .case-result{
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr);
+    gap:clamp(12px,2vw,24px);
+    align-items:center;
+    max-width:500px;
+    margin-top:26px;
+    padding-left:16px;
+    border-left:2px solid var(--terracotta-on-dark);
+    color:var(--on-dark-secondary);
+    font-size:15px;
+    line-height:1.5;
+  }
+  .case-result strong{
+    display:flex;
+    flex-direction:column;
+    color:var(--warm-white);
+    font-family:'Playfair Display',serif;
+    font-size:clamp(32px,3.8vw,50px);
+    font-weight:600;
+    line-height:1;
+    white-space:nowrap;
+  }
+  .case-result strong span{
+    margin-bottom:5px;
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:13px;
+  }
+</style>
 
 <style is:global>
   a{transition:opacity .15s}

@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-// Boeken gaat via Calendly (inline embed, alleen op deze pagina geladen). Zie het script onderaan.
+import BookingCalendar from '../components/BookingCalendar.astro';
 ---
 <Layout title="Plan een gesprek · Finable" description="Plan 30 minuten met Tim. We kijken hoe je finance nu is georganiseerd, waar het knelt en wat Finable eventueel kan overnemen.">
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
@@ -14,12 +14,17 @@ import Footer from '../components/Footer.astro';
     <div class="wrap" style="padding-top:56px;padding-bottom:72px">
     <div class="layout">
 
-      <!-- LEFT -->
-      <div class="talk-left">
+      <div class="talk-intro">
         <div class="lbl" style="margin-bottom:20px">Plan een gesprek</div>
         <h1 style="font-size:clamp(32px,4.4vw,52px);margin-bottom:22px;text-wrap:balance">Laten we kijken hoe je finance <span class="em">er nu voor staat.</span></h1>
-        <p style="font-size:clamp(16px,1.8vw,19px);color:var(--on-dark-secondary);max-width:500px;margin-bottom:44px;text-wrap:pretty">In 30 minuten bespreken we hoe je finance nu is georganiseerd, waar het knelt en wat Finable eventueel kan overnemen. Geen uitgebreide intake. Gewoon kijken of het past.</p>
+        <p style="font-size:clamp(16px,1.8vw,19px);color:var(--on-dark-secondary);max-width:500px;text-wrap:pretty">In 30 minuten bespreken we hoe je finance nu is georganiseerd, waar het knelt en wat Finable eventueel kan overnemen. Geen uitgebreide intake. Gewoon kijken of het past.</p>
+      </div>
 
+      <div class="talk-booking">
+        <BookingCalendar />
+      </div>
+
+      <div class="talk-details">
         <div style="position:relative">
           <div style="position:absolute;left:9px;top:12px;bottom:60px;width:1px;background:var(--line)"></div>
           <div style="display:flex;flex-direction:column;gap:26px">
@@ -40,34 +45,13 @@ import Footer from '../components/Footer.astro';
 
         <div style="border-top:1px solid var(--on-dark-line);margin-top:36px;padding-top:26px;position:relative">
           <div style="font-size:15px;color:var(--on-dark-secondary);margin-bottom:8px">Liever eerst schrijven?</div>
-          <a href="mailto:tim@finable.nl" style="display:inline-flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:21px;color:var(--terracotta)">
-            <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="#C4643A" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="18" height="14" rx="2"/><path d="M3 6l8 6 8-6"/></svg>
+          <a href="mailto:tim@finable.nl" style="display:inline-flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:21px;color:var(--terracotta-text)">
+            <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="18" height="14" rx="2"/><path d="M3 6l8 6 8-6"/></svg>
             tim@finable.nl &rarr;
           </a>
           <div class="mail-note" style="position:absolute;right:0;top:14px;width:130px;text-align:center;pointer-events:none">
             <div class="cav" style="font-size:21px">Direct contact met de oprichter.</div>
           </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: BOOKING (wit op navy) — Calendly inline; het script wordt alleen op deze pagina geladen -->
-      <div class="book-card" style="background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,34px)">
-        <div class="book-split" style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:26px">
-          <div>
-            <div class="lbl" style="margin-bottom:12px">Je spreekt met Tim</div>
-            <h2 style="font-size:clamp(22px,2.4vw,28px);line-height:1.14;margin-bottom:8px;color:var(--navy)">Kies een moment dat uitkomt.</h2>
-            <div style="font-size:15px;color:var(--body)">30 minuten · vrijblijvend</div>
-          </div>
-          <div style="width:84px;height:84px;border-radius:14px;overflow:hidden;flex-shrink:0"><img src="/images/tim-samsom.webp" alt="Tim Samsom, oprichter van Finable" width="800" height="699" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-        </div>
-
-        <div style="height:1px;background:var(--line);margin-bottom:8px"></div>
-
-        <div class="calendly-inline-widget" data-calendly data-url="https://calendly.com/tim-finable/30min?hide_gdpr_banner=1&amp;hide_event_type_details=1&amp;background_color=ffffff&amp;text_color=1b3a5c&amp;primary_color=c4643a" style="width:100%;min-width:0;overflow:hidden" aria-label="Kies een datum en tijd voor je gesprek met Tim"></div>
-        <noscript><p style="font-size:15px;color:var(--body)">Plan je gesprek via <a href="https://calendly.com/tim-finable/30min" style="font-weight:600">Calendly</a>.</p></noscript>
-        <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px">
-          <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><rect x="3" y="8" width="12" height="8" rx="1.5"/><path d="M6 8V6a3 3 0 016 0v2"/></svg>
-          <span style="font-size:13px;color:var(--body)">Geen verplichtingen. Je ontvangt een bevestiging per e-mail.</span>
         </div>
       </div>
 
@@ -88,102 +72,19 @@ import Footer from '../components/Footer.astro';
   a:hover{opacity:.72}
   h1,h2,h3{line-height:1.12}
   .cav{font-family:'Caveat',cursive;font-weight:600;color:var(--terracotta);line-height:1.1}
-  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);gap:clamp(40px,4.6vw,64px);align-items:start}
-  .stepnum{position:relative;z-index:1;width:20px;height:20px;border-radius:999px;background:rgba(196,100,58,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Playfair Display',serif;font-size:11px;font-weight:600;color:var(--terracotta);margin-top:2px}
-  .talk-left .st{font-family:'Playfair Display',serif;font-weight:600;color:var(--white);font-size:19px;margin-bottom:3px}
-  .talk-left .sd{font-size:15px;color:var(--on-dark-secondary)}
-  /* Calendly: basis- én minimumhoogte in CSS. De iframe is 100% van deze container; de min-height voorkomt dat een
-     (te) kleine page_height-melding de widget ooit kan laten dichtklappen. Groei komt uit het script hieronder. */
-  .calendly-inline-widget{height:660px;min-height:660px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);grid-template-areas:"intro booking" "details booking";grid-template-rows:auto 1fr;column-gap:clamp(40px,4.6vw,64px);align-items:start}
+  .talk-intro{grid-area:intro}
+  .talk-intro p{margin-bottom:44px}
+  .talk-booking{grid-area:booking;min-width:0}
+  .talk-details{grid-area:details}
+  .stepnum{position:relative;z-index:1;width:20px;height:20px;border-radius:999px;background:rgba(196,100,58,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Playfair Display',serif;font-size:11px;font-weight:600;color:var(--terracotta-text);margin-top:2px}
+  .talk-details .st{font-family:'Playfair Display',serif;font-weight:600;color:var(--white);font-size:19px;margin-bottom:3px}
+  .talk-details .sd{font-size:15px;color:var(--on-dark-secondary)}
   @media (max-width:1023px){
-  .layout{grid-template-columns:1fr;gap:40px}
-  .book-split{grid-template-columns:1fr!important}
-  }
-  /* Responsive (bouwopdracht §5): 1024 / 640 */
-  @media (max-width:1023px){
-    .layout{grid-template-columns:1fr!important;gap:40px!important}
-    .book-split{grid-template-columns:1fr!important}
+    .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "booking" "details";grid-template-rows:auto;row-gap:32px}
+    .talk-intro p{margin-bottom:0}
   }
   @media (max-width:639px){
     .mail-note{display:none}
-    /* Calendly-iframe tot de rand van de kaart, zodat de kalender op smalle schermen niet knel zit */
-    .calendly-inline-widget{margin:0 -24px;width:auto!important;height:640px;min-height:640px}
-    /* Volgorde: intro → 01–03 → Tim/boeking → direct contact */
-    .layout{display:flex!important;flex-direction:column;gap:0!important}
-    .layout>div:first-child{display:contents}
-    .layout>div:first-child>div:last-child{order:2}
-    .layout>div:last-child{order:1;margin-top:36px}
-    .book-split{grid-template-columns:1fr auto!important;gap:16px!important}
   }
 </style>
-
-<script>
-  // Calendly inline embed, alleen op deze pagina. Het externe script wordt één keer toegevoegd (guard op src).
-  //
-  // Consent: de embed-URL had altijd hide_gdpr_banner=1. Dat onderdrukt Calendly's eigen toestemmingsmelding,
-  // terwijl onze CMP die toestemming niet namens Calendly geeft. Daarom nu: alleen verbergen als CookieYes
-  // toestemming voor analytics heeft; anders laten we Calendly zijn eigen melding tonen en zijn eigen
-  // toestemming regelen. De boekingsflow blijft in beide gevallen volledig werkend.
-  //
-  // Attributie: utm_source/medium/campaign/content/term zijn officiële Calendly-embedparameters en komen
-  // mee in de boekingsdata. Geen persoonsgegevens, geen custom hack.
-  //
-  // Meting: uitsluitend na een bevestigde afspraak (calendly.event_scheduled) gaat 'book_call_complete'
-  // naar de dataLayer. Nooit bij page load, script load, widget open of een klik.
-  import { trackEvent, trackOnce, utmParams, hasConsent, onConsentChange, language } from '../scripts/analytics';
-
-  const widget = document.querySelector<HTMLElement>('[data-calendly]');
-  if (widget) {
-    const base = widget.dataset.url || '';
-
-    const buildUrl = () => {
-      const u = new URL(base);
-      // Alleen verbergen wanneer er daadwerkelijk toestemming is; null (nog geen keuze) telt als nee.
-      if (hasConsent('analytics') === true) u.searchParams.set('hide_gdpr_banner', '1');
-      else u.searchParams.delete('hide_gdpr_banner');
-      for (const [k, v] of Object.entries(utmParams())) u.searchParams.set(k, v);
-      return u.toString();
-    };
-
-    let mounted = false;
-    const mount = () => {
-      if (mounted || !base) return;
-      mounted = true;
-      widget.setAttribute('data-url', buildUrl());
-      const SRC = 'https://assets.calendly.com/assets/external/widget.js';
-      if (!document.querySelector('script[src="' + SRC + '"]')) {
-        const s = document.createElement('script');
-        s.src = SRC; s.async = true;
-        document.head.appendChild(s);
-      }
-    };
-
-    // Wachten tot CookieYes een keuze heeft doorgegeven zou de kalender laten hangen bij wie niets kiest.
-    // Daarom laden we direct, met de banner zichtbaar zolang er geen toestemming is.
-    mount();
-    // Komt de toestemming later alsnog binnen vóórdat Calendly is ingeladen, dan pakt buildUrl dat mee.
-    onConsentChange(() => { if (!document.querySelector('[data-calendly] iframe')) { mounted = false; mount(); } });
-
-    type CalendlyMessage = { event?: string; payload?: { height?: string } };
-    window.addEventListener('message', (e: MessageEvent<CalendlyMessage | null>) => {
-      if (e.origin !== 'https://calendly.com') return;
-      const d = e.data;
-      if (!d || typeof d.event !== 'string') return;
-      if (d.event === 'calendly.page_height') {
-        // Calendly stuurt body.scrollHeight + 2 via een ResizeObserver; de eerste melding komt vóór de inhoud is
-        // gerenderd (dus "2px"). Blind overnemen klapt de iframe dicht en houdt hem dicht. Daarom: alleen groeien
-        // boven de CSS-ondergrens, anders terug naar de basis (geen leeg vlak onder de widget).
-        const h = parseFloat(String(d.payload?.height ?? ''));
-        const min = parseFloat(getComputedStyle(widget).minHeight) || 600;
-        if (Number.isFinite(h) && h > 0 && h < 6000) widget.style.height = h > min ? Math.ceil(h) + 'px' : '';
-      }
-      if (d.event === 'calendly.event_scheduled') {
-        trackOnce('book_call_complete', 'book_call_complete', {
-          booking_provider: 'calendly', booking_type: '30min', language: language(), page_path: location.pathname,
-        });
-      }
-    });
-    // Voorkomt dat een onbenutte import wegvalt bij tree-shaking van de pagina-bundel.
-    void trackEvent;
-  }
-</script>

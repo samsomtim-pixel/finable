@@ -10,16 +10,13 @@ export const en: HomeCopy = {
     description: 'Finance team for scale-ups and SMEs in the Netherlands. Outsource bookkeeping, month-end close, financial control and reporting for a fixed monthly fee.',
   },
   hero: {
-    // De merkregel is in beide talen Engels en blijft identiek aan NL.
-    eyebrowA: 'Outsourced finance that feels ',
-    eyebrowB: 'in-house.',
     h1a: 'We run your finance.',
     h1b: 'Every month.',
-    sub: 'We handle bookkeeping, month-end close, financial control and management reporting for growing companies in the Netherlands. You get one local point of contact and a fixed monthly fee.',
-    start: 'Hand over one part of the work, add capacity to your existing team, or let us run your day-to-day finance.',
+    sub: 'We handle bookkeeping, month-end close, financial control and reporting for growing companies. You can start with one part of your finance. You get one Dutch point of contact and a fixed monthly fee.',
     cta: { href: '/en/book-a-call', label: 'Book a call' },
     secondary: { href: '/en/how-it-works', label: 'See how Finable works' },
-    imgAlt: 'A video call with a spreadsheet on screen',
+    leadRole: 'Your point of contact in the Netherlands',
+    teamLabel: 'Finance team',
   },
   herken: {
     h2: 'Sound familiar?',
@@ -62,12 +59,11 @@ export const en: HomeCopy = {
     ],
   },
   case: {
-    logoAlt: 'The Good Roll logo',
     label: 'Client case · The Good Roll',
     persoon: 'Sander de Klerk',
     quoteA: 'From sceptical to ',
     quoteB: '“I would recommend it to anyone.”',
-    body: 'The Good Roll started by handing over its bookkeeping. As the team earned Sander’s trust, Finable took on more of the work. Today we handle almost all of The Good Roll’s day-to-day finance.',
+    body: 'Sander started with bookkeeping. Finable now handles month-end close and management reporting as well.',
     link: { href: '/en/cases/the-good-roll', label: 'Read the case' },
     fotoAlt: 'Sander de Klerk of The Good Roll',
   },

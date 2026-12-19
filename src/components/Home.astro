@@ -16,25 +16,30 @@ const { copy: c } = Astro.props;
 
   <Header />
 
-  <!-- HERO (navy) -->
   <section class="hero-navy" style="background:var(--navy)">
-    <div class="wrap" style="padding-top:64px;padding-bottom:80px">
-    <div class="hero" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:clamp(36px,4.6vw,72px);align-items:center">
+    <div class="wrap home-hero">
       <div>
-        <div class="hero-brand" style="margin-bottom:26px">{c.hero.eyebrowA}<span>{c.hero.eyebrowB}</span></div>
-        <h1 style="font-size:clamp(38px,4.6vw,56px);line-height:1.05;margin-bottom:26px">{c.hero.h1a} <span class="hero-h1-b">{c.hero.h1b}</span></h1>
-        <p style="font-size:clamp(17px,1.7vw,20px);color:rgba(255,255,255,.78);max-width:560px;text-wrap:pretty">{c.hero.sub}</p>
-        <p class="hero-start">{c.hero.start}</p>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:30px">
+        <h1 class="home-hero-title">{c.hero.h1a} <span>{c.hero.h1b}</span></h1>
+        <p class="home-hero-intro">{c.hero.sub}</p>
+        <div class="home-hero-actions">
           <Button href={c.hero.cta.href}>{c.hero.cta.label} &rarr;</Button>
-          <a href={c.hero.secondary.href} class="on-dark-link" style="font-weight:600;font-size:16px;color:var(--white)">{c.hero.secondary.label} &rarr;</a>
+          <a href={c.hero.secondary.href} class="home-hero-link">{c.hero.secondary.label} &rarr;</a>
         </div>
       </div>
-      <div class="hero-media">
-        <!-- Beeldslot uit het ontwerp (home-hero-still). Gevuld met de aangeleverde samenwerkingsfoto; alleen op desktop (≥1024px), daaronder bewust weggelaten (display:none), niet verkleind. -->
-        <div class="hero-img" style="height:clamp(260px,26vw,352px)"><picture><source media="(min-width:1024px)" srcset="/images/hero-team-call.webp" type="image/webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt={c.hero.imgAlt} width="1600" height="797" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:14px"></picture></div>
-      </div>
-    </div>
+      <figure class="home-team">
+        <div class="home-team-portraits">
+          <picture class="home-team-lead">
+            <source media="(min-width:1024px)" srcset="/images/tim-samsom.webp" type="image/webp">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt={c.eind.timAlt} width="800" height="699" fetchpriority="high">
+          </picture>
+          <img src="/images/janesh-gupta.webp" alt="" width="400" height="400" loading="lazy">
+          <img src="/images/himanshu-poddar.webp" alt="" width="600" height="800" loading="lazy">
+        </div>
+        <figcaption class="home-team-caption">
+          <span><strong>Tim Samsom</strong><span>{c.hero.leadRole}</span></span>
+          <span>{c.hero.teamLabel}</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -64,6 +69,25 @@ const { copy: c } = Astro.props;
     </div>
   </section>
 
+  <!-- KLANTCASE -->
+  <section class="home-case" aria-labelledby="home-case-title">
+    <div class="wrap home-case-layout">
+      <img class="home-case-photo" src="/images/sander-the-good-roll.webp" alt={c.case.fotoAlt} width="1200" height="711" loading="lazy">
+      <div class="home-case-content">
+        <div class="home-case-meta">
+          <img src="/images/the-good-roll.png" alt="" width="662" height="663" loading="lazy">
+          <div>
+            <div class="lbl">{c.case.label}</div>
+            <p>{c.case.persoon}</p>
+          </div>
+        </div>
+        <h2 id="home-case-title">{c.case.quoteA}<span>{c.case.quoteB}</span></h2>
+        <p class="home-case-body">{c.case.body}</p>
+        <a href={c.case.link.href} class="home-case-link" data-case-link="the_good_roll">{c.case.link.label} &rarr;</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ERVARING / LOGO PROOF — ervaring van de mensen achter Finable, geen klantenlijst. -->
   <section style="background:var(--terracotta-tint)">
     <div class="wrap" style="padding-top:40px;padding-bottom:0">
@@ -79,15 +103,15 @@ const { copy: c } = Astro.props;
   <!-- NAVY ANKER · FINANCE-FUNCTIE -->
   <section class="navy" style="background:var(--navy)">
     <div class="wrap" style="padding-top:80px;padding-bottom:80px;text-align:center">
-      <div class="lbl" style="color:var(--terracotta);margin-bottom:20px">{c.functie.label}</div>
+      <div class="lbl" style="margin-bottom:20px">{c.functie.label}</div>
       <h2 style="font-size:clamp(28px,3.6vw,44px);color:var(--white);margin-bottom:44px">{c.functie.h2}</h2>
       <div class="flow" style="max-width:1000px;margin:0 auto;text-align:left">
         <div class="fn">{c.functie.flow[0]}</div>
-        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="#C4643A" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
+        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="var(--terracotta-on-dark)" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
         <div class="fn">{c.functie.flow[1]}</div>
-        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="#C4643A" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
+        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="var(--terracotta-on-dark)" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
         <div class="fn">{c.functie.flow[2]}</div>
-        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="#C4643A" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
+        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="var(--terracotta-on-dark)" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
         <div class="fn">{c.functie.flow[3]}</div>
       </div>
       <div style="height:1px;background:rgba(255,255,255,0.14);max-width:1000px;margin:44px auto 30px"></div>
@@ -149,27 +173,6 @@ const { copy: c } = Astro.props;
     </div>
   </section>
 
-  <!-- KLANTCASE -->
-  <section class="wrap" style="padding-top:8px;padding-bottom:72px">
-    <div class="rule" style="margin-bottom:52px"></div>
-    <div class="case" style="display:grid;grid-template-columns:auto minmax(0,1.7fr) clamp(185px,19vw,245px);gap:clamp(24px,3.5vw,48px);align-items:center">
-      <div style="display:flex;flex-direction:column;gap:16px">
-        <img src="/images/logos/logo-the-good-roll.webp" loading="lazy" alt={c.case.logoAlt} width="662" height="663" style="width:72px;height:72px;border-radius:999px;display:block">
-        <div>
-          <div class="lbl" style="color:var(--body);margin-bottom:6px">{c.case.label}</div>
-          <div style="font-size:15px;color:var(--body)">{c.case.persoon}</div>
-        </div>
-      </div>
-      <div>
-        <p style="font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,38px);color:var(--navy);line-height:1.2;margin-bottom:22px;text-wrap:balance">{c.case.quoteA}<span style="color:var(--terracotta)">{c.case.quoteB}</span></p>
-        <p style="font-size:16px;color:var(--body);max-width:640px;text-wrap:pretty">{c.case.body}</p>
-        <a href={c.case.link.href} data-case-link="the_good_roll" style="display:inline-block;margin-top:18px;font-size:15px;font-weight:600">{c.case.link.label} &rarr;</a>
-      </div>
-      <div class="case-img" style="aspect-ratio:1200/711;border-radius:12px;overflow:hidden"><img src="/images/sander-the-good-roll.webp" alt={c.case.fotoAlt} width="1200" height="711" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
-    </div>
-    <div class="rule" style="margin-top:52px"></div>
-  </section>
-
   <!-- ZEKERHEDEN -->
   <section style="background:var(--terracotta-tint)">
     <div class="wrap" style="padding-top:56px;padding-bottom:56px">
@@ -216,7 +219,7 @@ const { copy: c } = Astro.props;
             <details class="fin-faq"><summary><span class="fin-faq-q">{f.q}</span><span class="fin-faq-ic"></span></summary><div class="fin-faq-a"><p>{f.a}</p></div></details>
           ))}
         </div>
-        <div style="margin-top:26px"><a href={c.faq.alle.href} style="font-weight:600;font-size:15px;color:var(--terracotta)">{c.faq.alle.label} &rarr;</a></div>
+        <div style="margin-top:26px"><a href={c.faq.alle.href} style="font-weight:600;font-size:15px">{c.faq.alle.label} &rarr;</a></div>
       </div>
       <div class="endmod-cta" style="border-left:1px solid var(--on-dark-line);padding-left:clamp(28px,3vw,48px)">
         <div class="lbl" style="margin-bottom:20px">{c.eind.label}</div>
@@ -241,22 +244,99 @@ const { copy: c } = Astro.props;
 </div>
 
 <style is:global>
-  /* Hero-brandline (A2): klein en uppercase boven de H1; alleen 'in-house.' krijgt het terracotta-accent. */
-  .hero-brand{font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--on-dark-secondary)}
-  .hero-brand span{color:var(--terracotta)}
-  /* Zodra de hero éénkolommig wordt, krijgt "Elke maand." een eigen regel: hetzelfde ritme als op desktop,
-     en op mobiel voorkomt het dat de balanced wrap midden in "Wij runnen je finance." breekt. */
-  @media (max-width:1023px){ .hero-h1-b{display:block} }
-  /* De 'begin met één onderdeel'-regel: direct onder de introductie, iets rustiger gezet met een
-     terracotta accentlijn, zodat de introductie de kop blijft dragen en deze regel de drempel
-     verlaagt in plaats van om aandacht te concurreren. */
-  .hero-start{margin-top:16px;padding-left:16px;border-left:2px solid var(--terracotta);font-size:16px;color:var(--on-dark-secondary);line-height:1.6;max-width:560px;text-wrap:pretty}
-  a{transition:opacity .15s}
-  a:hover{opacity:.72}
-  .on-dark-link:hover{color:var(--terracotta);opacity:1}
+  .wrap.home-hero {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);
+    gap:clamp(36px,4.6vw,72px);
+    align-items:center;
+    padding-top:clamp(52px,5vw,76px);
+    padding-bottom:clamp(52px,5.5vw,82px);
+  }
+  .home-hero-title {
+    font-size:clamp(38px,4.6vw,56px);
+    line-height:1.05;
+    margin-bottom:22px;
+  }
+  .home-hero-title span { display:block }
+  .home-hero-intro {
+    max-width:32em;
+    font-size:clamp(16px,1.55vw,20px);
+    color:var(--on-dark-secondary);
+    text-wrap:pretty;
+  }
+  .home-hero-actions {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:12px 26px;
+    margin-top:26px;
+  }
+  .home-hero-link { color:var(--white);font-size:15px;font-weight:600 }
+  .home-hero-link:hover { color:var(--terracotta-text);text-decoration:underline }
+  .home-team { margin:0 }
+  .home-team-portraits {
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:8px;
+    height:clamp(245px,23vw,324px);
+  }
+  .home-team-portraits img {
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:0;
+    object-fit:cover;
+    object-position:center 36%;
+    border-radius:12px;
+  }
+  .home-team-lead { grid-row:span 2;display:block;min-height:0 }
+  .home-team-caption {
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+    gap:8px;
+    margin-top:12px;
+    color:var(--on-dark-secondary);
+    font-size:14px;
+    line-height:1.45;
+  }
+  .home-team-caption strong { display:block;color:var(--white);font-weight:600 }
+  .home-case { background:var(--section) }
+  .wrap.home-case-layout {
+    display:grid;
+    grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
+    align-items:center;
+    gap:clamp(24px,4.5vw,64px);
+    padding-block:clamp(36px,5vw,68px);
+  }
+  .home-case-photo {
+    width:100%;
+    height:auto;
+    aspect-ratio:1200/711;
+    object-fit:cover;
+    border-radius:14px;
+  }
+  .home-case-meta { display:flex;align-items:center;gap:12px;margin-bottom:16px }
+  .home-case-meta img { width:42px;height:42px;border-radius:50% }
+  .home-case-meta p { color:var(--body);font-size:14px;margin-top:3px }
+  .home-case-content h2 { font-size:clamp(26px,3vw,40px);line-height:1.14;text-wrap:balance }
+  .home-case-content h2 span { color:var(--terracotta-text) }
+  .home-case-body { margin-top:14px;color:var(--body);text-wrap:pretty }
+  .home-case-link { display:inline-block;margin-top:12px;font-size:15px;font-weight:600 }
+  .home-case-link:hover { text-decoration:underline }
+  @media (max-width:1023px) {
+    .home-hero { grid-template-columns:1fr }
+    .home-team { display:none }
+  }
+  @media (max-width:639px) {
+    .wrap.home-hero { padding-block:36px 32px }
+    .home-hero-title { margin-bottom:16px }
+    .home-hero-actions { display:grid;gap:0;margin-top:20px }
+    .home-case-layout { grid-template-columns:1fr }
+  }
   .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:18px;align-items:start}
   .flow .fn{font-family:'Playfair Display',serif;font-size:clamp(17px,1.5vw,21px);color:var(--white)}
-  .flow .fa{align-self:center;color:var(--terracotta)}
+  .flow .fa{align-self:center}
   /* KANTOREN-banner: tekst links, tekstlink rechts. Geen kaart, geen achtergrond, alleen een
      dunne regel erboven. Zo blijft de aanvullende markt zichtbaar zonder een tweede propositie
      te suggereren. */
@@ -280,27 +360,23 @@ const { copy: c } = Astro.props;
   details.fin-faq>summary::-webkit-details-marker{display:none}
   .fin-faq-q{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(17px,1.7vw,20px);color:var(--navy);line-height:1.35;letter-spacing:-0.01em}
   .fin-faq-ic{position:relative;width:17px;height:17px;flex-shrink:0;margin-top:6px}
-  .fin-faq-ic::before,.fin-faq-ic::after{content:"";position:absolute;background:var(--terracotta);transition:opacity .2s}
+  .fin-faq-ic::before,.fin-faq-ic::after{content:"";position:absolute;background:var(--terracotta-text);transition:opacity .2s}
   .fin-faq-ic::before{left:0;top:7.5px;width:17px;height:2px}
   .fin-faq-ic::after{left:7.5px;top:0;width:2px;height:17px}
   details.fin-faq[open] .fin-faq-ic::after{opacity:0}
-  details.fin-faq>summary:hover .fin-faq-q{color:var(--terracotta)}
+  details.fin-faq>summary:hover .fin-faq-q{color:var(--terracotta-text)}
   .fin-faq-a{max-width:720px;padding:0 0 28px;font-size:15.5px;color:var(--body);line-height:1.72}
   @media (max-width:1023px){
-  .hero{grid-template-columns:1fr!important;gap:40px!important}
   .flow{grid-template-columns:1fr;gap:16px}
   .flow .fa{transform:rotate(90deg);justify-self:start}
   .cols4,.cols4t{grid-template-columns:1fr 1fr;gap:26px 0}
   .cols4>div,.cols4t>div{padding:22px 0;border-left:none;border-top:1px solid var(--line)}
   .cols4>div:nth-child(-n+2),.cols4t>div:nth-child(-n+2){border-top:none}
-  .case{grid-template-columns:1fr!important;gap:28px!important}
-  .case-img{max-width:420px}
   .endmod{grid-template-columns:1fr!important;gap:36px!important}
   .endmod>div:last-child{border-left:none!important;padding-left:0!important;border-top:1px solid var(--on-dark-line);padding-top:36px!important}
   }
   /* Responsive (bouwopdracht §5): 1024 / 640 */
   @media (max-width:1023px){
-    .hero-media{display:none}
     .cols4,.cols4t{grid-template-columns:1fr 1fr!important}
     .tim-row{grid-template-columns:1fr!important}
     .tim-row>div:first-child{max-width:150px}
@@ -338,7 +414,7 @@ const { copy: c } = Astro.props;
      dan de tekst zelf, precies in het midden van deze sectie. */
   .fv-src>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--terracotta)}
   .fv-src>summary::-webkit-details-marker{display:none}
-  .fv-src>summary:hover{opacity:.72}
+  .fv-src>summary:hover{text-decoration:underline}
   .fv-ic{position:relative;width:11px;height:11px;flex-shrink:0}
   .fv-ic::before,.fv-ic::after{content:"";position:absolute;background:var(--terracotta);transition:opacity .2s}
   .fv-ic::before{left:0;top:4.5px;width:11px;height:2px}
