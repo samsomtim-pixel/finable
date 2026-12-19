@@ -8,6 +8,7 @@ export const PAGE_MAP: { nl: string; en: string }[] = [
   { nl: '/hoe-het-werkt', en: '/en/how-it-works' },
   { nl: '/over', en: '/en/about' },
   { nl: '/indicatie', en: '/en/estimate' },
+  { nl: '/prijscheck', en: '/en/cost-check' },
   { nl: '/gesprek', en: '/en/book-a-call' },
   { nl: '/finance-voor-scaleups', en: '/en/finance-for-scaleups' },
   { nl: '/voor-boekhouders', en: '/en/for-accounting-firms' },

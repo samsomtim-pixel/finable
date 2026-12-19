@@ -1,0 +1,402 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Button from './Button.astro';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = {
+  nl: {
+    title: 'Prijscheck finance uitbesteden | Finable',
+    description: 'Vergelijk je huidige financekosten met een door Finable bevestigde maandprijs. Neem mee welke kosten je zelf blijft dragen.',
+    heading: 'Wat betaal je nu voor finance?',
+    intro: 'Reken je huidige kosten door en vergelijk ze met een door Finable bevestigde prijs. Gebruik voor beide dezelfde werkzaamheden en dezelfde btw-basis.',
+    inputHeading: 'Jouw maandelijkse kosten',
+    numberFormat: 'Vul bedragen in euro’s in, bijvoorbeeld 2500 of 2.500,50.',
+    invalid: 'Vul een geldig bedrag van nul of meer in, met maximaal twee decimalen.',
+    fields: [
+      { key: 'current', label: 'Huidige totale maandkosten', note: 'Tel voor het gekozen werk onder meer salaris, werkgeverslasten, externe ondersteuning en software mee. Neem jaarlijkse kosten gedeeld door twaalf op.', required: true },
+      { key: 'fee', label: 'Bevestigde maandprijs van Finable', note: 'Laat dit veld leeg als je nog geen prijs van Finable hebt.', required: false },
+      { key: 'retained', label: 'Maandelijkse kosten die je zelf blijft dragen', note: 'Denk aan software, je accountant of werk dat bij je team blijft. Laat dit veld leeg als er geen kosten overblijven voor deze werkzaamheden.', required: false },
+    ],
+    optional: 'optioneel',
+    resultHeading: 'Jouw vergelijking',
+    empty: 'Vul je huidige maandkosten in om te zien wat je op jaarbasis betaalt.',
+    noQuote: 'Met een bevestigde maandprijs zie je ook het verschil per maand en per jaar.',
+    currentYear: 'Huidige kosten per jaar',
+    newMonth: 'Nieuwe kosten per maand',
+    newYear: 'Nieuwe kosten per jaar',
+    saveMonth: 'Besparing per maand',
+    saveYear: 'Besparing per jaar',
+    moreMonth: 'Extra kosten per maand',
+    moreYear: 'Extra kosten per jaar',
+    equalMonth: 'Verschil per maand',
+    equalYear: 'Verschil per jaar',
+    note: 'Jaarbedragen zijn twaalf keer de maandkosten. Houd eenmalige kosten, zoals de overdracht, apart. Je invoer blijft in deze pagina.',
+    estimate: 'Vraag een persoonlijke prijsindicatie aan',
+    estimatePath: '/indicatie',
+    pricing: 'Lees hoe de maandprijs wordt bepaald',
+    pricingPath: '/finance-uitbesteden#prijs',
+    noScript: 'Zet JavaScript aan om de prijscheck te gebruiken. Je kunt ook direct een prijsindicatie aanvragen.',
+  },
+  en: {
+    title: 'Finance Outsourcing Cost Check | Finable',
+    description: 'Compare your current finance costs with a confirmed monthly Finable fee and any costs you would keep paying.',
+    heading: 'What do you pay for finance today?',
+    intro: 'Work out what you pay today and compare it with a confirmed Finable fee. Use the same scope of work and VAT basis for both.',
+    inputHeading: 'Your monthly costs',
+    numberFormat: 'Enter amounts in euros, for example 2500 or 2,500.50.',
+    invalid: 'Enter a valid amount of zero or more, with up to two decimal places.',
+    fields: [
+      { key: 'current', label: 'Current total monthly costs', note: 'Include salary, employer costs, outside support and software for the work in scope. Divide any annual costs by twelve.', required: true },
+      { key: 'fee', label: 'Confirmed Finable monthly fee', note: 'Leave this blank if Finable has yet to confirm a fee.', required: false },
+      { key: 'retained', label: 'Monthly costs you would keep paying', note: 'Think of software, your accountant or work your own team will keep doing. Leave this blank if there are no remaining costs for this work.', required: false },
+    ],
+    optional: 'optional',
+    resultHeading: 'Your comparison',
+    empty: 'Enter your current monthly costs to see what you pay per year.',
+    noQuote: 'Enter a confirmed monthly fee to see the difference per month and per year.',
+    currentYear: 'Current annual costs',
+    newMonth: 'New monthly costs',
+    newYear: 'New annual costs',
+    saveMonth: 'Monthly savings',
+    saveYear: 'Annual savings',
+    moreMonth: 'Extra monthly costs',
+    moreYear: 'Extra annual costs',
+    equalMonth: 'Monthly difference',
+    equalYear: 'Annual difference',
+    note: 'Annual amounts are twelve times the monthly costs. Consider one-off costs such as handover separately. Your entries stay on this page.',
+    estimate: 'Get a personalised estimate',
+    estimatePath: '/en/estimate',
+    pricing: 'See how we set your monthly fee',
+    pricingPath: '/en/finance-outsourcing#pricing',
+    noScript: 'Enable JavaScript to use the cost check. You can also request an estimate directly.',
+  },
+}[lang];
+
+const differenceLabels = {
+  savings: [copy.saveMonth, copy.saveYear],
+  increase: [copy.moreMonth, copy.moreYear],
+  equal: [copy.equalMonth, copy.equalYear],
+};
+---
+<Layout title={copy.title} description={copy.description}>
+  <Header />
+  <main>
+    <section class="hero-navy cost-hero">
+      <div class="wrap cost-hero-inner">
+        <h1>{copy.heading}</h1>
+        <p>{copy.intro}</p>
+      </div>
+    </section>
+
+    <section class="wrap cost-grid" data-price-check data-lang={lang} data-difference-labels={JSON.stringify(differenceLabels)} aria-label={copy.resultHeading}>
+      <div class="cost-card">
+        <h2>{copy.inputHeading}</h2>
+        <p class="cost-description" id="cost-number-format">{copy.numberFormat}</p>
+        <noscript><p class="cost-description">{copy.noScript}</p></noscript>
+        {copy.fields.map(({ key, label, note, required }) => (
+          <div class="cost-field">
+            <label for={`cost-${key}`}>
+              {label}{!required && <span class="cost-optional"> ({copy.optional})</span>}
+            </label>
+            <p class="cost-helper" id={`cost-${key}-note`}>{note}</p>
+            <div class="cost-input">
+              <span aria-hidden="true">€</span>
+              <input
+                id={`cost-${key}`}
+                data-cost-input={key}
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                spellcheck="false"
+                required={required}
+                aria-describedby={`cost-${key}-note cost-number-format`}
+              />
+            </div>
+            <p class="cost-error" id={`cost-${key}-error`} hidden>{copy.invalid}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="cost-card cost-summary">
+        <h2>{copy.resultHeading}</h2>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="cost-description" data-cost-empty>{copy.empty}</p>
+          <dl class="cost-results" data-cost-results hidden>
+            <div>
+              <dt>{copy.currentYear}</dt>
+              <dd data-cost-result="current-year"></dd>
+            </div>
+            <div data-cost-comparison hidden>
+              <dt>{copy.newMonth}</dt>
+              <dd data-cost-result="new-month"></dd>
+            </div>
+            <div data-cost-comparison hidden>
+              <dt>{copy.newYear}</dt>
+              <dd data-cost-result="new-year"></dd>
+            </div>
+            <div data-cost-comparison hidden>
+              <dt data-cost-label="month">{copy.equalMonth}</dt>
+              <dd data-cost-result="difference-month"></dd>
+            </div>
+            <div data-cost-comparison hidden>
+              <dt data-cost-label="year">{copy.equalYear}</dt>
+              <dd data-cost-result="difference-year"></dd>
+            </div>
+          </dl>
+          <p class="cost-description" data-cost-no-quote hidden>{copy.noQuote}</p>
+        </div>
+
+        <p class="cost-note">{copy.note}</p>
+        <div class="cost-actions">
+          <Button href={copy.estimatePath}>{copy.estimate} &rarr;</Button>
+          <a href={copy.pricingPath}>{copy.pricing} &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const calculator = document.querySelector<HTMLElement>('[data-price-check]');
+
+  if (calculator) {
+    const dutch = calculator.dataset.lang === 'nl';
+    const amountPattern = dutch
+      ? /^(\d+|\d{1,3}(?:[. \u00a0\u202f]\d{3})+)(?:,(\d{1,2}))?$/
+      : /^(\d+|\d{1,3}(?:[, \u00a0\u202f]\d{3})+)(?:\.(\d{1,2}))?$/;
+    const currencyFormat = new Intl.NumberFormat(dutch ? 'nl-NL' : 'en-GB', {
+      style: 'currency',
+      currency: 'EUR',
+    });
+    const labels = JSON.parse(calculator.dataset.differenceLabels!) as Record<'savings' | 'increase' | 'equal', [string, string]>;
+    const inputs = {
+      current: calculator.querySelector<HTMLInputElement>('[data-cost-input="current"]')!,
+      fee: calculator.querySelector<HTMLInputElement>('[data-cost-input="fee"]')!,
+      retained: calculator.querySelector<HTMLInputElement>('[data-cost-input="retained"]')!,
+    };
+    const empty = calculator.querySelector<HTMLElement>('[data-cost-empty]')!;
+    const results = calculator.querySelector<HTMLElement>('[data-cost-results]')!;
+    const noQuote = calculator.querySelector<HTMLElement>('[data-cost-no-quote]')!;
+    const comparison = calculator.querySelectorAll<HTMLElement>('[data-cost-comparison]');
+    const monthlyLabel = calculator.querySelector<HTMLElement>('[data-cost-label="month"]')!;
+    const annualLabel = calculator.querySelector<HTMLElement>('[data-cost-label="year"]')!;
+
+    // Leave room for two monthly amounts added together and then annualised.
+    const maxMonthlyCents = Math.floor(Number.MAX_SAFE_INTEGER / 24);
+
+    function readAmount(input: HTMLInputElement): number | undefined {
+      const value = input.value.trim().replace(/^€\s*/, '');
+      const match = amountPattern.exec(value);
+      const cents = match
+        ? Number(match[1].replace(/\D/g, '')) * 100 + Number((match[2] ?? '').padEnd(2, '0'))
+        : undefined;
+      const invalid = input.value.trim() !== '' && (cents === undefined || cents > maxMonthlyCents);
+      const error = document.getElementById(`${input.id}-error`)!;
+      error.hidden = !invalid;
+      input.setAttribute('aria-invalid', String(invalid));
+      input.setAttribute('aria-describedby', `${input.id}-note cost-number-format${invalid ? ` ${error.id}` : ''}`);
+      return invalid ? undefined : cents;
+    }
+
+    function showAmount(key: string, cents: number, positive = false) {
+      const output = document.querySelector<HTMLElement>(`[data-cost-result="${key}"]`)!;
+      output.textContent = `${positive ? '+' : ''}${currencyFormat.format(cents / 100)}`;
+    }
+
+    function updateComparison() {
+      const current = readAmount(inputs.current);
+      const fee = readAmount(inputs.fee);
+      const retained = readAmount(inputs.retained);
+      const showComparison = current !== undefined && fee !== undefined
+        && (retained !== undefined || inputs.retained.value.trim() === '');
+
+      empty.hidden = current !== undefined;
+      results.hidden = current === undefined;
+      noQuote.hidden = current === undefined || inputs.fee.value.trim() !== '';
+      comparison.forEach((row) => { row.hidden = !showComparison; });
+
+      if (current === undefined) return;
+      showAmount('current-year', current * 12);
+      if (!showComparison) return;
+
+      const newCosts = fee + (retained ?? 0);
+      const difference = current - newCosts;
+      const direction = difference > 0 ? 'savings' : difference < 0 ? 'increase' : 'equal';
+
+      showAmount('new-month', newCosts);
+      showAmount('new-year', newCosts * 12);
+      monthlyLabel.textContent = labels[direction][0];
+      annualLabel.textContent = labels[direction][1];
+      showAmount('difference-month', Math.abs(difference), direction === 'savings');
+      showAmount('difference-year', Math.abs(difference) * 12, direction === 'savings');
+    }
+
+    calculator.addEventListener('input', updateComparison);
+    updateComparison();
+  }
+</script>
+
+<style>
+  .cost-hero {
+    background: var(--navy);
+  }
+
+  .cost-hero-inner {
+    padding-block: 48px;
+  }
+
+  .cost-hero h1 {
+    max-width: 760px;
+    font-size: clamp(32px, 4.6vw, 56px);
+    text-wrap: balance;
+  }
+
+  .cost-hero p {
+    max-width: 640px;
+    margin-top: 18px;
+    color: var(--on-dark-secondary);
+    font-size: clamp(16px, 1.8vw, 20px);
+    text-wrap: pretty;
+  }
+
+  .cost-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(20px, 3.5vw, 44px);
+    align-items: start;
+    padding-block: clamp(28px, 5vw, 64px);
+  }
+
+  .cost-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: clamp(20px, 3.2vw, 36px);
+  }
+
+  .cost-summary {
+    background: var(--section);
+  }
+
+  .cost-card h2 {
+    margin-bottom: 12px;
+    font-size: clamp(23px, 2.6vw, 32px);
+  }
+
+  .cost-description, .cost-helper, .cost-note {
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .cost-field {
+    margin-top: 24px;
+  }
+
+  .cost-field label {
+    font-weight: 600;
+  }
+
+  .cost-optional {
+    font-weight: 400;
+  }
+
+  .cost-helper, .cost-error, .cost-note {
+    font-size: 14px;
+  }
+
+  .cost-helper, .cost-error {
+    margin-top: 4px;
+  }
+
+  .cost-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    border: 1px solid var(--body);
+    border-radius: 6px;
+    padding-left: 12px;
+  }
+
+  .cost-input:focus-within {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .cost-input input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 12px 8px 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    outline: none;
+  }
+
+  .cost-error {
+    color: #962e19;
+  }
+
+  .cost-results {
+    margin-block: 18px;
+  }
+
+  .cost-results > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    border-bottom: 1px solid var(--line);
+    padding-block: 10px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .cost-results dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cost-note {
+    margin-top: 20px;
+  }
+
+  .cost-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 20px;
+  }
+
+  .cost-actions :global(.btn) {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .cost-actions a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  @media (max-width: 780px) {
+    .cost-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
