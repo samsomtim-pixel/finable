@@ -1,7 +1,9 @@
-/* Design tokens — exact dezelfde waarden als in de prototypes. */
+/* Design tokens */
 :root {
   --navy: #1B3A5C;
-  --terracotta: #C4643A;
+  --terracotta: #A9522E;
+  --terracotta-on-dark: #E59772;
+  --terracotta-text: var(--terracotta);
   --body: #5F6B76;
   --line: #E5E5E1;
   --white: #FFFFFF;

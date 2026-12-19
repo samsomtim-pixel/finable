@@ -6,13 +6,11 @@ export interface Link { href: string; label: string }
 export interface HomeCopy {
   meta: { title: string; description: string };
   hero: {
-    eyebrowA: string; eyebrowB: string;
     h1a: string; h1b: string;
     sub: string;
-    /** Eén regel direct onder de introductie: je hoeft niet alles tegelijk over te dragen. */
-    start: string;
     cta: Link; secondary: Link;
-    imgAlt: string;
+    leadRole: string;
+    teamLabel: string;
   };
   herken: { h2: string; aside: string; items: { h3: string; p: string }[] };
   /** Bescheiden verwijzing naar de aanvullende markt van boekhoud- en accountantskantoren, laag op
@@ -31,7 +29,7 @@ export interface HomeCopy {
   };
   situatie: { h2: string; compare: Link; items: { label: string; p: string; link?: Link }[] };
   case: {
-    logoAlt: string; label: string; persoon: string;
+    label: string; persoon: string;
     quoteA: string; quoteB: string;
     body: string; link: Link; fotoAlt: string;
   };

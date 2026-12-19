@@ -1,0 +1,140 @@
+---
+interface Props {
+  lang?: 'nl' | 'en';
+}
+
+const { lang = 'nl' } = Astro.props;
+const copy = lang === 'en'
+  ? {
+      label: "You'll speak with Tim",
+      heading: 'Book your call with Tim.',
+      duration: '30 minutes · Online',
+      portraitAlt: 'Tim Samsom, founder of Finable',
+      calendarLabel: 'Pick a date and time for your call with Tim',
+      direct: 'Choose a time in Calendly',
+      confirmation: "No obligations. You'll receive a confirmation by email.",
+    }
+  : {
+      label: 'Je spreekt met Tim',
+      heading: 'Kies een moment dat uitkomt.',
+      duration: '30 minuten · vrijblijvend',
+      portraitAlt: 'Tim Samsom, oprichter van Finable',
+      calendarLabel: 'Kies een datum en tijd voor je gesprek met Tim',
+      direct: 'Kies een tijd in Calendly',
+      confirmation: 'Geen verplichtingen. Je ontvangt een bevestiging per e-mail.',
+    };
+
+const calendlyUrl = 'https://calendly.com/tim-finable/30min';
+const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffffff&text_color=1b3a5c&primary_color=a9522e`;
+---
+
+<div class="book-card">
+  <div class="book-intro">
+    <div>
+      <div class="lbl">{copy.label}</div>
+      <h2>{copy.heading}</h2>
+      <p>{copy.duration}</p>
+    </div>
+    <img src="/images/tim-samsom.webp" alt={copy.portraitAlt} width="84" height="84" />
+  </div>
+
+  <div class="booking-calendar" data-booking-calendar>
+    <a class="btn calendar-link" data-calendly-direct data-cta="open_calendly" href={calendlyUrl}>
+      {copy.direct} <span aria-hidden="true">&rarr;</span>
+    </a>
+    <div class="calendly-inline-widget" data-calendly data-url={embedUrl} aria-label={copy.calendarLabel} hidden></div>
+  </div>
+
+  <p class="booking-confirmation">
+    <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="8" width="12" height="8" rx="1.5"/><path d="M6 8V6a3 3 0 016 0v2"/></svg>
+    {copy.confirmation}
+  </p>
+</div>
+
+<style>
+  .book-card{--terracotta-text:var(--terracotta);background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,34px);min-width:0}
+  .book-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:24px}
+  .book-intro .lbl{margin-bottom:12px}
+  .book-intro h2{font-size:clamp(22px,2.4vw,28px);line-height:1.14;margin-bottom:8px}
+  .book-intro p{font-size:15px;color:var(--body)}
+  .book-intro img{width:84px;height:84px;border-radius:14px;object-fit:cover;display:block}
+  .booking-calendar{display:grid;border-top:1px solid var(--line);padding-top:16px}
+  .calendar-link{text-align:center;white-space:normal}
+  .booking-calendar[data-embedded] .calendar-link{justify-self:end;background:transparent;color:var(--terracotta);font-size:14px;padding:7px 0;margin-bottom:6px;text-decoration:underline;text-underline-offset:3px}
+  .calendly-inline-widget{width:100%;min-width:0;height:660px;min-height:660px;overflow:hidden}
+  .calendly-inline-widget[hidden]{display:none}
+  .booking-confirmation{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:13px;color:var(--body)}
+  .booking-confirmation svg{flex-shrink:0}
+  @media (max-width:380px){.book-intro img{width:64px;height:64px}}
+</style>
+
+<script>
+  import { hasConsent, language, onConsentChange, trackOnce, utmParams } from '../scripts/analytics';
+
+  const region = document.querySelector<HTMLElement>('[data-booking-calendar]');
+  const widget = region?.querySelector<HTMLElement>('[data-calendly]');
+  const direct = region?.querySelector<HTMLAnchorElement>('[data-calendly-direct]');
+
+  if (region && widget && direct) {
+    const directUrl = direct.href;
+    const embedUrl = widget.dataset.url!;
+    const calendlyOrigin = new URL(directUrl).origin;
+    // Reserve room for the wide calendar layout. Narrower cards use the hosted calendar.
+    const minCalendarWidth = 450;
+    let embedState: 'idle' | 'requested' | 'unavailable' = 'idle';
+
+    const attributedUrl = (base: string) => {
+      const url = new URL(base);
+      for (const [key, value] of Object.entries(utmParams())) url.searchParams.set(key, value);
+      return url;
+    };
+
+    const updateDirectUrl = () => { direct.href = attributedUrl(directUrl).toString(); };
+    const updateEmbedUrl = () => {
+      if (widget.querySelector('iframe')) return;
+      const url = attributedUrl(embedUrl);
+      if (hasConsent('analytics') === true) url.searchParams.set('hide_gdpr_banner', '1');
+      widget.dataset.url = url.toString();
+    };
+
+    const updateLayout = () => {
+      const hasRoom = region.clientWidth >= minCalendarWidth;
+      const showEmbed = hasRoom && embedState !== 'unavailable';
+      widget.hidden = !showEmbed;
+      region.toggleAttribute('data-embedded', showEmbed);
+      if (!hasRoom || embedState !== 'idle') return;
+
+      embedState = 'requested';
+      updateEmbedUrl();
+      const script = document.createElement('script');
+      script.src = 'https://assets.calendly.com/assets/external/widget.js';
+      script.async = true;
+      script.addEventListener('error', () => { embedState = 'unavailable'; updateLayout(); }, { once: true });
+      document.head.appendChild(script);
+    };
+
+    updateDirectUrl();
+    direct.addEventListener('click', updateDirectUrl);
+    updateLayout();
+    new ResizeObserver(updateLayout).observe(region);
+    onConsentChange(updateEmbedUrl);
+
+    type CalendlyMessage = { event?: string; payload?: { height?: string } };
+    window.addEventListener('message', (event: MessageEvent<CalendlyMessage | null>) => {
+      const iframe = widget.querySelector('iframe');
+      if (event.origin !== calendlyOrigin || !iframe || event.source !== iframe.contentWindow) return;
+
+      if (event.data?.event === 'calendly.page_height') {
+        // The first sizing message may arrive before the Calendly content renders.
+        const height = Number.parseFloat(event.data.payload?.height ?? '');
+        const minimum = Number.parseFloat(getComputedStyle(widget).minHeight);
+        if (height > 0 && height < 6000) widget.style.height = height > minimum ? `${Math.ceil(height)}px` : '';
+      }
+      if (event.data?.event === 'calendly.event_scheduled') {
+        trackOnce('book_call_complete', 'book_call_complete', {
+          booking_provider: 'calendly', booking_type: '30min', language: language(), page_path: location.pathname,
+        });
+      }
+    });
+  }
+</script>
