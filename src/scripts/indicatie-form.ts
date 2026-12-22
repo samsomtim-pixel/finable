@@ -65,6 +65,19 @@ if (form) {
     });
   });
   const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const revealStep = () => {
+    sync();
+    const heading = document.querySelector<HTMLElement>(`[data-leftstep="${step}"] h2`);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    if (heading && window.matchMedia('(max-width: 1023px)').matches) {
+      heading.scrollIntoView({ block: 'start' });
+    } else {
+      toTop();
+    }
+  };
 
   type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
   const firstInvalid = (scope: ParentNode): Control | null => scope.querySelector<Control>('input:invalid, select:invalid, textarea:invalid');
@@ -91,13 +104,14 @@ if (form) {
     // Client-side validatie voor de UX; de server valideert opnieuw.
     if (!validateStep(step)) return;
     trackEvent('indication_step_complete', { step_number: step, step_name: STEP_NAMES[step] || String(step), locale: lang });
-    step = Math.min(3, step + 1); sync(); toTop();
+    step = Math.min(3, step + 1);
+    revealStep();
   }));
   form.querySelectorAll('[data-step-prev]').forEach((b) => b.addEventListener('click', () => {
     const from = step;
     step = Math.max(1, step - 1);
     if (step !== from) trackEvent('indication_back', { from_step: from, to_step: step, locale: lang });
-    sync(); toTop();
+    revealStep();
   }));
 
   const val = (n: string) => (form.elements.namedItem(n) as Control | null)?.value ?? '';

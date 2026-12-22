@@ -121,24 +121,42 @@ const t = lang === 'en'
     .nav-toggle{display:flex}
     .nav-cta{min-height:44px;display:inline-flex;align-items:center}
     header nav > div{gap:16px}
+    .nav-panel{
+      --nav-top:101px;
+      max-height:calc(100vh - var(--nav-top));
+      max-height:calc(100dvh - var(--nav-top));
+      overflow-y:auto;
+      overscroll-behavior-y:contain;
+    }
+    .nav-panel .wrap{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   }
   @media (max-width:639px){
     .nav-cta{display:none}
+    .nav-panel{--nav-top:72px}
     .lang-switch-bar{display:none}
     .lang-switch-panel{display:inline-flex}
   }
 </style>
 
 <script>
-  // Mobiel menu: één toggle, geen framework.
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const panel = document.getElementById('nav-panel');
   if (toggle && panel) {
-    toggle.addEventListener('click', () => {
-      const open = panel.hidden;
+    const setMenu = (open: boolean) => {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? (toggle.dataset.labelOpen || 'Menu sluiten') : (toggle.dataset.labelClosed || 'Menu'));
+      if (open) panel.scrollTop = 0;
+    };
+
+    toggle.addEventListener('click', () => setMenu(panel.hidden));
+    toggle.closest('header')?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || panel.hidden) return;
+      setMenu(false);
+      toggle.focus();
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setMenu(false);
     });
   }
 

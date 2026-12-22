@@ -183,4 +183,35 @@ const articleSchema = article
     a[aria-label="Finable"]{padding:7px 0;margin:-7px 0}
     .lang-switch a{padding-left:8px;padding-right:8px}
   }
+  @media (max-width:639px){
+    /* CookieYes wijzigt de voorkeuren zelf. Op telefoons staat de heropenknop in de
+       ruimte tussen het logo en de menuknop, zodat die niet over de pagina zweeft. */
+    body .cky-btn-revisit-wrapper{
+      position:absolute !important;
+      inset:14px 76px auto auto !important;
+      width:44px;
+      height:44px;
+    }
+    body .cky-btn-revisit-wrapper .cky-btn-revisit{
+      display:grid;
+      place-items:center;
+      width:100%;
+      height:100%;
+    }
+    body .cky-consent-container .cky-consent-bar{
+      padding:14px 16px max(12px,env(safe-area-inset-bottom)) !important;
+      max-height:100vh;
+      max-height:100dvh;
+      overflow-y:auto;
+      overscroll-behavior-y:contain;
+    }
+    body .cky-consent-container .cky-title{margin-bottom:6px;line-height:1.35}
+    body .cky-consent-container .cky-notice-des{line-height:1.45}
+    body .cky-consent-container .cky-notice-btn-wrapper{gap:6px;margin-top:10px}
+    body .cky-consent-container .cky-notice-btn-wrapper .cky-btn{
+      min-height:44px;
+      margin:0;
+      padding:8px 12px;
+    }
+  }
 </style>

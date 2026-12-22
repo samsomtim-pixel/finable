@@ -85,7 +85,7 @@ const cadences = [
         <section id="worksheet">
           <h2>Finance ownership worksheet</h2>
           <p>Use the three illustrative rows as a starting point. Add two of your own tasks below, or copy the five column headings into a spreadsheet for the rest of the team. Entries stay on this page until you reload or leave.</p>
-          <p class="scroll-hint" id="worksheet-scroll-hint">Scroll across the worksheet to see all five columns.</p>
+          <p class="scroll-hint" id="worksheet-scroll-hint"><span aria-hidden="true">↔</span> Scroll across the worksheet to see all five columns.</p>
           <div class="worksheet-scroll" role="region" aria-label="Finance worksheet" aria-describedby="worksheet-scroll-hint" tabindex="0">
             <table>
               <caption>Examples and editable rows for mapping finance work</caption>
@@ -293,6 +293,10 @@ const cadences = [
     font-size: 14px;
   }
 
+  .scroll-hint span {
+    display: none;
+  }
+
   .worksheet-scroll {
     max-width: 100%;
     margin-top: 8px;
@@ -386,6 +390,22 @@ const cadences = [
 
     .guide-toc a {
       padding-block: 8px;
+    }
+  }
+
+  @media (max-width: 667px) {
+    .guide-article .scroll-hint {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--section);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .scroll-hint span {
+      display: inline;
     }
   }
 

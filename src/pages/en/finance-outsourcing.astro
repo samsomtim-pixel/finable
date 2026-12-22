@@ -153,6 +153,7 @@ const pageLinks = [
           <h2 id="responsibilities-title">Who prepares, reviews and approves the work?</h2>
           <p>Your point of contact is in the Netherlands, and the delivery team is based in India. Before work starts, we agree who can access each system, who reviews the work and what your team approves.</p>
         </header>
+        <p class="table-scroll-hint"><span aria-hidden="true">↔</span> Swipe or scroll to see all columns.</p>
         <div class="table-wrap" role="region" aria-label="Example allocation of finance responsibilities" tabindex="0">
           <table>
             <caption>Example of how the work is divided</caption>
@@ -416,6 +417,10 @@ const pageLinks = [
     margin-top: 26px;
   }
 
+  .table-scroll-hint {
+    display: none;
+  }
+
   .table-wrap {
     overflow-x: auto;
   }
@@ -536,6 +541,20 @@ const pageLinks = [
     .steps,
     .pricing-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 687px) {
+    .table-scroll-hint {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 8px 12px;
+      background: var(--section);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
     }
   }
 
