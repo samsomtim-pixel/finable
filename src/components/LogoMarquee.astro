@@ -4,7 +4,7 @@
  * logorail van rechts naar links. Sequence B is een exacte kopie van A;
  * de track schuift precies één sequence-breedte op, dus de loop is naadloos.
  * Logo's in eigen merkkleuren, optisch genormaliseerd via --h.
- * Bij prefers-reduced-motion: geen animatie, één statische, wrappende rij.
+ * Op mobiel en bij verminderde beweging staan de logo's stil en lopen ze door op nieuwe rijen.
  */
 const logos = [
   { src: '/images/logos/logo-trunkrs.svg',         alt: 'Trunkrs',          w: 501, h: 72,  hd: 26, hm: 22 },
@@ -80,14 +80,14 @@ const logos = [
     .marquee:hover .track{animation-play-state:paused}
     .seq img:hover{opacity:1}
   }
-  @media (max-width:639px){
-    .marquee{--dur:37s}
-    .seq img{height:var(--hm)}
-  }
-  @media (prefers-reduced-motion:reduce){
+  @media (max-width:639px), (prefers-reduced-motion:reduce){
     .marquee{-webkit-mask-image:none;mask-image:none}
     .track{animation:none;width:auto;will-change:auto}
     .seq{flex-wrap:wrap;justify-content:center;row-gap:28px;column-gap:clamp(32px,4vw,56px);padding-right:0;flex:1 1 auto}
     .seq[aria-hidden="true"]{display:none}
+  }
+  @media (max-width:639px){
+    .seq{gap:20px;padding-inline:24px}
+    .seq img{height:var(--hm);max-width:100%}
   }
 </style>

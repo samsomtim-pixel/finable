@@ -249,7 +249,7 @@ import Footer from '../components/Footer.astro';
   .stepdot{width:52px;height:52px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;border:1.5px solid rgba(255,255,255,0.3);background:transparent;color:rgba(255,255,255,0.6)}
   .stepdot[data-active="1"]{border-color:var(--terracotta);background:var(--terracotta);color:var(--white)}
   .steplabel{font-size:14px;font-weight:600;color:rgba(255,255,255,0.6)}
-  .steplabel[data-active="1"]{color:var(--terracotta)}
+  .steplabel[data-active="1"]{color:var(--terracotta-on-dark)}
   .stepline{width:clamp(30px,5vw,70px);height:1.5px;background:rgba(255,255,255,0.2);margin:0 6px 26px}
   .fin-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 12px;background:var(--white);border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:500;color:var(--navy);cursor:pointer;text-align:center;transition:border-color .15s,background .15s;font-family:inherit}
   .fin-tile:hover{border-color:var(--line)}
@@ -274,6 +274,8 @@ import Footer from '../components/Footer.astro';
   .fin-layout{grid-template-columns:1fr;gap:32px}
   .fin-left{position:static}
   .fin-grid4{grid-template-columns:repeat(2,1fr)}
+  .fin-input,.fin-select{font-size:16px}
+  [data-leftstep] h2{scroll-margin-top:16px}
   }
   @media (max-width:639px){ .fin-grid3{grid-template-columns:1fr} }
   details.fin-faq{border-top:1px solid var(--line)}
