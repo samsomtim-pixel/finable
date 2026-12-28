@@ -8,7 +8,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const updated = '14 september 2026';
+const updated = '28 december 2026';
 
 const toc = [
   { id: 'verantwoordelijk', label: 'Wie is verantwoordelijk?' },
@@ -20,6 +20,7 @@ const toc = [
   { id: 'resend', label: 'E-mailverwerking via Resend' },
   { id: 'cookies', label: 'Cookies' },
   { id: 'analytics', label: 'Google Analytics en Google Tag Manager' },
+  { id: 'vercel-analytics', label: 'Cookieloze statistieken van Vercel' },
   { id: 'welke-cookies', label: 'Welke cookies gebruiken we precies?' },
   { id: 'bewaartermijnen', label: 'Bewaartermijnen' },
   { id: 'delen', label: 'Delen met andere partijen' },
@@ -103,7 +104,7 @@ const toc = [
             <li>een kennismakingsgesprek in te plannen en uit te voeren;</li>
             <li>vragen en andere verzoeken te beantwoorden;</li>
             <li>onze website technisch goed en veilig te laten functioneren;</li>
-            <li>met toestemming te analyseren hoe onze website wordt gebruikt en deze te verbeteren;</li>
+            <li>het gebruik van de website te analyseren met cookieloze statistieken en met Google Analytics als je daarvoor toestemming geeft;</li>
             <li>te voldoen aan wettelijke verplichtingen.</li>
           </ul>
         </section>
@@ -168,7 +169,12 @@ const toc = [
           <h2>Google Analytics en Google Tag Manager</h2>
           <p>We gebruiken Google Tag Manager voor het beheren van meettags en Google Analytics 4 voor websiteanalyse.</p>
           <p>Daarbij wordt Google Consent Mode gebruikt in combinatie met de CookieYes-consentoplossing. Die instelling bepaalt welke opslag- en meetmogelijkheden zijn toegestaan op basis van de keuze die je in de cookiemelding maakt.</p>
-          <p>Het meetgedrag volgt dus jouw toestemmingskeuze.</p>
+          <p>Google Analytics volgt jouw toestemmingskeuze.</p>
+        </section>
+
+        <section id="vercel-analytics">
+          <h2>Cookieloze statistieken van Vercel</h2>
+          <p>Met Vercel Web Analytics zien we op groepsniveau welke pagina’s worden bezocht en via welke websites bezoekers binnenkomen. Voor deze statistieken gebruiken we geen cookies. We verwijderen queryparameters en fragmenten uit de pagina-URL voordat we die doorgeven. We gebruiken deze statistieken om onze website te verbeteren.</p>
         </section>
 
         <section id="welke-cookies">
@@ -185,7 +191,7 @@ const toc = [
           <h2>Delen met andere partijen</h2>
           <p>Finable kan persoonsgegevens delen met dienstverleners wanneer dat nodig is voor de website of de dienstverlening. Op dit moment gaat het, voor zover van toepassing, om:</p>
           <ul>
-            <li>Vercel, voor hosting en infrastructuur;</li>
+            <li>Vercel, voor hosting, infrastructuur en cookieloze webstatistieken;</li>
             <li>Google, voor Tag Manager en Analytics;</li>
             <li>CookieYes, voor het beheren van toestemming;</li>
             <li>Calendly, voor het inplannen van afspraken;</li>
