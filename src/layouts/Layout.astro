@@ -123,6 +123,22 @@ const articleSchema = article
   <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   {breadcrumbList && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbList)} />}
   {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+  {import.meta.env.PROD && !noindex && (
+    <>
+      <script is:inline>
+        window.va = window.va || function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
+        window.va('beforeSend', (event) => {
+          const url = new URL(event.url, window.location.origin);
+          url.search = '';
+          url.hash = '';
+          return { ...event, url: url.href };
+        });
+      </script>
+      <script is:inline defer src="/_vercel/insights/script.js"></script>
+    </>
+  )}
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
