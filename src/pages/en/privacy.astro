@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
-const updated = '14 September 2026';
+const updated = '28 December 2026';
 
 const toc = [
   { id: 'verantwoordelijk', label: 'Who is responsible?' },
@@ -15,6 +15,7 @@ const toc = [
   { id: 'resend', label: 'Email processing through Resend' },
   { id: 'cookies', label: 'Cookies' },
   { id: 'analytics', label: 'Google Analytics and Google Tag Manager' },
+  { id: 'vercel-analytics', label: 'Cookieless statistics with Vercel' },
   { id: 'welke-cookies', label: 'Which cookies do we use?' },
   { id: 'bewaartermijnen', label: 'Retention periods' },
   { id: 'delen', label: 'Sharing with other parties' },
@@ -41,7 +42,7 @@ const toc = [
         <div class="lbl" style="margin-bottom:20px">Privacy &amp; cookies</div>
         <h1 style="font-size:clamp(30px,4.2vw,46px);margin-bottom:22px;text-wrap:balance">Privacy and cookie notice</h1>
         <p style="font-size:clamp(16px,1.8vw,19px);color:var(--on-dark-secondary);text-wrap:pretty">At Finable, we take care when handling personal data. This notice explains what data we collect through our website, why we collect it, which parties may be involved and what rights you have.</p>
-        <p style="margin-top:26px;font-size:14px;color:var(--on-dark-tertiary)">Last updated <time datetime="2026-09-14">{updated}</time></p>
+        <p style="margin-top:26px;font-size:14px;color:var(--on-dark-tertiary)">Last updated <time datetime="2026-12-28">{updated}</time></p>
       </div>
     </div>
   </section>
@@ -100,7 +101,7 @@ const toc = [
             <li>arranging and holding an introductory call</li>
             <li>answering questions and other requests</li>
             <li>keeping our website working properly and securely</li>
-            <li>analysing how our website is used and improving it, with consent</li>
+            <li>understanding how visitors use the site through cookieless statistics and through Google Analytics if you consent</li>
             <li>complying with legal obligations</li>
           </ul>
         </section>
@@ -165,7 +166,12 @@ const toc = [
           <h2>Google Analytics and Google Tag Manager</h2>
           <p>We use Google Tag Manager to manage measurement tags and Google Analytics 4 to analyse website use.</p>
           <p>We use Google Consent Mode with CookieYes. This setup determines which storage and measurement options are allowed based on your choice in the cookie notice.</p>
-          <p>Measurement follows your consent choice.</p>
+          <p>Google Analytics follows your consent choice.</p>
+        </section>
+
+        <section id="vercel-analytics">
+          <h2>Cookieless statistics with Vercel</h2>
+          <p>Vercel Web Analytics shows us aggregate statistics about which pages people visit and which websites refer them to us. We use these statistics to improve the site. This measurement uses no cookies. We remove query parameters and fragments from the page URL before sending it.</p>
         </section>
 
         <section id="welke-cookies">
@@ -182,7 +188,7 @@ const toc = [
           <h2>Sharing with other parties</h2>
           <p>Finable may share personal data with providers where necessary for the website or our services. The current providers, where applicable, are listed below.</p>
           <ul>
-            <li>Vercel for hosting and infrastructure</li>
+            <li>Vercel for hosting, infrastructure and cookieless web statistics</li>
             <li>Google for Tag Manager and Analytics</li>
             <li>CookieYes for consent management</li>
             <li>Calendly for appointment scheduling</li>
