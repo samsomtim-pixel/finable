@@ -9,7 +9,7 @@ import Button from '../../components/Button.astro';
 const workstreams = [
   {
     title: 'Bookkeeping, payables and receivables',
-    description: 'We process supplier invoices and bank transactions, and handle agreed work on customer invoicing, accounts payable and accounts receivable.',
+    description: 'For accounts payable, we record supplier invoices and prepare payments for your approval. We can also issue customer invoices, match receipts to the bank statement and flag overdue balances.',
     output: 'An up-to-date invoice register and an overview of overdue customer balances.'
   },
   {
@@ -52,20 +52,20 @@ const responsibilities = [
 
 const onboarding = [
   {
-    title: 'Map your current setup',
-    description: 'We look at the work, who owns it today and where capacity or expertise is missing.'
+    title: 'Agree on the report',
+    description: 'You share your group’s reporting template and last month’s figures with Tim in the Netherlands. Together you agree on the checks, deadlines and access rights.'
   },
   {
-    title: 'Agree what we take over',
-    description: 'Choose one workflow to start with or a wider set of tasks. We agree deliverables, cadence, responsibilities and the monthly fee.'
+    title: 'Reconcile the accounts',
+    description: 'Your bookkeeper finishes posting transactions. Our team in India checks the bank and balance sheet accounts and flags an annual software invoice booked entirely in January.'
   },
   {
-    title: 'Set up the handover',
-    description: 'We agree system access, document the process and transfer the work with the people who do it today.'
+    title: 'Review the correction',
+    description: 'Tim shows you the contract dates and the effect on January’s figures. Your finance lead approves the proposed correction before our team posts it.'
   },
   {
-    title: 'Run the work each month',
-    description: 'The team follows the agreed schedule. When we handle the full cycle, we execute the work, close the month, review the figures, report and discuss what needs attention.'
+    title: 'Report to the group',
+    description: 'You receive the reconciliations, a list of open items and an English report in the agreed format. Your finance lead signs off and shares it with the parent company.'
   },
 ];
 
@@ -97,17 +97,17 @@ const questions = [
 ];
 
 const pageLinks = [
-  { href: '#werkpakketten', label: 'Two ways to divide the work' },
+  { href: '#werkpakketten', label: 'Two options for a Dutch BV' },
   { href: '#workstreams', label: 'What you can outsource' },
   { href: '#responsibilities', label: 'Who does and approves the work' },
-  { href: '#handover', label: 'How the handover works' },
+  { href: '#handover', label: 'A Dutch subsidiary’s first close' },
   { href: '#pricing', label: 'How we price the work' },
 ];
 ---
 
 <Layout
   title="Finance Outsourcing in the Netherlands | Finable"
-  description="Outsource bookkeeping, month-end close, financial control and reporting to a dedicated team. Start with one workflow and agree a fixed monthly fee."
+  description="Outsource bookkeeping, month-end close and reporting for your Dutch BV. Work with a local contact in the Netherlands and agree a fixed monthly fee."
   breadcrumbs={[{ name: 'Finable', path: '/en' }, { name: 'Finance outsourcing' }]}
 >
   <Header />
@@ -117,7 +117,7 @@ const pageLinks = [
       <div class="wrap section hero-grid">
         <div>
           <h1>Finance outsourcing in the Netherlands</h1>
-          <p class="hero-intro">A dedicated Finable team runs bookkeeping, month-end close, financial control and management reporting for growing companies. Start with one workflow or hand over more of your day-to-day finance. You get one point of contact in the Netherlands and a fixed monthly fee for the work we agree with you.</p>
+          <p class="hero-intro">Need monthly figures for your Dutch company and your international team? Finable handles bookkeeping, month-end close, financial control and management reporting. You choose which tasks to hand over and agree a fixed monthly fee with one point of contact in the Netherlands.</p>
           <div class="actions" data-cta-location="hero">
             <Button href="/en/book-a-call">Book a call &rarr;</Button>
             <a href="/en/estimate" class="text-link">Request a price estimate &rarr;</a>
@@ -183,8 +183,8 @@ const pageLinks = [
 
     <section id="handover" class="wrap section" aria-labelledby="handover-title">
       <header class="section-head">
-        <h2 id="handover-title">How does the handover work?</h2>
-        <p>We start with the people and systems you already have, then build the handover around the work you want us to take over.</p>
+        <h2 id="handover-title">How does the first month-end close work for a Dutch BV?</h2>
+        <p>For example, your Dutch BV keeps its own books. Its parent company abroad needs a monthly report in English. Here’s how we can split the work.</p>
       </header>
       <ol class="steps">
         {onboarding.map(({ title, description }) => (
@@ -198,7 +198,7 @@ const pageLinks = [
       <div class="wrap section">
         <header class="section-head">
           <h2 id="pricing-title">What does finance outsourcing cost?</h2>
-          <p>Finable quotes a fixed monthly fee once we agree what the team will take over. The fee reflects the work involved and the setup needed to deliver it.</p>
+          <p>In the <a href="#werkpakketten" data-cta="pricing_work_examples">200-invoice example</a>, your monthly fee covers the close if your bookkeeper records the invoices. If you also hand over invoice processing, payment preparation and reporting, we include those tasks in the fixed fee we agree upfront.</p>
         </header>
         <dl class="pricing-grid">
           {pricing.map(({ title, description }) => (
@@ -467,6 +467,13 @@ const pageLinks = [
 
   .steps h3 {
     margin-top: 6px;
+  }
+
+  #pricing .section-head a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
   }
 
   .pricing-grid {
