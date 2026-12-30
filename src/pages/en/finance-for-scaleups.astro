@@ -6,9 +6,9 @@ import FinanceSectorExamples from '../../components/FinanceSectorExamples.astro'
 import Button from '../../components/Button.astro';
 
 const stages = [
-  { title: 'Transaction volumes rise', text: 'There are more invoices, bank transactions and exceptions to handle. A month-end close that once took a few checks starts to slip.' },
-  { title: 'The work gets more complex', text: 'A second entity, an overseas customer or a new investment can add work that your existing processes weren’t set up to handle.' },
-  { title: 'More people need answers', text: 'Management, investors, your bank and your accountant need reliable figures. Late reports make it harder to see where your cash and margins stand.' },
+  { title: 'Your bookkeeper', text: 'Records invoices and bank transactions for both companies in your accounting system.' },
+  { title: 'Finable', text: 'Checks that both companies record each intercompany invoice in the same month and lists discrepancies in the close file.' },
+  { title: 'Your finance lead', text: 'Reviews the discrepancies, decides which entries to adjust and signs off on the monthly figures.' },
 ];
 
 const work = [
@@ -47,12 +47,14 @@ const faq = [
     <FinanceSectorExamples />
 
     <section class="wrap growth-section growth-stages">
-      <h2>What changes as you grow?</h2>
+      <h2>When does your scale-up need more than a bookkeeper?</h2>
+      <p>Your books are up to date, but before every investor meeting you still have to work out why the balances between your Dutch BV and its parent company don’t match. You can hand over the month-end close and keep your bookkeeper. Here’s one way to divide the work.</p>
       <div class="growth-grid">
         {stages.map(({ title, text }) => (
           <div><h3>{title}</h3><p>{text}</p></div>
         ))}
       </div>
+      <p><a href="/en/how-it-works#maandvoorbeeld">See a month-end close example &rarr;</a></p>
       <p>Considering a controller? <a href="/en/finance-hire#vergelijking">Compare hiring, interim support and outsourcing &rarr;</a></p>
     </section>
 

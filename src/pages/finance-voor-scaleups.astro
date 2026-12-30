@@ -8,13 +8,11 @@ import Footer from '../components/Footer.astro';
 import FinanceSectorExamples from '../components/FinanceSectorExamples.astro';
 import Button from '../components/Button.astro';
 
-/** De volgorde waarin finance achterloopt tijdens groei: de inhoudelijke kern van deze pagina, en
- *  bewust niet te vinden op /finance-uitbesteden of /finance-hire. Kort gehouden als drie stappen,
- *  zodat de oplossing sneller in beeld komt. */
+// Eén voorbeeld van de werkverdeling bij een maandafsluiting voor twee bv’s.
 const volgorde = [
-  { k: 'Eerst het volume', v: 'Meer facturen, meer mutaties, meer uitzonderingen.' },
-  { k: 'Dan de complexiteit', v: 'Een tweede entiteit, een buitenlandse klant, een investering.' },
-  { k: 'Daarna de vragen', v: 'Management, bank en accountant willen allemaal cijfers.' },
+  { k: 'Je boekhouder', v: 'Boekt de facturen en bankmutaties van beide bv’s in je eigen boekhoudpakket.' },
+  { k: 'Finable', v: 'Controleert of de onderlinge facturen bij beide bv’s in dezelfde maand staan en zet verschillen in het afsluitdossier.' },
+  { k: 'Je finance manager', v: 'Beoordeelt de verschillen, beslist welke boekingen je aanpast en geeft de maandcijfers vrij.' },
 ];
 
 const model = [
@@ -41,7 +39,7 @@ const faq = [
 ---
 <Layout
   title="Finance voor scale-ups en groeiende bedrijven | Finable"
-  description="Extra financecapaciteit voor scale-ups. Finable verzorgt administratie, maandafsluiting, controlling en rapportage naast je boekhouder, controller of CFO."
+  description="Wanneer heeft je scale-up meer nodig dan een boekhouder? Bekijk hoe Finable de maandafsluiting en rapportage overneemt en wat je team zelf beslist."
   breadcrumbs={[{ name: 'Finable', path: '/' }, { name: 'Finance voor scale-ups' }]}
 >
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
@@ -83,7 +81,8 @@ const faq = [
   <FinanceSectorExamples />
 
   <section class="wrap sc-volgorde">
-      <h2 style="font-size:clamp(26px,3vw,34px);margin-bottom:26px">Wat verandert er als je groeit?</h2>
+      <h2 style="font-size:clamp(26px,3vw,34px);margin-bottom:14px;text-wrap:balance">Wanneer heeft je scale-up meer nodig dan een boekhouder?</h2>
+      <p class="sc-vol-intro">Je boekhouding is bij. Toch zoek je voor elk overleg met investeerders zelf uit waarom de cijfers van je twee bv’s niet op elkaar aansluiten. Dan kun je je boekhouder houden en alleen de maandafsluiting uitbesteden. Zo kun je het werk verdelen.</p>
       <div class="sc-vol">
         <div><div class="sc-vol-k">{volgorde[0].k}</div><p>{volgorde[0].v}</p></div>
         <svg class="sc-vol-a" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="#C4643A" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
@@ -91,6 +90,7 @@ const faq = [
         <svg class="sc-vol-a" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="#C4643A" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
         <div><div class="sc-vol-k">{volgorde[2].k}</div><p>{volgorde[2].v}</p></div>
       </div>
+      <p class="sc-vol-slot"><a href="/hoe-het-werkt#maandvoorbeeld">Bekijk een voorbeeld van de maandafsluiting &rarr;</a></p>
       <p class="sc-vol-slot">Overweeg je een controller? Lees <a href="/kennis/wanneer-controller-nodig">wanneer je een controller nodig hebt</a> of <a href="/finance-hire#vergelijking">vergelijk aannemen, tijdelijk inhuren en uitbesteden</a>.</p>
   </section>
 
@@ -199,6 +199,8 @@ const faq = [
   .sc-vol p{font-size:15px;color:var(--body);line-height:1.55;text-wrap:pretty}
   .sc-vol-a{align-self:center;margin-top:4px;flex-shrink:0}
   .sc-vol-slot{margin-top:26px;font-size:16px;color:var(--body);max-width:760px;text-wrap:pretty}
+  .sc-vol-intro{max-width:760px;margin-bottom:26px;color:var(--body);text-wrap:pretty}
+  .sc-vol-slot + .sc-vol-slot{margin-top:12px}
   .sc-vol-slot a{font-weight:600}
 
   /* OPERATING MODEL */
