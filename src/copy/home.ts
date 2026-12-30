@@ -15,7 +15,7 @@ export interface HomeCopy {
   herken: { h2: string; aside: string; items: { h3: string; p: string; link: Link }[] };
   kantoren: { label: string; h2: string; p: string; cta: Link } | null;
   ervaring: { label: string };
-  example: { label: string; title: string; body: string; link: Link; steps: string[][] };
+  example: { label: string; title: string; body: string; link: Link; work: Link; steps: string[][] };
   team: { title: string; body: string; link: Link };
   pricing: { title: string; body: string; estimate: Link; compare: Link };
   case: {

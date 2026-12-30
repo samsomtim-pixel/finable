@@ -113,6 +113,7 @@ const { copy: c } = Astro.props;
         <div class="lbl">{c.example.label}</div>
         <h2>{c.example.title}</h2>
         <p>{c.example.body}</p>
+        <a href={c.example.work.href} data-cta="finance_work_examples">{c.example.work.label}&nbsp;&rarr;</a>
         <a href={c.example.link.href} data-cta="month_example">{c.example.link.label} &rarr;</a>
       </div>
       <dl>

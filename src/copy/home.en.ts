@@ -34,6 +34,7 @@ export const en: HomeCopy = {
     label: 'An example',
     title: 'Keep your bookkeeper. We close the month.',
     body: 'Start with one task. Together we agree which accounts to check and when you’ll receive the close file.',
+    work: { href: '/en/finance-outsourcing#werkpakketten', label: 'See which finance tasks you can outsource' },
     steps: [
       ['Your bookkeeper', 'Posts invoices and bank transactions in your own software.'],
       ['Finable', 'Reconciles the bank and agreed balance sheet accounts. We investigate and explain any differences.'],
