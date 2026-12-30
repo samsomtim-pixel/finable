@@ -12,29 +12,18 @@ export interface HomeCopy {
     leadRole: string;
     teamLabel: string;
   };
-  herken: { h2: string; aside: string; items: { h3: string; p: string }[] };
-  /** Bescheiden verwijzing naar de aanvullende markt van boekhoud- en accountantskantoren, laag op
-   *  de pagina. Geen tweede propositie: de homepage blijft van de hoofdclaim. null wanneer
-   *  /voor-boekhouders in deze taal niet bestaat; de banner wordt dan niet gerenderd. */
+  herken: { h2: string; aside: string; items: { h3: string; p: string; link: Link }[] };
   kantoren: { label: string; h2: string; p: string; cta: Link } | null;
   ervaring: { label: string };
-  functie: { label: string; h2: string; flow: string[]; trio: string[] };
-  verandert: {
-    label: string; h2: string; body: string; concl: string;
-    proof: string[];
-    bronnenLabel: string;
-    bronnen: { label: string; url: string }[];
-    /** Verwijzing naar het kennisartikel. null wanneer dat artikel in deze taal niet bestaat. */
-    read: Link | null;
-  };
-  situatie: { h2: string; compare: Link; items: { label: string; p: string; link?: Link }[] };
+  example: { label: string; title: string; body: string; link: Link; steps: string[][] };
+  team: { title: string; body: string; link: Link };
+  pricing: { title: string; body: string; estimate: Link; compare: Link };
   case: {
     label: string; persoon: string;
     quoteA: string; quoteB: string;
     body: string; link: Link; fotoAlt: string;
   };
-  zekerheden: { h2: string; aside: string; items: { label: string; p: string }[] };
-  faq: { label: string; items: { q: string; a: string }[]; alle: Link };
+  faq: { label: string; items: { q: string; a: string; price?: boolean }[]; alle: Link };
   eind: {
     label: string; timAlt: string; h2: string; p: string;
     cta: Link; timNaam: string; timRol: string;

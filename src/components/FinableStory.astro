@@ -1,0 +1,104 @@
+---
+import { langOf } from '../lib/i18n';
+import FinanceContact from './FinanceContact.astro';
+const en = langOf(Astro.url.pathname) === 'en';
+const story = en ? [
+  'I spent years building and leading teams in media and technology, including at ShowHeroes. We worked across countries, departments and external partners. I learned first-hand what it feels like to hand over work and still be responsible for the outcome.',
+  'As a business grows, finance can take up more and more of the founder’s time. The books might be up to date, for instance, while nobody has time to explain a falling margin. Hiring a full finance department is a big step at that stage.',
+  'That is why I started Finable. You can hand over just the part that needs attention. I stay involved, discuss the figures with you and follow up on anything that needs sorting out.',
+] : [
+  'Ik heb jarenlang teams opgebouwd en geleid in de media en technologie, onder andere bij ShowHeroes. We werkten samen met collega’s in verschillende landen en met externe partners. Ik weet daardoor hoe het voelt om werk uit te besteden en zelf verantwoordelijk te blijven voor de uitkomst.',
+  'Bij groeiende bedrijven zag ik dat de ondernemer steeds meer financieel werk zelf oppakte. De boekhouding kan bijvoorbeeld keurig bij zijn, terwijl niemand tijd heeft om uit te zoeken waarom de marge daalt. Meteen een hele finance-afdeling opbouwen is dan een grote stap.',
+  'Daarom ben ik Finable begonnen. Je kunt precies dat deel overdragen waar je zelf te weinig aan toekomt. Ik blijf betrokken, bespreek de cijfers met je en zorg dat we openstaande vragen oppakken.',
+];
+const experience = en ? [
+  ['20+', 'Finance specialists in the team'],
+  ['CA', 'Chartered Accountants in the senior team'],
+  ['EY', 'Big Four experience in the team’s leadership'],
+] : [
+  ['20+', 'Finance-specialisten in het vaste team'],
+  ['CA', 'Chartered Accountants in het senior team'],
+  ['EY', 'Big Four-achtergrond binnen de teamleiding'],
+];
+---
+<main>
+  <section class="hero-navy">
+    <div class="wrap story-hero">
+      <div>
+        <div class="lbl">{en ? 'About Finable' : 'Over Finable'}</div>
+        <h1>{en ? 'I’m Tim Samsom,' : 'Ik ben Tim Samsom,'} <span class="em">{en ? 'founder of Finable.' : 'oprichter van Finable.'}</span></h1>
+        <p>{en
+          ? 'I’m your point of contact in the Netherlands, from our first call to the monthly review. I work with a team of finance specialists in India.'
+          : 'Van de eerste kennismaking tot het maandgesprek ben ik je aanspreekpunt in Nederland. Ik werk samen met een vast team van finance-specialisten in India.'}</p>
+        <a href={en ? '/en/finance-team#team' : '/aanpak#team'}>{en ? 'Meet the team' : 'Maak kennis met het team'} →</a>
+      </div>
+      <img src="/images/tim-samsom.webp" alt={en ? 'Tim Samsom, founder of Finable' : 'Tim Samsom, oprichter van Finable'} width="800" height="699" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="wrap letter">
+    <h2>{en ? 'Why I started Finable' : 'Waarom ik Finable begon'}</h2>
+    <div>
+      {story.map(paragraph => <p>{paragraph}</p>)}
+      <p class="signature">Tim Samsom</p>
+    </div>
+  </section>
+
+  <section class="experience">
+    <div class="wrap background">
+      <div>
+        <div class="lbl">{en ? 'People behind Finable' : 'De mensen achter Finable'}</div>
+        <h2>{en ? 'Experience across borders' : 'Internationale ervaring'}</h2>
+      </div>
+      <div>
+        <p>{en
+          ? 'The team has worked with companies across multiple entities, currencies and countries. Its experience includes Talogy Group, Trodat, KidzInk and Occasion.'
+          : 'Het team heeft ervaring met organisaties die werken met meerdere entiteiten, valuta en landen. Die ervaring deden de teamleden onder meer op bij Talogy Group, Trodat, KidzInk en Occasion.'}</p>
+        <p>{en ? 'I work with Janesh Gupta, a Chartered Accountant and EY alumnus. At The Good Roll, he is ' : 'Ik werk samen met Janesh Gupta, Chartered Accountant en EY-alumnus. Bij The Good Roll is hij ' }<a href={en ? 'https://thegoodroll.nl/en/pages/over-ons' : 'https://thegoodroll.nl/pages/over-ons'}>Finance Director Good Roll Group</a>.</p>
+        <a class="case-link" href={en ? '/en/cases/the-good-roll' : '/cases/the-good-roll'} data-case-link="the_good_roll">{en ? 'Read The Good Roll case study' : 'Lees de klantcase van The Good Roll'} →</a>
+      </div>
+      <dl>
+        {experience.map(([value, label]) => (
+          <div><dt>{value}</dt><dd>{label}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <FinanceContact
+    heading={en ? 'Let’s talk about your business.' : 'Laten we kennismaken.'}
+    description={en ? 'Tell me where the work is piling up. We’ll look at what your team already handles well and where we could help.' : 'Vertel me waar het werk zich opstapelt. Dan kijken we samen wat je team al goed doet en waar wij kunnen helpen.'}
+  />
+</main>
+
+<style>
+  .hero-navy{background:var(--navy)}
+  .wrap.story-hero,.wrap.letter,.wrap.background{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,6vw,88px);padding-block:clamp(44px,6vw,76px)}
+  .wrap.story-hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center}
+  h1{font-size:clamp(38px,4.7vw,62px);line-height:1.06;margin:20px 0 24px;text-wrap:balance}
+  .story-hero p{color:var(--on-dark-secondary);font-size:clamp(16px,1.55vw,19px);max-width:48ch}
+  .story-hero a,.case-link{display:inline-block;font-weight:600;margin-top:18px}
+  img{width:100%;height:auto;max-width:440px;display:block;justify-self:end;border-radius:16px}
+  h2{font-size:clamp(26px,3.3vw,42px);line-height:1.12;text-wrap:balance}
+  p{color:var(--body);font-size:clamp(16px,1.4vw,18px);max-width:65ch;text-wrap:pretty}
+  p+p{margin-top:18px}
+  .signature{font-family:'Caveat',cursive;font-size:30px;color:var(--terracotta);line-height:1.2;margin-top:24px}
+  .experience{background:var(--section)}
+  .background h2{margin-top:14px}
+  .background p a{padding:0;text-decoration:underline;text-underline-offset:.2em;color:var(--navy)}
+  dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;border-top:1px solid #d5d9db;padding-top:28px}
+  dl div{display:flex;align-items:center;gap:18px}
+  dt{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,3.2vw,42px);line-height:1;color:var(--terracotta);font-weight:600}
+  dd{max-width:22ch;line-height:1.45;font-size:15px}
+  @media(max-width:850px){
+    .wrap.letter,.wrap.background{grid-template-columns:1fr}
+    dl div{display:grid;align-content:start;gap:10px}
+  }
+  @media(max-width:639px){
+    .wrap.story-hero,dl{grid-template-columns:1fr}
+    .story-hero a,.case-link{margin-top:12px;padding-block:6px}
+    img{justify-self:start;max-width:330px}
+    dl div{grid-template-columns:76px 1fr;align-items:center}
+    dd{max-width:none}
+  }
+</style>

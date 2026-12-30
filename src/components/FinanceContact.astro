@@ -1,0 +1,70 @@
+---
+import Button from './Button.astro';
+import { langOf } from '../lib/i18n';
+
+interface Props {
+  questions?: string[][];
+  heading: string;
+  description: string;
+}
+const { questions, heading, description } = Astro.props;
+const en = langOf(Astro.url.pathname) === 'en';
+---
+
+{questions && (
+  <section class="wrap questions" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{en ? 'Frequently asked questions' : 'Veelgestelde vragen'}</h2>
+    <div>
+      {questions.map(([question, answer]) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+
+<section class="navy contact" aria-labelledby="contact-title">
+  <div class="wrap contact-inner">
+    <div>
+      <div class="lbl">{en ? '30 minutes with Tim' : '30 minuten met Tim'}</div>
+      <h2 id="contact-title">{heading}</h2>
+      <p>{description}</p>
+    </div>
+    <div class="actions">
+      <Button href={en ? '/en/book-a-call' : '/gesprek'}>{en ? 'Book a call' : 'Plan een gesprek'} →</Button>
+      <div>
+        <a class="estimate" href={en ? '/en/estimate' : '/indicatie'}>
+          {en ? 'Request a monthly estimate' : 'Vraag een prijsindicatie aan'} →
+        </a>
+        <p>{en ? 'Get a personal estimate within two working days.' : 'Binnen twee werkdagen ontvang je een eerste inschatting van je maandprijs.'}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap.questions,.wrap.contact-inner{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(28px,6vw,86px);padding-block:clamp(44px,6vw,76px)}
+  .questions h2,.contact h2{font-size:clamp(26px,3vw,38px);text-wrap:balance}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:20px 0;font-weight:600;line-height:1.45}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'';flex:none;width:16px;height:16px;background:linear-gradient(var(--terracotta),var(--terracotta)) center/100% 2px no-repeat,linear-gradient(var(--terracotta),var(--terracotta)) center/2px 100% no-repeat}
+  details[open] summary::after{background-size:100% 2px,0 0}
+  summary:hover{color:var(--terracotta)}
+  details p{padding-bottom:22px;color:var(--body);text-wrap:pretty}
+  .contact{background:var(--navy)}
+  .wrap.contact-inner{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+  .contact h2{margin:14px 0;color:var(--warm-white)}
+  .contact p{max-width:57ch;color:var(--on-dark-secondary);text-wrap:pretty}
+  .actions{display:grid;justify-items:start;gap:20px}
+  .actions .estimate{display:inline-block;padding:0 0 4px;font-weight:600}
+  .actions p{font-size:14px}
+  @media(max-width:800px){
+    .wrap.questions,.wrap.contact-inner{grid-template-columns:1fr}
+    .actions{justify-items:stretch}
+    .actions .estimate{padding-block:10px 4px}
+  }
+</style>

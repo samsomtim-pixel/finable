@@ -21,6 +21,10 @@ const { copy: c } = Astro.props;
       <div>
         <h1 class="home-hero-title">{c.hero.h1a} <span>{c.hero.h1b}</span></h1>
         <p class="home-hero-intro">{c.hero.sub}</p>
+        <div class="home-tim-mobile">
+          <img src="/images/tim-samsom.webp" alt="" width="44" height="44" />
+          <div><strong>Tim Samsom</strong><span>{c.hero.leadRole}</span></div>
+        </div>
         <div class="home-hero-actions">
           <Button href={c.hero.cta.href}>{c.hero.cta.label} &rarr;</Button>
           <a href={c.hero.secondary.href} class="home-hero-link">{c.hero.secondary.label} &rarr;</a>
@@ -32,12 +36,12 @@ const { copy: c } = Astro.props;
             <source media="(min-width:1024px)" srcset="/images/tim-samsom.webp" type="image/webp">
             <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt={c.eind.timAlt} width="800" height="699" fetchpriority="high">
           </picture>
-          <img src="/images/janesh-gupta.webp" alt="" width="400" height="400" loading="lazy">
-          <img src="/images/himanshu-poddar.webp" alt="" width="600" height="800" loading="lazy">
+          <img src="/images/janesh-gupta.webp" alt="Janesh Gupta" width="400" height="400" loading="lazy">
+          <img src="/images/himanshu-poddar.webp" alt="Himanshu Poddar" width="600" height="800" loading="lazy">
         </div>
         <figcaption class="home-team-caption">
           <span><strong>Tim Samsom</strong><span>{c.hero.leadRole}</span></span>
-          <span>{c.hero.teamLabel}</span>
+          <a class="home-team-link" href={c.team.link.href}>{c.hero.teamLabel} →</a>
         </figcaption>
       </figure>
     </div>
@@ -50,22 +54,25 @@ const { copy: c } = Astro.props;
       <h2 style="font-size:clamp(26px,3.2vw,38px)">{c.herken.h2}</h2>
       <div style="font-size:15px;color:var(--body)">{c.herken.aside}</div>
     </div>
-    <div class="cols4t" style="display:grid;grid-template-columns:repeat(3,1fr)">
-      <div>
+    <div class="home-choices" data-cta-location="situations">
+      <a class="home-choice" data-cta="situation-hire" href={c.herken.items[0].link.href}>
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#C4643A" stroke-width="1.5" style="margin-bottom:18px" aria-hidden="true"><circle cx="14" cy="10" r="5"/><path d="M5 24c0-5 4-8 9-8s9 3 9 8"/></svg>
-        <h3 style="font-size:20px;margin-bottom:10px">{c.herken.items[0].h3}</h3>
-        <p style="font-size:15px;color:var(--body)">{c.herken.items[0].p}</p>
-      </div>
-      <div>
+        <h3>{c.herken.items[0].h3}</h3>
+        <p>{c.herken.items[0].p}</p>
+        <span>{c.herken.items[0].link.label} →</span>
+      </a>
+      <a class="home-choice" data-cta="situation-team" href={c.herken.items[1].link.href}>
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#C4643A" stroke-width="1.5" style="margin-bottom:18px" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M14 8v6l4 2"/></svg>
-        <h3 style="font-size:20px;margin-bottom:10px">{c.herken.items[1].h3}</h3>
-        <p style="font-size:15px;color:var(--body)">{c.herken.items[1].p}</p>
-      </div>
-      <div>
+        <h3>{c.herken.items[1].h3}</h3>
+        <p>{c.herken.items[1].p}</p>
+        <span>{c.herken.items[1].link.label} →</span>
+      </a>
+      <a class="home-choice" data-cta="situation-close" href={c.herken.items[2].link.href}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C4643A" stroke-width="1.5" style="margin-bottom:18px" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="13" width="3" height="4"/></svg>
-        <h3 style="font-size:20px;margin-bottom:10px">{c.herken.items[2].h3}</h3>
-        <p style="font-size:15px;color:var(--body)">{c.herken.items[2].p}</p>
-      </div>
+        <h3>{c.herken.items[2].h3}</h3>
+        <p>{c.herken.items[2].p}</p>
+        <span>{c.herken.items[2].link.label} →</span>
+      </a>
     </div>
   </section>
 
@@ -100,100 +107,34 @@ const { copy: c } = Astro.props;
     </div>
   </section>
 
-  <!-- NAVY ANKER · FINANCE-FUNCTIE -->
-  <section class="navy" style="background:var(--navy)">
-    <div class="wrap" style="padding-top:80px;padding-bottom:80px;text-align:center">
-      <div class="lbl" style="margin-bottom:20px">{c.functie.label}</div>
-      <h2 style="font-size:clamp(28px,3.6vw,44px);color:var(--white);margin-bottom:44px">{c.functie.h2}</h2>
-      <div class="flow" style="max-width:1000px;margin:0 auto;text-align:left">
-        <div class="fn">{c.functie.flow[0]}</div>
-        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="var(--terracotta-on-dark)" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
-        <div class="fn">{c.functie.flow[1]}</div>
-        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="var(--terracotta-on-dark)" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
-        <div class="fn">{c.functie.flow[2]}</div>
-        <svg class="fa" width="26" height="15" viewBox="0 0 30 18" fill="none" stroke="var(--terracotta-on-dark)" stroke-width="2" aria-hidden="true"><path d="M0 9h24M18 2l8 7-8 7"/></svg>
-        <div class="fn">{c.functie.flow[3]}</div>
+  <section class="navy example">
+    <div class="wrap home-split">
+      <div>
+        <div class="lbl">{c.example.label}</div>
+        <h2>{c.example.title}</h2>
+        <p>{c.example.body}</p>
+        <a href={c.example.link.href} data-cta="month_example">{c.example.link.label} &rarr;</a>
       </div>
-      <div style="height:1px;background:rgba(255,255,255,0.14);max-width:1000px;margin:44px auto 30px"></div>
-      <div class="navy-trio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;font-family:'Playfair Display',serif;font-size:clamp(18px,1.9vw,23px);color:var(--white)">
-        <span>{c.functie.trio[0]}</span>
-        <span style="color:var(--on-dark-tertiary)">·</span>
-        <span>{c.functie.trio[1]}</span>
-        <span style="color:var(--on-dark-tertiary)">·</span>
-        <span>{c.functie.trio[2]}</span>
-      </div>
+      <dl>
+        {c.example.steps.map(([title, detail]) => <div><dt>{title}</dt><dd>{detail}</dd></div>)}
+      </dl>
     </div>
   </section>
 
-  <!-- FINANCE VERANDERT — context, geen klantenlijst. De corporate namen zijn uitsluitend
-       typografisch: het zijn geen klanten, partners of endorsements van Finable. -->
-  <section class="fv-sec" style="background:var(--section)">
-    <div class="wrap">
-      <div class="fv">
-        <div>
-          <div class="lbl" style="margin-bottom:18px">{c.verandert.label}</div>
-          <h2 style="font-size:clamp(26px,3.2vw,38px);text-wrap:balance">{c.verandert.h2}</h2>
-        </div>
-        <div>
-          <p class="fv-body">{c.verandert.body}</p>
-          <p class="fv-concl">{c.verandert.concl}</p>
-          <ul class="fv-proof">{c.verandert.proof.map((n) => <li>{n}</li>)}</ul>
-          <details class="fv-src">
-            <summary><span>{c.verandert.bronnenLabel}</span><span class="fv-ic" aria-hidden="true"></span></summary>
-            <ul>
-              {c.verandert.bronnen.map((b) => (
-                <li><a href={b.url} target="_blank" rel="noopener noreferrer">{b.label} &rarr;</a></li>
-              ))}
-            </ul>
-          </details>
-          {c.verandert.read && (
-            <div class="fv-read">
-              <a href={c.verandert.read.href} class="fv-read-a">{c.verandert.read.label} &rarr;</a>
-            </div>
-          )}
-        </div>
-      </div>
+  <section class="wrap home-split home-decision">
+    <div>
+      <h2>{c.team.title}</h2>
+      <p>{c.team.body}</p>
+      <a href={c.team.link.href} data-cta="team_roles">{c.team.link.label} &rarr;</a>
+    </div>
+    <div data-cta-location="home_pricing">
+      <h2>{c.pricing.title}</h2>
+      <p>{c.pricing.body}</p>
+      <a href={c.pricing.estimate.href}>{c.pricing.estimate.label} &rarr;</a>
+      <a href={c.pricing.compare.href} data-cta="compare_roles">{c.pricing.compare.label} &rarr;</a>
     </div>
   </section>
 
-  <!-- WAT PAST BIJ JOUW SITUATIE -->
-  <section class="wrap" style="padding-top:80px;padding-bottom:72px">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px">
-      <h2 style="font-size:clamp(26px,3.2vw,38px)">{c.situatie.h2}</h2>
-      <a href={c.situatie.compare.href} style="font-weight:600;font-size:15px;color:var(--terracotta)">{c.situatie.compare.label} &rarr;</a>
-    </div>
-    <div class="cols4">
-      {c.situatie.items.map((it, i) => (
-        <div>
-          <div class="lbl" style={i === c.situatie.items.length - 1 ? 'margin-bottom:12px' : 'color:var(--body);margin-bottom:12px'}>{it.label}</div>
-          <p style={i === c.situatie.items.length - 1 ? 'font-size:15px;color:var(--navy);line-height:1.6' : 'font-size:15px;color:var(--body);line-height:1.6'}>{it.p}</p>
-          {it.link && <a href={it.link.href} style="display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--terracotta)">{it.link.label} &rarr;</a>}
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- ZEKERHEDEN -->
-  <section style="background:var(--terracotta-tint)">
-    <div class="wrap" style="padding-top:56px;padding-bottom:56px">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px">
-      <h2 style="font-size:clamp(26px,3.2vw,38px)">{c.zekerheden.h2}</h2>
-      <div style="font-size:15px;color:var(--body)">{c.zekerheden.aside}</div>
-    </div>
-    <div class="cols4t" style="display:grid;grid-template-columns:repeat(4,1fr)">
-      {c.zekerheden.items.map((it) => (
-        <div>
-          <div class="lbl" style="color:var(--navy);margin-bottom:12px">{it.label}</div>
-          <p style="font-size:15px;color:var(--body);line-height:1.6">{it.p}</p>
-        </div>
-      ))}
-    </div>
-    </div>
-  </section>
-
-  {/* KANTOREN — aanvullende markt, bewust ingetogen: een dunne regel, geen kaart, geen tint en een
-      tekstlink in plaats van een knop. De homepage blijft van de hoofdclaim. De toelichting staat
-      in een JSX-comment: een HTML-comment zou ook op /en belanden, waar de banner niet bestaat. */}
   {c.kantoren && (
     <section class="wrap" style="padding-top:clamp(32px,2.8vw,40px);padding-bottom:28px">
       <div class="rule" style="margin-bottom:clamp(20px,1.8vw,24px)"></div>
@@ -216,7 +157,7 @@ const { copy: c } = Astro.props;
         <div class="lbl" style="margin-bottom:28px">{c.faq.label}</div>
         <div style="max-width:900px">
           {c.faq.items.map((f) => (
-            <details class="fin-faq"><summary><span class="fin-faq-q">{f.q}</span><span class="fin-faq-ic"></span></summary><div class="fin-faq-a"><p>{f.a}</p></div></details>
+            <details class="fin-faq"><summary><span class="fin-faq-q">{f.q}</span><span class="fin-faq-ic"></span></summary><div class="fin-faq-a"><p>{f.a}</p>{f.price && <a class="home-price-link" href={c.pricing.estimate.href}>{c.pricing.estimate.label} →</a>}</div></details>
           ))}
         </div>
         <div style="margin-top:26px"><a href={c.faq.alle.href} style="font-weight:600;font-size:15px">{c.faq.alle.label} &rarr;</a></div>
@@ -334,9 +275,43 @@ const { copy: c } = Astro.props;
     .home-hero-actions { display:grid;gap:0;margin-top:20px }
     .wrap.home-case-layout { grid-template-columns:minmax(0,1fr) }
   }
-  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:18px;align-items:start}
-  .flow .fn{font-family:'Playfair Display',serif;font-size:clamp(17px,1.5vw,21px);color:var(--white)}
-  .flow .fa{align-self:center}
+  .home-team-link{color:var(--white);align-self:center}
+  .home-tim-mobile{display:none}
+  .home-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+  .home-choices a.home-choice{display:flex;flex-direction:column;align-items:flex-start;color:var(--navy);text-decoration:none;padding:18px 0 8px;border-top:1px solid var(--line)}
+  .home-choice h3{font-size:clamp(19px,1.8vw,22px);line-height:1.2}
+  .home-choice p{color:var(--body);font-size:15px;margin:10px 0 16px}
+  .home-choice span,.home-split a,.home-price-link{font-size:15px;font-weight:600;color:var(--terracotta-text)}
+  .home-choice span{margin-top:auto}
+  .home-choices a.home-choice:hover{border-color:var(--terracotta)}
+  .home-choice:hover span,.home-choice:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+  .example{background:var(--navy);color:var(--on-dark-secondary)}
+  .wrap.home-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,100px);padding-block:clamp(36px,5vw,68px)}
+  .home-split h2{font-size:clamp(26px,3vw,36px);line-height:1.15;text-wrap:balance;margin:0 0 16px}
+  .example h2{color:var(--warm-white);margin-top:14px}
+  .home-split a{display:block;width:fit-content;margin-top:12px;padding-block:6px}
+  .home-split a+a{margin-top:0}
+  .home-price-link{display:inline-block;margin-top:10px}
+  .example dl div+div{padding-top:16px;margin-top:16px;border-top:1px solid var(--on-dark-line)}
+  .example dt{color:var(--white);font-size:17px;font-weight:600;margin-bottom:3px}
+  .example dd,.home-split p{font-size:16px;line-height:1.6;text-wrap:pretty}
+  .home-decision p{color:var(--body)}
+  .wrap.home-decision{padding-bottom:12px}
+  @media(max-width:1023px){
+    .home-tim-mobile{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:13px;color:var(--on-dark-secondary);line-height:1.5}
+    .home-tim-mobile strong{display:block;color:white;font-size:14px}
+    .home-tim-mobile img{border-radius:50%;object-fit:cover}
+    .home-split a{padding-block:10px}
+  }
+  @media(max-width:760px){
+    .home-choices,.wrap.home-split{grid-template-columns:minmax(0,1fr);gap:22px}
+    .home-choices{gap:4px}
+    .home-choices a.home-choice{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px 12px;padding-block:18px}
+    .home-choice svg{grid-row:1/4;width:24px;margin:0!important}
+    .home-choice p{margin:0}
+    .home-choice span,.home-choice p{grid-column:2}
+    .home-decision>div+div{border-top:1px solid var(--line);padding-top:26px}
+  }
   /* KANTOREN-banner: tekst links, tekstlink rechts. Geen kaart, geen achtergrond, alleen een
      dunne regel erboven. Zo blijft de aanvullende markt zichtbaar zonder een tweede propositie
      te suggereren. */
@@ -349,11 +324,6 @@ const { copy: c } = Astro.props;
     .kb{grid-template-columns:1fr;gap:4px;align-items:start}
     .kb-a{white-space:normal}
   }
-  .cols4{display:grid;grid-template-columns:repeat(4,1fr)}
-  .cols4>div{padding:0 30px;border-left:1px solid var(--line)}
-  .cols4>div:first-child{padding-left:0;border-left:none}
-  .cols4t>div{padding:0 26px;border-left:1px solid var(--line)}
-  .cols4t>div:first-child{padding-left:0;border-left:none}
   details.fin-faq{border-top:1px solid var(--line)}
   details.fin-faq:last-of-type{border-bottom:1px solid var(--line)}
   details.fin-faq>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding:24px 0}
@@ -367,78 +337,18 @@ const { copy: c } = Astro.props;
   details.fin-faq>summary:hover .fin-faq-q{color:var(--terracotta-text)}
   .fin-faq-a{max-width:720px;padding:0 0 28px;font-size:15.5px;color:var(--body);line-height:1.72}
   @media (max-width:1023px){
-  .flow{grid-template-columns:1fr;gap:16px}
-  .flow .fa{transform:rotate(90deg);justify-self:start}
-  .cols4,.cols4t{grid-template-columns:1fr 1fr;gap:26px 0}
-  .cols4>div,.cols4t>div{padding:22px 0;border-left:none;border-top:1px solid var(--line)}
-  .cols4>div:nth-child(-n+2),.cols4t>div:nth-child(-n+2){border-top:none}
   .endmod{grid-template-columns:1fr!important;gap:36px!important}
   .endmod>div:last-child{border-left:none!important;padding-left:0!important;border-top:1px solid var(--on-dark-line);padding-top:36px!important}
   }
   /* Responsive (bouwopdracht §5): 1024 / 640 */
   @media (max-width:1023px){
-    .cols4,.cols4t{grid-template-columns:1fr 1fr!important}
     .tim-row{grid-template-columns:1fr!important}
     .tim-row>div:first-child{max-width:150px}
   }
   /* Mobiel (≤639): compositie */
   @media (max-width:639px){
-    .navy-trio{flex-direction:column;gap:6px!important}
-    .navy-trio>span[style]{display:none}
-    .flow{gap:12px}
-    .cols4>div,.cols4t>div{padding:18px 0!important}
     .logo-rail{padding-bottom:36px!important}
   }
-  @media (max-width:639px){
-    .cols4,.cols4t{grid-template-columns:1fr!important;gap:0}
-    .cols4>div:nth-child(-n+2),.cols4t>div:nth-child(-n+2){border-top:1px solid var(--line)}
-    .cols4>div:first-child,.cols4t>div:first-child{border-top:none;padding-top:0}
-  }
 
-  /* FINANCE VERANDERT — twee kolommen op desktop, gestapeld op mobiel. */
-  .fv{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(32px,4.4vw,72px);align-items:start}
-  .fv-body{font-size:16px;color:var(--body);line-height:1.7;text-wrap:pretty}
-  /* De Finable-conclusie is visueel het belangrijkste rechts: terracotta accentlijn. */
-  .fv-concl{margin-top:20px;padding-left:18px;border-left:3px solid var(--terracotta);font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,1.9vw,23px);line-height:1.35;color:var(--navy);text-wrap:balance}
-  /* Corporate namen: context, geen logo's, geen badges. Bewust kleiner dan de conclusie.
-     Een lijst met flex-wrap in plaats van losse tekst met ' · ' ertussen: zo kan een regel niet
-     meer eindigen of beginnen met een zwevende separator. Boven 767px past de reeks op een regel en
-     staan de middots ertussen; daaronder wordt er gewrapt en scheidt alleen de ruimte de namen. */
-  .fv-proof{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;row-gap:0;list-style:none;margin-top:22px;padding:0;font-size:13px;letter-spacing:0.06em;color:var(--body);line-height:1.9}
-  .fv-proof li+li::before{content:"·";margin-right:5px}
-  /* Eigen sectiepadding in plaats van inline: mobile.css vertaalt inline .wrap-paddings via
-     attribuutselectors, en die vertaling gold hier niet meer nadat desktop compacter werd. */
-  .fv-sec>.wrap{padding-top:52px;padding-bottom:52px}
-  .fv-src{margin-top:22px}
-  /* Het tikdoel van 44px is een mobiele eis. Op desktop maakte het de bronnenregel 23px hoger
-     dan de tekst zelf, precies in het midden van deze sectie. */
-  .fv-src>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--terracotta)}
-  .fv-src>summary::-webkit-details-marker{display:none}
-  .fv-src>summary:hover{text-decoration:underline}
-  .fv-ic{position:relative;width:11px;height:11px;flex-shrink:0}
-  .fv-ic::before,.fv-ic::after{content:"";position:absolute;background:var(--terracotta);transition:opacity .2s}
-  .fv-ic::before{left:0;top:4.5px;width:11px;height:2px}
-  .fv-ic::after{left:4.5px;top:0;width:2px;height:11px}
-  .fv-src[open] .fv-ic::after{opacity:0}
-  .fv-src ul{list-style:none;margin:10px 0 0;padding:0}
-  .fv-src li{margin-bottom:2px}
-  .fv-src a{display:inline-block;font-size:14px;color:var(--body);line-height:1.5;padding:7px 0}
-  .fv-src a:hover{color:var(--terracotta);opacity:1}
-  /* Doorverwijzing naar het kennisartikel: redactioneel, geen tweede CTA. */
-  .fv-read{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-  .fv-read-a{display:inline-block;font-size:15px;font-weight:600;color:var(--terracotta)}
-  @media (max-width:1023px){
-    .fv{grid-template-columns:1fr;gap:26px}
-    /* Gestapeld leest de sectie langer; daar blijft het tikdoel van 44px staan. */
-    .fv-src>summary{min-height:44px}
-    .fv-src{margin-top:18px}
-  }
-  @media (max-width:767px){
-    .fv-proof{column-gap:16px}
-    .fv-proof li+li::before{display:none}
-  }
-  @media (max-width:639px){
-    /* Mobiel hield al 56px; die ruimte blijft zoals hij was. */
-    .fv-sec>.wrap{padding-top:56px;padding-bottom:56px}
-  }
+
 </style>

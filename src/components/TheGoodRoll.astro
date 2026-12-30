@@ -1,0 +1,146 @@
+---
+import { langOf } from '../lib/i18n';
+import FinanceContact from './FinanceContact.astro';
+import Button from './Button.astro';
+
+const en = langOf(Astro.url.pathname) === 'en';
+
+// Sander de Klerk approved his name, image, logo and both quotations on 15 September 2026.
+// Keep the original Dutch quotations and their existing English translations intact.
+const quotes = en ? [
+  'We started small. Today, Finable handles almost all of our day-to-day finance.',
+  'I was sceptical at first, but we started small with just the bookkeeping. Today, Finable handles almost all of our day-to-day finance. I would recommend them to anyone.',
+] : [
+  'We begonnen klein. Inmiddels doet Finable vrijwel onze hele dagelijkse finance.',
+  'Ik was in het begin sceptisch, maar we zijn klein begonnen met alleen het inboeken. Nu doet Finable vrijwel onze hele dagelijkse finance. Ik zou het iedereen aanraden.',
+];
+
+const work = en ? [
+  ['Day-to-day bookkeeping', 'The team handles accounts payable, accounts receivable and payment administration.'],
+  ['Month-end and year-end close', 'Finable closes the books each month and at year-end and supports The Good Roll with financial controls.'],
+  ['Management reporting', 'Reports and dashboards give management a view of costs, margins and cash flow.'],
+] : [
+  ['Dagelijkse administratie', 'Het team houdt bij wat klanten nog moeten betalen en wat The Good Roll aan leveranciers verschuldigd is. Ook verwerkt het team de betalingen in de administratie.'],
+  ['Maand- en jaarafsluiting', 'Finable sluit de boeken aan het einde van de maand en het jaar en ondersteunt The Good Roll bij de financiële controles.'],
+  ['Managementrapportages', 'De rapportages en dashboards laten het management zien hoe de kosten, marges en cashflow zich ontwikkelen.'],
+];
+---
+<main>
+  <section class="hero-navy">
+    <div class="wrap case-hero">
+      <div>
+        <div class="lbl">{en ? 'Client story' : 'Klantcase'}</div>
+        <h1>The Good Roll <span class="em">{en ? 'started with bookkeeping.' : 'begon met inboeken.'}</span></h1>
+        <p>{en
+          ? 'Finable now also handles the month-end close, management reports and dashboards. The Good Roll has one point of contact for all of this work.'
+          : 'Inmiddels verzorgt Finable ook de maandafsluiting, managementrapportages en dashboards. Voor al dat werk heeft The Good Roll één vast aanspreekpunt.'}</p>
+        <Button href={en ? '/en/book-a-call' : '/gesprek'}>{en ? 'Book a call' : 'Plan een gesprek'} →</Button>
+      </div>
+      <figure>
+        <img class="portrait" src="/images/sander-the-good-roll.webp" alt={en ? 'Sander de Klerk from The Good Roll' : 'Sander de Klerk van The Good Roll'} width="1200" height="711" fetchpriority="high" />
+        <blockquote>“{quotes[0]}”</blockquote>
+        <figcaption>Sander de Klerk · The Good Roll{en && ' · Translated from Dutch'}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap scope" aria-labelledby="scope-title">
+    <div>
+      <div class="lbl">{en ? 'The first step' : 'De eerste stap'}</div>
+      <h2 id="scope-title">{en ? 'One task to start with' : 'Eerst één taak overdragen'}</h2>
+      <p>{en
+        ? 'Sander de Klerk was unsure about outsourcing finance. He started by handing over just the bookkeeping entries. The work expanded from there.'
+        : 'Sander de Klerk twijfelde of hij de financiële administratie wilde uitbesteden. Daarom droeg hij eerst alleen het inboeken over. Later breidde The Good Roll de samenwerking uit.'}</p>
+      <a class="more" href={en ? '/en/finance-outsourcing' : '/finance-uitbesteden'}>{en ? 'See what you can outsource' : 'Bekijk welk werk je kunt uitbesteden'} →</a>
+    </div>
+    <div>
+      <div class="lbl">{en ? 'What Finable handles today' : 'Wat Finable nu doet'}</div>
+      <dl>
+        {work.map(([task, description]) => (
+          <div>
+            <dt>{task}</dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="team" aria-labelledby="case-team-title">
+    <div class="wrap team-inner">
+      <img src="/images/janesh-gupta.webp" alt="Janesh Gupta" width="400" height="400" loading="lazy" />
+      <div>
+        <div class="lbl">{en ? 'The team' : 'De samenwerking'}</div>
+        <h2 id="case-team-title">Janesh Gupta</h2>
+        <p>{en
+          ? 'Janesh is a Chartered Accountant and EY alumnus. He works with Tim Samsom on the finance team behind Finable. At The Good Roll, he is '
+          : 'Janesh is Chartered Accountant en EY-alumnus. Hij werkt samen met Tim Samsom in het team achter Finable. Bij The Good Roll is hij ' }<a class="profile" href={en ? 'https://thegoodroll.nl/en/pages/over-ons' : 'https://thegoodroll.nl/pages/over-ons'}>Finance Director Good Roll Group</a>.</p>
+        <a class="more" href={en ? '/en/finance-team#team' : '/aanpak#team'}>{en ? 'Meet the team behind Finable' : 'Maak kennis met het team achter Finable'} →</a>
+      </div>
+    </div>
+  </section>
+
+  <figure class="wrap testimonial">
+    <img src="/images/logos/logo-the-good-roll.webp" alt="" width="662" height="663" loading="lazy" />
+    <blockquote>“{quotes[1]}”</blockquote>
+    <figcaption>Sander de Klerk · The Good Roll{en && ' · Translated from Dutch'}</figcaption>
+  </figure>
+
+  <FinanceContact
+    heading={en ? 'Which task would you hand over first?' : 'Welk werk zou jij als eerste overdragen?'}
+    description={en
+      ? 'Talk Tim through a task that takes up your team’s time. Together you can work out what Finable could take on and what you want to keep in-house.'
+      : 'Bespreek met Tim welke taak je team veel tijd kost. Samen bekijken jullie welk deel Finable kan overnemen en wat je zelf wilt blijven doen.'}
+  />
+</main>
+
+<style>
+  .hero-navy{background:var(--navy)}
+  .wrap.case-hero,.wrap.scope,.wrap.team-inner,.wrap.testimonial{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(28px,6vw,80px);
+    padding-block:clamp(42px,5vw,68px);
+  }
+  .case-hero{align-items:center}
+  h1{font-size:clamp(38px,4.7vw,62px);line-height:1.06;margin:18px 0 22px;text-wrap:balance}
+  h2{font-size:clamp(26px,3vw,38px);line-height:1.14;margin:12px 0 16px;text-wrap:balance}
+  p,dd{color:var(--body);max-width:65ch;text-wrap:pretty}
+  p{font-size:clamp(16px,1.4vw,18px)}
+  .case-hero p{font-size:clamp(16px,1.55vw,19px);color:var(--on-dark-secondary);margin:0 0 26px;max-width:46ch}
+  img{display:block;width:100%;height:auto}
+  .portrait{border-radius:16px;margin-bottom:18px}
+  blockquote,dt{font-family:'Playfair Display',Georgia,serif;line-height:1.34;text-wrap:pretty}
+  blockquote{font-size:clamp(19px,1.72vw,23px);font-weight:500}
+  figcaption{font-size:14px;color:var(--body);margin-top:10px}
+  .case-hero blockquote{color:var(--warm-white)}
+  .case-hero figcaption{color:var(--on-dark-secondary)}
+  .more{display:inline-block;margin-top:18px;font-weight:600}
+  dl{margin-top:18px;border-top:2px solid var(--terracotta)}
+  dl div{padding-top:18px}
+  dl div+div{margin-top:18px;border-top:1px solid var(--line)}
+  dt{font-size:clamp(19px,1.8vw,22px);font-weight:600;margin-bottom:6px}
+  .team{background:var(--section)}
+  .wrap.team-inner{grid-template-columns:clamp(136px,15vw,184px) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,48px)}
+  .team img{border-radius:14px}
+  .team .profile{color:var(--navy);text-decoration:underline;text-underline-offset:.18em;padding:0}
+  .wrap.testimonial{grid-template-columns:96px minmax(0,1fr);gap:12px 36px;max-width:1050px}
+  .testimonial img{grid-row:1/3;align-self:center}
+  .testimonial blockquote{font-size:clamp(22px,2.4vw,32px)}
+  .testimonial figcaption{margin:0}
+  @media(max-width:800px){
+    .wrap.case-hero,.wrap.scope{grid-template-columns:1fr}
+    .case-hero figure{max-width:540px}
+    .case-hero p{max-width:60ch}
+    .more{margin-top:6px}
+    .wrap.testimonial{grid-template-columns:70px minmax(0,1fr);column-gap:22px}
+  }
+  @media(max-width:560px){
+    .wrap.case-hero{padding-block:30px}
+    .wrap.team-inner{grid-template-columns:1fr;gap:16px}
+    .team img{width:96px}
+    .wrap.testimonial{grid-template-columns:48px minmax(0,1fr);gap:18px 14px;align-items:center}
+    .testimonial blockquote{grid-column:1/-1;grid-row:1}
+    .testimonial img{grid-row:2}
+  }
+</style>
