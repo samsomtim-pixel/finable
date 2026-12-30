@@ -1,0 +1,92 @@
+---
+interface Props {
+  lang: 'nl' | 'en';
+}
+
+const en = Astro.props.lang === 'en';
+const entries = en ? [
+  {
+    item: 'Purchase invoices',
+    finding: '47 invoices posted. One attachment is missing.',
+    next: 'Finable flags the invoice so your firm can request the attachment from the client.',
+  },
+  {
+    item: 'Bank reconciliation',
+    finding: 'One payment of €245 has no matching invoice.',
+    next: 'Finable lists the payment reference and asks your firm to confirm what the payment was for.',
+  },
+  {
+    item: 'Final review',
+    finding: 'Two questions outstanding. Awaiting approval.',
+    next: 'Your firm reviews the reconciliations and signs off once both questions are resolved.',
+  },
+] : [
+  {
+    item: 'Inkoopfacturen',
+    finding: '47 facturen geboekt. Bij één factuur ontbreekt de bijlage.',
+    next: 'Finable markeert de factuur. Jouw kantoor vraagt de bijlage op bij de klant.',
+  },
+  {
+    item: 'Bankaansluiting',
+    finding: 'Eén betaling van € 245 kunnen we nog niet aan een factuur koppelen.',
+    next: 'Finable noteert het betalingskenmerk. Jouw kantoor vraagt de klant waar de betaling bij hoort.',
+  },
+  {
+    item: 'Eindcontrole',
+    finding: 'Twee openstaande vragen. Nog geen akkoord.',
+    next: 'Jouw kantoor controleert de aansluitingen en geeft akkoord zodra beide vragen zijn opgelost.',
+  },
+];
+---
+<section id="pilot-dossier" aria-labelledby="dossier-title">
+  <div class="wrap">
+    <div class="lbl">{en ? 'Pilot · Fictional example' : 'Pilot · Fictief voorbeeld'}</div>
+    <h2 id="dossier-title">{en ? 'What your firm gets back' : 'Dit krijgt je kantoor terug.'}</h2>
+    <p>{en
+      ? 'For this pilot, your firm hands over one client’s purchase invoices and bank transactions for April. The working papers show what Finable has processed and what still needs your attention.'
+      : 'In deze pilot draag je voor één klant de inkoopfacturen en bankmutaties van april over. In het werkdossier zie je wat Finable heeft verwerkt en wat nog om een beslissing van jouw kantoor vraagt.'}</p>
+    <div class="file">
+      <div class="file-head">
+        <h3>{en ? 'Working papers · April' : 'Werkdossier · April'}</h3>
+        <span>{en ? 'Fictional data' : 'Fictieve gegevens'}</span>
+      </div>
+      <dl>
+        {entries.map(({ item, finding, next }) => (
+          <div class="entry">
+            <dt>{item}</dt>
+            <dd>{finding}</dd>
+            <dd>{next}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <h3>{en ? 'How to assess the pilot' : 'Wat heeft de pilot je kantoor opgeleverd?'}</h3>
+    <p>{en
+      ? 'Compare this month with the previous one. Did the file arrive on the agreed day? How many corrections did it need? How much time did your team spend on questions and review? Use those answers to decide what to adjust before adding another client.'
+      : 'Vergelijk deze maand met de vorige. Lag het dossier er op de afgesproken dag? Hoeveel correcties waren nodig? Hoeveel tijd was je team kwijt aan vragen en controle? Zo bepaal je wat er anders moet en of je een volgende administratie wilt overdragen.'}</p>
+    <a href={en ? '#work-you-can-outsource' : '#overdragen'}>{en ? 'See all tasks you can hand over' : 'Bekijk alle werkzaamheden die je kunt overdragen'} &darr;</a>
+  </div>
+</section>
+<style>
+  section{background:var(--section);scroll-margin-top:12px}
+  .wrap{padding-block:clamp(44px,5.5vw,72px)}
+  h2{margin:14px 0 16px;font-size:clamp(26px,3.2vw,40px);text-wrap:balance}
+  h3{margin-bottom:10px;font-size:clamp(21px,2.1vw,25px);text-wrap:balance}
+  p{max-width:76ch;color:var(--body);text-wrap:pretty}
+  .file{margin:30px 0;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:0 clamp(18px,2.6vw,32px)}
+  .file-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:22px 0;border-bottom:2px solid var(--navy)}
+  .file-head h3{margin:0}
+  .file-head span{font-size:14px;font-weight:600;color:var(--terracotta-text)}
+  .entry{display:grid;grid-template-columns:1fr 1.65fr 2.2fr;gap:24px;padding:20px 0;line-height:1.55}
+  .entry+.entry{border-top:1px solid var(--line)}
+  dt{font-weight:600}
+  dd{font-size:15px;text-wrap:pretty}
+  dd+dd{color:var(--body)}
+  a{display:inline-block;font-weight:600;margin-top:18px}
+  @media(max-width:800px){
+    .entry{grid-template-columns:1fr;gap:6px;padding:18px 0}
+    .file-head{padding:18px 0}
+    .file{margin:24px 0}
+    a{margin-top:8px}
+  }
+</style>

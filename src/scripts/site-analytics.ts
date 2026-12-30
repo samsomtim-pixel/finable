@@ -9,6 +9,7 @@
 //   - taalwissel                             -> language_switch
 // De volgorde hieronder is de prioriteit: de eerste match wint en stopt.
 
+import { bookingAudience } from '../lib/booking';
 import { trackEvent, trackOnce, captureAttribution, pagePath, language } from './analytics';
 
 captureAttribution();
@@ -66,9 +67,9 @@ const BOOKING_PATHS = ['/gesprek', '/en/book-a-call'];
 const locationOf = (el: HTMLElement): string => {
   const explicit = el.closest<HTMLElement>('[data-cta-location]')?.dataset.ctaLocation;
   if (explicit) return explicit;
+  if (el.closest('.nav-panel')) return 'mobile_menu';
   if (el.closest('header')) return 'header';
   if (el.closest('footer')) return 'footer';
-  if (el.closest('.nav-panel')) return 'mobile_menu';
   const sections = [...document.querySelectorAll('section')];
   const section = el.closest('section');
   if (section) {
@@ -95,6 +96,10 @@ document.addEventListener('click', (e) => {
   const link = target?.closest<HTMLAnchorElement>('a[href]');
   if (!link) return;
   const href = link.getAttribute('href') || '';
+  if (href.startsWith('#') && link.dataset.cta) {
+    trackEvent('cta_click', { cta_name: link.dataset.cta, cta_location: locationOf(link), page_path: path, destination: path });
+    return;
+  }
   if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
   const destination = normalisePath(href);
 
@@ -108,7 +113,8 @@ document.addEventListener('click', (e) => {
 
   // 2. Boekings-CTA. Blijft het specifieke funnel-event; krijgt géén cta_click erbovenop.
   if (BOOKING_PATHS.includes(destination)) {
-    trackEvent('book_call_click', { cta_location: locationOf(link), page_path: path, language: lang });
+    if (path === destination) return;
+    trackEvent('book_call_click', { booking_audience: bookingAudience(new URL(link.href)), cta_location: locationOf(link), page_path: path, language: lang });
     return;
   }
 
@@ -136,6 +142,7 @@ document.addEventListener('click', (e) => {
   const isIndication = destination === '/indicatie' || destination === '/en/estimate';
   if (explicit || isIndication) {
     trackEvent('cta_click', {
+      ...(link.hasAttribute('data-calendly-direct') ? { booking_audience: bookingAudience(new URL(location.href)) } : {}),
       cta_name: explicit || 'indication',
       cta_location: locationOf(link),
       page_path: path,

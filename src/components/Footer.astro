@@ -1,6 +1,7 @@
 ---
 // Footer. Bron: hoe-het-werkt-nav2. marginTop is alleen op /hoe-het-werkt gezet (40px), elders afwezig.
 // De Engelse footer volgt dezelfde visuele structuur (merk links, links rechts) met de Engelse linkgroepen.
+import { bookingPath } from '../lib/booking';
 import LanguageSwitch from './LanguageSwitch.astro';
 import { langOf } from '../lib/i18n';
 interface Props {
@@ -20,8 +21,8 @@ const footerStyle = 'border-top:1px solid var(--line)' + (marginTop ? `;margin-t
     {lang === 'en' ? (
       <div class="ft-links" style="display:flex;align-items:center;gap:26px;font-size:15px;color:var(--body)">
         <span class="ft-group"><a href="/en/how-it-works" class="ft-link">How Finable works</a><a href="/en/finance-team" class="ft-link">Finance team</a><a href="/en/finance-outsourcing" class="ft-link">Finance outsourcing</a><a href="/en/about" class="ft-link">About</a></span>
-        <span class="ft-group"><a href="/en/estimate" class="ft-link">Get an estimate</a><a href="/en/finance-hire" class="ft-link">Hiring for finance?</a><a href="/en/book-a-call" class="ft-link">Book a call</a></span>
-        <span class="ft-group"><a href="/en/finance-for-scaleups" class="ft-link">Growing businesses</a><a href="/en/privacy" class="ft-link">Privacy &amp; cookies</a><a href="/algemene-voorwaarden" hreflang="nl" class="ft-link">Terms (in Dutch)</a></span>
+        <span class="ft-group"><a href="/en/estimate" class="ft-link">Get an estimate</a><a href="/en/finance-hire" class="ft-link">Hiring for finance?</a><a href={bookingPath(lang, Astro.url.pathname)} class="ft-link">Book a call</a></span>
+        <span class="ft-group"><a href="/en/finance-for-scaleups" class="ft-link">Growing businesses</a><a href="/en/for-accounting-firms" class="ft-link">Accounting firms</a><a href="/en/privacy" class="ft-link">Privacy &amp; cookies</a><a href="/algemene-voorwaarden" hreflang="nl" class="ft-link">Terms (in Dutch)</a></span>
         <LanguageSwitch />
       </div>
     ) : (
