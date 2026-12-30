@@ -241,7 +241,7 @@ Getest op NL en EN, desktop en mobiel, met toestemming gegeven en geweigerd.
 
 ### Calendly — UTM-doorgifte
 
-`utm_source`, `utm_medium`, `utm_campaign`, `utm_content` en `utm_term` zijn officieel ondersteunde Calendly-embedparameters en worden nu doorgegeven, zodat een boeking in Calendly zelf te herleiden is naar de campagne. `gclid` gaat niet mee: dat ondersteunt Calendly niet. Geen persoonsgegevens, geen custom hack.
+`utm_source`, `utm_medium`, `utm_campaign`, `utm_content` en `utm_term` zijn officieel ondersteunde Calendly-embedparameters en worden alleen bij analytics-toestemming doorgegeven, zodat een boeking in Calendly zelf te herleiden is naar de campagne. `gclid` gaat niet mee: dat ondersteunt Calendly niet. Geen persoonsgegevens, geen custom hack.
 
 ### Wat er nooit gebeurt
 
@@ -271,10 +271,12 @@ De kantoren- en vacaturepagina's linken naar de bestaande agenda met respectieve
 krijgen in de dataLayer `booking_audience` (kantoor, vacature of bedrijf). Registreer dit veld
 in GTM en GA4 voor uitsplitsingen op dit kenmerk. De bestaande gebeurtenisnamen blijven gelijk.
 Een link naar het voorbeeld gebruikt `cta_click` met `cta_name=pilot_dossier`.
+De vergelijking van drie opties gebruikt `compare_roles` of `situation-hire`. Een prijsaanvraag gebruikt
+`indication`, de kostenvergelijking na ontvangst van een offerte gebruikt `cost_check`.
 
 - `book_call_click` is de overstap vanuit de site. Opnieuw klikken op de eigen afspraakpagina telt niet mee.
 - `cta_click` met `open_calendly` opent de externe kalender, ook op mobiel. Controleer bevestigingen daar in Calendly.
 - `book_call_complete` telt alleen een geldige bevestiging van het ingesloten Calendly-venster.
-- Een bestaande utm_content blijft intact. Voor een kantoor of vacature zonder die parameter wordt bij
+- Alleen met analytics-toestemming geven we UTM-velden mee aan een nieuwe kalenderlink. Een bestaande utm_content blijft intact. Voor een kantoor of vacature zonder die parameter wordt bij
   analytics-toestemming finable_kantoor of finable_vacature toegevoegd aan de Calendly-link.
 - Houd uitgaande campagnes gescheiden op utm_source, utm_medium en utm_campaign. Gebruik geen persoons- of klantgegevens.

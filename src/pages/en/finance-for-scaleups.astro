@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import FinanceSectorExamples from '../../components/FinanceSectorExamples.astro';
 import Button from '../../components/Button.astro';
 
 const stages = [
@@ -36,19 +37,23 @@ const faq = [
         <div class="lbl">Finance for scale-ups</div>
         <h1>Your business is growing. <span class="em">Your finance needs to keep up.</span></h1>
         <p>Finable helps scale-ups in the Netherlands with bookkeeping, a regular month-end close and management reports. Work with one local point of contact and get support alongside your bookkeeper, controller or CFO as your business grows.</p>
-        <Button href="/en/book-a-call">Book a call &rarr;</Button>
+        <div class="growth-actions" data-cta-location="hero">
+          <Button href="/en/book-a-call">Book a call &rarr;</Button>
+          <a href="#sectoren">View examples by sector &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <section class="wrap growth-section">
+    <FinanceSectorExamples />
+
+    <section class="wrap growth-section growth-stages">
       <h2>What changes as you grow?</h2>
       <div class="growth-grid">
         {stages.map(({ title, text }) => (
           <div><h3>{title}</h3><p>{text}</p></div>
         ))}
       </div>
-      <p>For an e-commerce business, that might mean reconciling payouts from several sales channels. For an agency, it might mean keeping track of project invoices and amounts still to collect.</p>
-      <p>Considering a bookkeeper, controller or finance manager? <a href="/en/finance-hire">Compare an in-house hire with a finance team &rarr;</a></p>
+      <p>Considering a controller? <a href="/en/finance-hire#vergelijking">Compare hiring, interim support and outsourcing &rarr;</a></p>
     </section>
 
     <section class="growth-model">
@@ -69,7 +74,7 @@ const faq = [
       <div class="lbl">Customer story</div>
       <h2>The Good Roll</h2>
       <p>The Good Roll started with bookkeeping support. Finable now handles almost all of its day-to-day finance, with one point of contact and a team behind it.</p>
-      <a href="/en/cases/the-good-roll">Read The Good Roll case study &rarr;</a>
+      <a href="/en/cases/the-good-roll" data-case-link="the_good_roll">Read The Good Roll case study &rarr;</a>
     </section>
 
     <section class="wrap growth-section growth-faq">
@@ -85,10 +90,10 @@ const faq = [
     <section class="hero-navy growth-hero">
       <div class="wrap growth-section">
         <h2>What does your next stage of growth need from finance?</h2>
-        <p>Talk to Tim about how your finance works today and what your team could use help with.</p>
-        <div class="growth-actions">
+        <p>Talk to Tim about the work you want to hand over. If you request an estimate first, you’ll receive it within two working days.</p>
+        <div class="growth-actions" data-cta-location="closing">
           <Button href="/en/book-a-call">Book a call &rarr;</Button>
-          <a href="/en/estimate">Get an estimate &rarr;</a>
+          <a href="/en/estimate">Request a price estimate &rarr;</a>
         </div>
       </div>
     </section>
@@ -116,6 +121,7 @@ const faq = [
   }
   .growth-grid > div { border-top: 1px solid var(--line); padding-top: 18px; }
   .growth-grid p { margin-bottom: 0; }
+  .growth-stages { padding-top: 0; }
   .growth-model { background: #f3f3f1; }
   .growth-faq { border-top: 1px solid var(--line); }
   .growth-faq h2 { margin-bottom: 22px; }

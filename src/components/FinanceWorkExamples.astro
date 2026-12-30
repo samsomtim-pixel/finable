@@ -1,0 +1,65 @@
+---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url.pathname) === 'en';
+const examples = en ? [
+  {
+    title: 'Month-end close only',
+    work: 'Finable reconciles the bank and the agreed balance sheet accounts.',
+    output: 'A monthly close file with reconciliations and open items.',
+    team: 'Your team keeps the books up to date and decides how to resolve open items.'
+  },
+  {
+    title: 'Invoices, month-end close and reporting',
+    work: 'Finable also processes supplier invoices, prepares payment proposals and explains variances.',
+    output: 'A close file, payment proposals and a management report with commentary.',
+    team: 'Your team approves payments and decides how to act on the figures.'
+  }
+] : [
+  {
+    title: 'Alleen de maandafsluiting',
+    work: 'Finable sluit de bank en de afgesproken balansrekeningen aan.',
+    output: 'Een maandelijks afsluitdossier met de aansluitingen en openstaande verschillen.',
+    team: 'Je team houdt de boekhouding bij en beslist hoe je openstaande punten afhandelt.'
+  },
+  {
+    title: 'Facturen, afsluiting en rapportage',
+    work: 'Finable verwerkt daarnaast inkoopfacturen, zet betaalvoorstellen klaar en verklaart afwijkingen.',
+    output: 'Een afsluitdossier, betaalvoorstellen en een managementrapportage met toelichting.',
+    team: 'Je keurt betalingen goed en beslist welke acties je aan de cijfers verbindt.'
+  }
+];
+---
+<section id="werkpakketten" class="wrap examples" aria-labelledby="examples-title">
+  <h2 id="examples-title">{en ? 'Two ways to divide the work' : 'Twee voorbeelden van werkpakketten'}</h2>
+  <div class="examples-grid">
+    {examples.map(({title, work, output, team}) => (
+      <article>
+        <h3>{title}</h3>
+        <p>{work}</p>
+        <dl>
+          <div><dt>{en ? 'What you receive' : 'Dit ontvang je'}</dt><dd>{output}</dd></div>
+          <div><dt>{en ? 'What stays with you' : 'Dit houd je zelf'}</dt><dd>{team}</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+  <div class="example-links">
+    <a href={en ? '/en/estimate' : '/indicatie'}>{en ? 'Request a price estimate' : 'Vraag een prijsindicatie aan'} &rarr;</a>
+    <a data-cta="work_pricing" href={en ? '#pricing' : '#prijs'}>{en ? 'How we calculate your monthly fee' : 'Zo bepalen we de maandprijs'} &rarr;</a>
+  </div>
+  <p class="reply-time">{en ? 'We’ll email you a monthly estimate within two working days.' : 'Binnen twee werkdagen mailen we je een eerste inschatting van de maandprijs.'}</p>
+</section>
+<style>
+  .examples { padding-block: clamp(36px, 5vw, 64px); scroll-margin-top: 5rem; }
+  h2 { font-size: clamp(26px, 3.2vw, 40px); text-wrap: balance; margin-bottom: 30px; }
+  .examples-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 68px); }
+  article { border-top: 2px solid var(--terracotta); padding-top: 20px; }
+  h3 { font-size: clamp(21px, 2.2vw, 26px); text-wrap: balance; line-height: 1.24; margin-bottom: 12px; }
+  p, dd { font-size: 16px; color: var(--body); text-wrap: pretty; }
+  dl > div { margin-top: 16px; }
+  dt { font-weight: 600; }
+  .example-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 24px; }
+  a { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .reply-time { margin-top: 10px; font-size: 15px; }
+  @media (max-width: 720px) { .examples-grid { grid-template-columns: 1fr; } }
+</style>

@@ -96,6 +96,7 @@ function buildMail(sub, now = /* @__PURE__ */ new Date()) {
   const attrRows = ATTRIBUTION_FIELDS.filter((f) => attr[f.key]).map((f) => [f.label, attr[f.key]]);
   if (attrRows.length) rows.push(["\u2014 Herkomst \u2014", ""], ...attrRows);
   rows.push(["Taal", sub.locale === "en" ? "Engels (/en/estimate)" : "Nederlands (/indicatie)"]);
+  rows.push(["Link om mee te sturen bij de prijsindicatie", sub.locale === "en" ? "https://www.finable.nl/en/cost-check" : "https://www.finable.nl/prijscheck"]);
   rows.push(["Bronpagina", sub.locale === "en" ? "/en/estimate" : "/indicatie"]);
   rows.push(["Ingezonden op", `${stamp} (${now.toISOString()})`]);
   const subject = `Nieuwe Finable indicatie-aanvraag \u2014 ${company}`;

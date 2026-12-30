@@ -18,7 +18,7 @@ export const nl: HomeCopy = {
     h2: 'Herken je dit?',
     aside: 'Kies de situatie die bij je past.',
     items: [
-      { h3: 'Je financevacature blijft open.', p: 'Welk werk kun je nu al overdragen en welke rol houd je intern?', link: { href: '/finance-hire', label: 'Vergelijk de drie opties' } },
+      { h3: 'Je financevacature blijft open.', p: 'Welk werk kun je nu al overdragen en welke rol houd je intern?', link: { href: '/finance-hire#vergelijking', label: 'Vergelijk de drie opties' } },
       { h3: 'Alles hangt aan één persoon.', p: 'Bekijk wie het werk uitvoert, de cijfers controleert en vragen oppakt.', link: { href: '/aanpak#team', label: 'Ontmoet het team' } },
       { h3: 'Je cijfers komen te laat.', p: 'Wat ligt er op tafel zodra de boeken dicht zijn? Bekijk een voorbeeld met open punten en afspraken.', link: { href: '/hoe-het-werkt#maandvoorbeeld', label: 'Bekijk een maandafsluiting' } },
     ],
@@ -50,7 +50,7 @@ export const nl: HomeCopy = {
     title: 'Wat kost het per maand?',
     body: 'De maandprijs hangt af van de taken, het aantal boekingen en de complexiteit. Je ontvangt binnen twee werkdagen een persoonlijke indicatie.',
     estimate: { href: '/indicatie', label: 'Vraag een prijsindicatie aan' },
-    compare: { href: '/finance-hire', label: 'Aannemen, interim of uitbesteden?' }
+    compare: { href: '/finance-hire#vergelijking', label: 'Aannemen, interim of uitbesteden?' }
   },
   case: {
     label: 'Klantcase · The Good Roll',
@@ -69,7 +69,7 @@ export const nl: HomeCopy = {
       { q: 'Kunnen we onze boekhouder of accountant houden?', a: 'Ja. Je boekhouder kan de administratie blijven doen en je accountant kan betrokken blijven bij de jaarrekening en belastingzaken. We spreken met elkaar af waar ieders verantwoordelijkheid begint en eindigt.' },
       { q: 'Hoe bepalen jullie de maandprijs?', a: 'We kijken naar het werk dat je wilt overdragen, het volume en de complexiteit. Je ontvangt binnen twee werkdagen een eerste indicatie.', price: true },
     ],
-    alle: { href: '/hoe-het-werkt', label: 'Bekijk alle veelgestelde vragen' },
+    alle: { href: '/hoe-het-werkt#faq', label: 'Bekijk alle veelgestelde vragen' },
   },
   eind: {
     label: 'Persoonlijk kennismaken',

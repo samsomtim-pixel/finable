@@ -88,9 +88,10 @@ const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffff
 
     const attributedUrl = (base: string) => {
       const url = new URL(base);
+      if (hasConsent('analytics') !== true) return url;
       for (const [key, value] of Object.entries(utmParams())) url.searchParams.set(key, value);
       // A direct link opens Calendly outside the site. Keep the topic identifiable there.
-      if (audience !== 'bedrijf' && !url.searchParams.has('utm_content') && hasConsent('analytics') === true) {
+      if (audience !== 'bedrijf' && !url.searchParams.has('utm_content')) {
         url.searchParams.set('utm_content', 'finable_' + audience);
       }
       return url;

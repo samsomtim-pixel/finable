@@ -13,13 +13,13 @@ import Footer from '../components/Footer.astro';
     <div class="wrap" style="padding-top:52px;padding-bottom:52px">
     <div class="ind-hero" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.9fr);gap:48px;align-items:center">
       <div>
-        <div class="lbl" style="margin-bottom:20px">Vraag een indicatie aan</div>
+        <div class="lbl" style="margin-bottom:20px">Vraag een prijsindicatie aan</div>
         <h1 style="font-size:clamp(34px,4.6vw,54px);margin-bottom:22px;text-wrap:balance">Wat zou Finable voor jouw organisatie kosten?</h1>
-        <p style="font-size:clamp(16px,1.9vw,19px);color:rgba(255,255,255,.78);max-width:500px;margin-bottom:22px;text-wrap:pretty">Beantwoord een paar vragen over je organisatie en finance. Het Finable-team bekijkt je situatie en stuurt je binnen twee werkdagen een eerste indicatie van de maandelijkse kosten.</p>
-        <div style="display:flex;align-items:center;gap:14px"><span style="width:32px;height:2px;background:var(--terracotta);flex-shrink:0"></span><span style="font-size:14px;color:rgba(255,255,255,.78)">Geen standaardpakket. Geen prijs op basis van omzet.</span></div>
+        <p style="font-size:clamp(16px,1.9vw,19px);color:rgba(255,255,255,.78);max-width:500px;margin-bottom:22px;text-wrap:pretty">Vertel ons kort over je organisatie. Je ontvangt binnen twee werkdagen een persoonlijke inschatting van je maandprijs.</p>
+        <div style="display:flex;align-items:center;gap:14px"><span style="width:32px;height:2px;background:var(--terracotta);flex-shrink:0"></span><span style="font-size:14px;color:rgba(255,255,255,.78)">De prijs hangt af van het werk dat je overdraagt en het volume.</span></div>
       </div>
       <!-- STEP INDICATOR (kleuren via [data-active] in CSS) -->
-      <div class="ind-steps" style="display:flex;align-items:center;justify-content:center;gap:0">
+      <div class="ind-steps" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:0">
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
           <div class="stepdot" data-stepdot="1" data-active="1">01</div>
           <div class="steplabel" data-steplabel="1" data-active="1">Organisatie</div>
@@ -48,17 +48,17 @@ import Footer from '../components/Footer.astro';
         <div style="min-height:200px">
           <div data-leftstep="1">
             <div style="font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,72px);color:var(--terracotta);line-height:.9;margin-bottom:16px">01</div>
-            <h2 style="font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:14px">Jouw organisatie.</h2>
+            <h2 style="font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:14px"><span class="step-prefix">Stap 1 van 3</span>Jouw organisatie.</h2>
             <p style="font-size:16px;color:var(--body);max-width:340px">Eerst de omvang en structuur. Dat helpt om in te schatten hoeveel finance-werk er achter je organisatie zit.</p>
           </div>
           <div data-leftstep="2" style="display:none">
             <div style="font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,72px);color:var(--terracotta);line-height:.9;margin-bottom:16px">02</div>
-            <h2 style="font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:14px">Jouw finance.</h2>
+            <h2 style="font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:14px"><span class="step-prefix">Stap 2 van 3</span>Jouw finance.</h2>
             <p style="font-size:16px;color:var(--body);max-width:340px">We hoeven niet alles over te nemen. Vertel ons wat er nu gebeurt en welke onderdelen Finable mogelijk kan overnemen.</p>
           </div>
           <div data-leftstep="3" style="display:none">
             <div style="font-family:'Playfair Display',serif;font-size:clamp(48px,6vw,72px);color:var(--terracotta);line-height:.9;margin-bottom:16px">03</div>
-            <h2 style="font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:14px">Jouw indicatie.</h2>
+            <h2 style="font-size:clamp(24px,3vw,32px);color:var(--navy);margin-bottom:14px"><span class="step-prefix">Stap 3 van 3</span>Jouw indicatie.</h2>
             <p style="font-size:16px;color:var(--body);max-width:340px">Genoeg om een eerste inschatting te maken. Laat je gegevens achter en het Finable-team stuurt je binnen twee werkdagen een persoonlijke indicatie.</p>
           </div>
         </div>
@@ -82,9 +82,9 @@ import Footer from '../components/Footer.astro';
             <p style="font-size:14px;color:var(--body);margin-bottom:16px">Kies het aantal medewerkers.</p>
             <div class="fin-grid4">
               <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="1–10"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="14" cy="10" r="4.5"/><path d="M6 23c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>1–10</button>
-              <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="10–25"><svg width="30" height="26" viewBox="0 0 34 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="17" cy="9" r="4"/><circle cx="7" cy="12" r="3"/><path d="M9 23c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>10–25</button>
-              <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="25–50"><svg width="32" height="26" viewBox="0 0 38 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="19" cy="9" r="4"/><circle cx="8" cy="12" r="3"/><circle cx="30" cy="12" r="3"/><path d="M10 23c0-4 4-6.5 9-6.5s9 2.5 9 6.5"/></svg>25–50</button>
-              <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="50+"><svg width="34" height="26" viewBox="0 0 40 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="8" r="3.5"/><circle cx="9" cy="11" r="3"/><circle cx="31" cy="11" r="3"/><circle cx="14" cy="13" r="2.5"/><circle cx="26" cy="13" r="2.5"/><path d="M8 24c0-4 5-6 12-6s12 2 12 6"/></svg>50+</button>
+              <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="11–25"><svg width="30" height="26" viewBox="0 0 34 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="17" cy="9" r="4"/><circle cx="7" cy="12" r="3"/><path d="M9 23c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>11–25</button>
+              <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="26–50"><svg width="32" height="26" viewBox="0 0 38 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="19" cy="9" r="4"/><circle cx="8" cy="12" r="3"/><circle cx="30" cy="12" r="3"/><path d="M10 23c0-4 4-6.5 9-6.5s9 2.5 9 6.5"/></svg>26–50</button>
+              <button type="button" class="fin-tile" data-tile data-group="grootte" data-value="51+"><svg width="34" height="26" viewBox="0 0 40 28" fill="none" stroke="#5F6B76" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="8" r="3.5"/><circle cx="9" cy="11" r="3"/><circle cx="31" cy="11" r="3"/><circle cx="14" cy="13" r="2.5"/><circle cx="26" cy="13" r="2.5"/><path d="M8 24c0-4 5-6 12-6s12 2 12 6"/></svg>51+</button>
             </div>
           </div>
           <div style="margin-bottom:28px">
@@ -153,9 +153,9 @@ import Footer from '../components/Footer.astro';
             <h3 style="font-size:21px;color:var(--navy);margin-bottom:4px">Hoeveel facturen gaan er ongeveer per maand doorheen?</h3>
             <p style="font-size:14px;color:var(--body);margin-bottom:16px">Inkoop en verkoop samen.</p>
             <div class="fin-grid4">
-              <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="Tot 100">Tot 100</button>
-              <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="100–300">100–300</button>
-              <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="300–800">300–800</button>
+              <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="0–99">0–99</button>
+              <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="100–299">100–299</button>
+              <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="300–799">300–799</button>
               <button type="button" class="fin-tile" data-tile data-group="facturen" data-value="800+">800+</button>
             </div>
           </div>
@@ -270,6 +270,7 @@ import Footer from '../components/Footer.astro';
   .fin-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   .fin-layout{display:grid;grid-template-columns:minmax(0,0.66fr) minmax(0,1fr);gap:56px;align-items:start}
   .fin-left{position:sticky;top:32px}
+  .step-prefix{display:none}
   @media (max-width:1023px){
   .fin-layout{grid-template-columns:1fr;gap:32px}
   .fin-left{position:static}
@@ -294,19 +295,34 @@ import Footer from '../components/Footer.astro';
   .fin-faq-a p:last-child{margin-bottom:0}
   .btn-prev{min-height:44px;padding:0 4px}
   .btn[disabled]{opacity:.6;cursor:progress;filter:none}
-  /* Responsive (bouwopdracht §5): 1024 / 640 */
+  /* Use the active step heading as the mobile progress indicator. It receives
+     focus on Next/Back, so the current step stays visible after scrolling. */
   @media (max-width:1023px){
-    .ind-hero{grid-template-columns:1fr!important;gap:32px!important}
-    .ind-hero>div:last-child{justify-content:flex-start!important}
-  }
-  @media (max-width:639px){
-    .fin-grid2{grid-template-columns:1fr}
-    /* Volgorde: stapintro → formulier → 'Persoonlijk bekeken' */
-    .fin-layout{gap:28px!important}
+    .ind-navy>.wrap{padding-block:30px!important}
+    .ind-hero{grid-template-columns:1fr!important;gap:0!important}
+    .ind-hero .lbl,.ind-hero>div:first-child>div:last-child,.ind-steps{display:none!important}
+    .ind-hero h1{margin-bottom:12px!important}
+    .ind-hero p{margin-bottom:0!important}
+    .fin-layout{grid-template-columns:minmax(0,1fr);gap:18px}
     .fin-left{display:contents}
     .fin-left>div:first-child{min-height:0!important}
-    .fin-layout>form{order:1;padding:24px!important}
     .fin-left>div:last-child{order:2;max-width:none!important;margin:0!important}
+    .fin-layout>form{order:1;min-width:0}
+    [data-leftstep]>div,[data-leftstep]>p{display:none}
+    [data-leftstep="1"]{--progress:33.333%}
+    [data-leftstep="2"]{--progress:66.667%}
+    [data-leftstep="3"]{--progress:100%}
+    [data-leftstep] h2{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font:600 16px/1.5 'Inter',sans-serif!important;margin:0!important;letter-spacing:normal}
+    .step-prefix{display:inline-block;font-size:13px;color:var(--terracotta)}
+    [data-leftstep]::after{content:'';display:block;margin-top:8px;height:4px;border-radius:4px;background:linear-gradient(to right,var(--terracotta) var(--progress),var(--line) var(--progress))}
+  }
+  @media (max-width:639px){
+    .ind-navy>.wrap{padding-block:24px!important}
+    .fin-grid2{grid-template-columns:minmax(0,1fr)}
+    .fin-layout>form{padding:20px!important}
+    .fin-grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .fin-tile[data-group="grootte"]{flex-direction:row;padding:12px 6px}
+    .fin-tile{overflow-wrap:anywhere}
     /* Korte numerieke keuzes mogen naast elkaar; landen onder elkaar */
     .fin-grid3:not(:has([data-group="landen"])){grid-template-columns:repeat(3,1fr)}
     .fin-tile{min-height:52px}

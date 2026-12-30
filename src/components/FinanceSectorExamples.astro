@@ -1,0 +1,77 @@
+---
+import { langOf } from '../lib/i18n';
+const en = langOf(Astro.url.pathname) === 'en';
+const examples = en ? [
+  {
+    sector: 'Agencies and professional services',
+    question: 'Which projects still meet their target margin?',
+    report: 'Finable compares project invoices and recorded costs with the budget. You see the margin by project and can discuss variances with the project lead.'
+  },
+  {
+    sector: 'E-commerce and D2C',
+    question: 'Why is the payout lower than the sales total?',
+    report: 'Finable reconciles orders, returns and fees with channel payouts. You receive a list of differences to investigate with the platform.'
+  },
+  {
+    sector: 'SaaS and AI',
+    question: 'How much of an annual invoice belongs in this month?',
+    report: 'Finable checks subscription periods against invoices and your agreed reporting rules. You see which revenue relates to this month and which amounts relate to future months.'
+  },
+  {
+    sector: 'Fintech',
+    question: 'Do the transaction reports match the bank statements?',
+    report: 'Finable compares transaction totals with bank entries. You receive the reconciliations and a list of open items for your finance lead to review.'
+  },
+] : [
+  {
+    sector: 'Bureaus en zakelijke dienstverlening',
+    question: 'Welke projecten halen de begrote marge?',
+    report: 'Finable vergelijkt projectfacturen en geboekte kosten met de begroting. Je ziet de marge per project en kunt afwijkingen bespreken met de projectleider.'
+  },
+  {
+    sector: 'E-commerce en D2C',
+    question: 'Waarom is de uitbetaling lager dan de omzet?',
+    report: 'Finable vergelijkt orders, retouren en kosten met de uitbetalingen per verkoopkanaal. Je ontvangt een lijst met verschillen die je bij het platform kunt navragen.'
+  },
+  {
+    sector: 'SaaS en AI',
+    question: 'Welk deel van een jaarfactuur hoort bij deze maand?',
+    report: 'Finable controleert de looptijd van abonnementen aan de hand van de facturen en jullie boekingsafspraken. Je ziet welke omzet bij deze maand hoort en welk deel bij volgende maanden.'
+  },
+  {
+    sector: 'Fintech',
+    question: 'Sluiten de transactieoverzichten aan op de bank?',
+    report: 'Finable vergelijkt de transactietotalen met de bankmutaties. Je finance manager ontvangt de aansluitingen en een overzicht van openstaande verschillen om te beoordelen.'
+  },
+];
+---
+<section id="sectoren" class="wrap examples" aria-labelledby="sector-heading">
+  <h2 id="sector-heading">{en ? 'What would you like to know at month-end?' : 'Wat wil je na de maandafsluiting weten?'}</h2>
+  <div class="examples-grid">
+    {examples.map(({sector, question, report}) => (
+      <article>
+        <p class="sector">{sector}</p>
+        <h3>{question}</h3>
+        <p>{report}</p>
+      </article>
+    ))}
+  </div>
+  <p class="scope">{en
+    ? 'These are examples. Before we start, we agree which data is available, who checks the figures and what your team receives. You retain control of payments and budgets.'
+    : 'Dit zijn voorbeelden. Vooraf bespreken we welke gegevens beschikbaar zijn, wie de cijfers controleert en wat je team ontvangt. Jij beslist over betalingen en budgetten.'}</p>
+  <a href={en ? '/en/finance-outsourcing#werkpakketten' : '/finance-uitbesteden#werkpakketten'}>
+    {en ? 'See two ways to divide the work' : 'Bekijk twee voorbeelden van werkverdeling'} &rarr;
+  </a>
+</section>
+<style>
+  .examples { padding-block: clamp(36px, 5vw, 64px); scroll-margin-top: 5rem; }
+  h2 { font-size: clamp(26px, 3.2vw, 40px); text-wrap: balance; margin-bottom: 30px; }
+  .examples-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px clamp(28px, 5vw, 72px); }
+  article { border-top: 1px solid var(--line); padding-top: 20px; }
+  .sector { font-size: 14px; font-weight: 600; color: var(--terracotta); margin-bottom: 10px; }
+  h3 { font-size: clamp(21px, 2.2vw, 26px); text-wrap: balance; line-height: 1.24; margin-bottom: 12px; }
+  p { color: var(--body); text-wrap: pretty; }
+  .scope { max-width: 760px; margin-block: 30px 12px; font-size: 15px; }
+  a { display: inline-block; font-weight: 600; }
+  @media (max-width: 720px) { .examples-grid { grid-template-columns: 1fr; gap: 24px; } }
+</style>

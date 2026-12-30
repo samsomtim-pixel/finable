@@ -10,21 +10,20 @@
 //   - de case: de bestaande The Good Roll-sectie op de homepage
 // Geen nieuwe diensten, prijzen, garanties, doorlooptijden of besparingen.
 //
-// Hergebruikte patronen: .hero-navy / .lbl / .em (alle navy hero's), .disc / .disc-row / .dn / .dd
-// (disciplinelijst uit de hero van /aanpak), .flow (navy processtrip van /aanpak),
-// .fin-faq (accordeon van /aanpak, /hoe-het-werkt en de homepage).
+
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FinanceWorkExamples from '../components/FinanceWorkExamples.astro';
+import FinancePricingActions from '../components/FinancePricingActions.astro';
 import Button from '../components/Button.astro';
 
-/** Signalen die bedrijven meestal eerder herkennen dan de term 'uitbesteden'. */
-const signalen: { t: string; d: string; hire?: boolean }[] = [
-  { t: 'De vacature staat al maanden open', d: 'Je zoekt een allrounder die administratie, afsluiting, controlling én rapportage aankan. Dat profiel is lastig te vinden.', hire: true },
-  { t: 'Finance hangt aan één persoon', d: 'Eén iemand kent de administratie, de afspraken en de uitzonderingen. Bij vakantie of vertrek staat het stil.' },
-  { t: 'De administratie loopt, controlling ontbreekt', d: 'De boekingen zijn bij, maar niemand komt toe aan aansluitingen, marges en afwijkingen.' },
-  { t: 'Rapportages komen te laat', d: 'De cijfers zijn er pas halverwege de volgende maand. Sturen doe je dan op gevoel.' },
-  { t: 'Je hebt meer nodig, maar nog geen afdeling', d: 'Meer capaciteit en meer expertise dan nu, zonder meteen een compleet intern finance-team op te bouwen.' },
+const pageLinks = [
+  { href: '#werkpakketten', label: 'Twee voorbeelden van werkpakketten' },
+  { href: '#werkzaamheden', label: 'Wat je kunt uitbesteden' },
+  { href: '#verantwoordelijkheden', label: 'Wie controleert en beslist' },
+  { href: '#overdracht', label: 'Hoe de overdracht werkt' },
+  { href: '#prijs', label: 'Hoe we de maandprijs bepalen' },
 ];
 
 /** De vier werkstromen, met voorbeelden uit /aanpak en /hoe-het-werkt. */
@@ -61,47 +60,12 @@ const niveaus = [
   {
     k: 'Controle & interpretatie',
     t: 'Richten we samen in',
-    d: 'Wat er in de cijfers opvalt, bespreken we periodiek. Hoe diep dat gaat, hangt af van de afgesproken scope.',
+    d: 'Wat er in de cijfers opvalt, bespreken we periodiek. Samen bepalen we welke cijfers we extra toelichten.',
   },
   {
     k: 'Besluitvorming & formele verantwoordelijkheid',
     t: 'Blijft bij jou',
     d: 'Je houdt de goedkeuring van betalingen en beslissingen over budget, investeringen en personeel. De formele verantwoordelijkheden blijven bij je bestuur.',
-  },
-];
-
-/** Eerlijke vergelijking: welk model is waarvoor bedoeld. Geen vinkjesmatrix. */
-const modellen = [
-  {
-    t: 'Boekhouder of administratiekantoor',
-    voor: 'Administratie en compliance',
-    d: 'Verwerkt de administratie en zorgt dat aangiften en jaarwerk op orde komen.',
-    wanneer: 'Als je vooral vastlegging en compliance nodig hebt en controlling intern is belegd.',
-  },
-  {
-    t: 'Controller in loondienst',
-    voor: 'Controle en analyse, intern',
-    d: 'Eén interne rol die de cijfers controleert en duidt.',
-    wanneer: 'Als er structureel genoeg werk is voor één afgebakende rol.',
-  },
-  {
-    t: 'Interim-controller',
-    voor: 'Tijdelijke capaciteit of expertise',
-    d: 'Vangt een piek op, overbrugt een vacature of pakt een afgebakend vraagstuk.',
-    wanneer: 'Bij een tijdelijke behoefte, niet als structurele inrichting.',
-  },
-  {
-    t: 'Fractional CFO',
-    voor: 'Strategisch financieel advies',
-    d: 'Denkt mee over financiering, investeringen en sturing, meestal zonder de dagelijkse uitvoering.',
-    wanneer: 'Als de uitvoering al staat en je vooral advies op directieniveau zoekt.',
-  },
-  {
-    t: 'Finable',
-    voor: 'De operationele finance-functie',
-    d: 'Een vast team dat dagelijkse finance, afsluiting, controlling en rapportage uitvoert, met één aanspreekpunt en een vaste maandprijs.',
-    wanneer: 'Als je een breder deel van finance structureel wilt laten uitvoeren dan één rol aankan.',
-    fin: true,
   },
 ];
 
@@ -115,7 +79,7 @@ const stappen = [
 
 /** Wat de maandprijs bepaalt. Exact de factoren uit de indicatie-FAQ; geen bedragen. */
 const prijsfactoren = [
-  { t: 'Scope', d: 'Welke werkzaamheden Finable overneemt en welke bij jou blijven.' },
+  { t: 'Werkzaamheden', d: 'Welke werkzaamheden Finable overneemt en welke bij jou blijven.' },
   { t: 'Volume', d: 'Hoeveel er verwerkt moet worden, bijvoorbeeld aan facturen en mutaties.' },
   { t: 'Complexiteit', d: 'Meerdere entiteiten, landen of administraties maken het werk zwaarder.' },
   { t: 'Huidige inrichting', d: 'Wat er al staat aan systemen, processen en vastlegging.' },
@@ -173,6 +137,7 @@ const faq = [
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
 
   <Header />
+  <main>
 
   <!-- HERO (navy) -->
   <section class="hero-navy" style="background:var(--navy)">
@@ -184,57 +149,24 @@ const faq = [
           <p style="font-size:clamp(17px,1.7vw,20px);color:rgba(255,255,255,.78);max-width:520px;text-wrap:pretty">Besteed je financiële administratie, maandafsluiting, controlling en managementrapportage uit aan één vast team. Begin met één onderdeel, met een Nederlands aanspreekpunt en een vaste maandprijs voor het afgesproken werk.</p>
           <div class="fu-cta" data-cta-location="hero">
             <Button href="/gesprek">Plan een gesprek &rarr;</Button>
-            <a href="/indicatie" class="on-dark-link fu-cta-alt">Vraag je indicatie aan &rarr;</a>
+            <a href="/indicatie" class="on-dark-link fu-cta-alt">Vraag een prijsindicatie aan &rarr;</a>
           </div>
         </div>
-        <div class="fu-hero-right">
-          <div class="disc">
-            <div class="disc-row">
-              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#C4643A" stroke-width="1.5" style="flex-shrink:0" aria-hidden="true"><circle cx="14" cy="10" r="5"/><path d="M5 24c0-5 4-8 9-8s9 3 9 8"/></svg>
-              <div><div class="dn">Dagelijkse finance</div><div class="dd">Facturen, bank, debiteuren</div></div>
-            </div>
-            <div class="disc-row">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4643A" stroke-width="1.5" style="flex-shrink:0" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M8 3v4M16 3v4M8 14h4"/></svg>
-              <div><div class="dn">Maandafsluiting</div><div class="dd">Aansluitingen, btw, maanddossier</div></div>
-            </div>
-            <div class="disc-row">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4643A" stroke-width="1.5" style="flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
-              <div><div class="dn">Controlling</div><div class="dd">Marge, cash, afwijkingen</div></div>
-            </div>
-            <div class="disc-row">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4643A" stroke-width="1.5" style="flex-shrink:0" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6"/><rect x="11" y="7" width="3" height="10"/><rect x="16" y="13" width="3" height="4"/></svg>
-              <div><div class="dn">Rapportage &amp; inzicht</div><div class="dd">Rapportage, duiding, gesprek</div></div>
-            </div>
-          </div>
-        </div>
+        <nav class="fu-nav" aria-label="Op deze pagina">
+          <ul>
+            {pageLinks.map(({ href, label }) => (
+              <li><a href={href}>{label} <span aria-hidden="true">&rarr;</span></a></li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </div>
   </section>
 
-  <!-- WANNEER INTERESSANT -->
-  <section class="wrap" style="padding-top:76px;padding-bottom:72px">
-    <div class="fu-head">
-      <div>
-        <div class="lbl" style="margin-bottom:18px">Herken je dit?</div>
-        <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wanneer wordt finance uitbesteden interessant?</h2>
-      </div>
-      <p class="fu-head-p">Bijna niemand begint met zoeken naar &ldquo;finance uitbesteden&rdquo;. Het begint met een van deze vijf situaties.</p>
-    </div>
-    <ol class="fu-sig">
-      {signalen.map((s, i) => (
-        <li>
-          <span class="fu-sig-n">{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h3>{s.t}</h3>
-            <p>{s.d}{s.hire && <> Sta je op het punt iemand aan te nemen? <a href="/finance-hire">Vergelijk één finance-hire met een finance-team &rarr;</a></>}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+  <FinanceWorkExamples />
 
-  <!-- WAT KUN JE UITBESTEDEN (navy anker) -->
-  <section class="navy" style="background:var(--navy)">
+  <!-- WAT KUN JE UITBESTEDEN -->
+  <section id="werkzaamheden" class="navy" style="background:var(--navy)">
     <div class="wrap" style="padding-top:80px;padding-bottom:80px">
       <div style="max-width:660px;margin-bottom:48px">
         <div class="lbl" style="margin-bottom:18px">Wat kun je uitbesteden?</div>
@@ -262,13 +194,13 @@ const faq = [
   </section>
 
   <!-- WAT BLIJFT BIJ DE KLANT -->
-  <section class="wrap" style="padding-top:76px;padding-bottom:72px">
+  <section id="verantwoordelijkheden" class="wrap" style="padding-top:76px;padding-bottom:72px">
     <div class="fu-head">
       <div>
         <div class="lbl" style="margin-bottom:18px">Controle</div>
         <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wie doet het werk en wie houdt de eindcontrole?</h2>
       </div>
-      <p class="fu-head-p">Voor de overdracht leggen we samen vast wie het werk uitvoert, wie de cijfers controleert en welke beslissingen bij jou liggen.</p>
+      <p class="fu-head-p">Je aanspreekpunt zit in Nederland. Het uitvoerende team werkt vanuit India. Vóór de start spreken we af wie toegang krijgt, wie de cijfers controleert en wie akkoord geeft.</p>
     </div>
     <div class="fu-niv">
       {niveaus.map((n) => (
@@ -279,38 +211,11 @@ const faq = [
         </div>
       ))}
     </div>
-    <blockquote class="fu-quote">De uitvoering kan buiten je organisatie plaatsvinden. Het financiële inzicht moet juist dichter bij je komen.</blockquote>
-  </section>
-
-  <!-- VERGELIJKING -->
-  <section style="background:var(--section)">
-    <div class="wrap" style="padding-top:76px;padding-bottom:76px">
-      <div class="fu-head">
-        <div>
-          <div class="lbl" style="margin-bottom:18px">De vormen</div>
-          <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Welke vormen zijn er om finance te organiseren?</h2>
-        </div>
-        <p class="fu-head-p">Deze modellen zijn niet beter of slechter dan elkaar. Ze zijn voor verschillende dingen bedoeld.</p>
-      </div>
-      <div class="fu-cmp">
-        <div class="fu-cmp-head" aria-hidden="true">
-          <div>Model</div><div>Waarvoor bedoeld</div><div>Wat het doet</div><div>Wanneer het past</div>
-        </div>
-        {modellen.map((m) => (
-          <div class:list={['fu-cmp-row', { 'is-fin': m.fin }]}>
-            <div class="fu-cmp-t">{m.t}</div>
-            <div class="fu-cmp-v"><span class="fu-cmp-k">Waarvoor bedoeld</span>{m.voor}</div>
-            <div class="fu-cmp-v"><span class="fu-cmp-k">Wat het doet</span>{m.d}</div>
-            <div class="fu-cmp-v"><span class="fu-cmp-k">Wanneer het past</span>{m.wanneer}</div>
-          </div>
-        ))}
-      </div>
-      <p class="fu-cmp-p">Welke vorm past, hangt af van hoeveel financewerk er achter je organisatie zit en wat je intern wilt houden. Waar boekhouding ophoudt en controlling begint, staat uitgewerkt in <a href="/kennis/wanneer-controller-nodig#rollen">het verschil tussen een boekhouder, een controller en een team</a>. Twijfel je tussen iemand in dienst en een team? <a href="/finance-hire">Eén finance-hire versus een finance-team &rarr;</a> Ben je zelf een boekhouder of administratiekantoor? <a href="/voor-boekhouders">Extra capaciteit voor je kantoor &rarr;</a></p>
-    </div>
+    <p class="fu-related">Je accountant kan het jaarwerk blijven doen. Lees hoe je <a href="/kennis/wanneer-controller-nodig#rollen">het werk verdeelt tussen boekhouder, controller en team</a>.</p>
   </section>
 
   <!-- ZO WERKT HET -->
-  <section class="wrap" style="padding-top:76px;padding-bottom:72px">
+  <section id="overdracht" class="wrap" style="padding-bottom:72px">
     <div class="fu-head">
       <div>
         <div class="lbl" style="margin-bottom:18px">Zo werkt het</div>
@@ -376,26 +281,6 @@ const faq = [
     <div class="rule" style="margin-top:52px"></div>
   </section>
 
-  <!-- VOOR WIE -->
-  <section class="wrap" style="padding-top:8px;padding-bottom:72px">
-    <div class="fu-head">
-      <div>
-        <div class="lbl" style="margin-bottom:18px">Voor wie</div>
-        <h2 class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Voor welke bedrijven is finance uitbesteden interessant?</h2>
-      </div>
-      <p class="fu-head-p">Niet de omvang van je organisatie bepaalt dit, maar de hoeveelheid en complexiteit van het financewerk erachter.</p>
-    </div>
-    <ul class="fu-wie">
-      <li>Bedrijven die meer nodig hebben dan alleen boekhouding.</li>
-      <li>Bedrijven zonder compleet intern finance-team, maar met het werk dat erbij hoort.</li>
-      <li>Bedrijven die finance willen professionaliseren nu ze groeien.</li>
-      <li>Bedrijven die te afhankelijk zijn van één persoon.</li>
-      <li>Bedrijven die moeite hebben om financecapaciteit te vinden of vast te houden.</li>
-      <li>Bedrijven die betere controlling en rapportage nodig hebben dan er nu is.</li>
-    </ul>
-    <p class="fu-wie-slot">Groeit je bedrijf sneller dan je finance meekomt, dan verandert er elk kwartaal iets aan die lijst. Wat er dan in welke volgorde misloopt, staat op <a href="/finance-voor-scaleups">finance organiseren tijdens snelle groei</a>.</p>
-  </section>
-
   <!-- PRIJS -->
   <section id="prijs" style="background:var(--section)" aria-labelledby="fu-prijs-title">
     <div class="wrap" style="padding-top:72px;padding-bottom:72px">
@@ -411,38 +296,17 @@ const faq = [
           <div><div class="fu-prijs-t">{p.t}</div><p>{p.d}</p></div>
         ))}
       </div>
-      <h3 class="fu-prijs-voorbeelden-title">Twee voorbeelden van werkpakketten</h3>
-      <div class="fu-prijs fu-prijs-voorbeelden">
-        <div>
-          <h4 class="fu-prijs-t">Alleen de maandafsluiting</h4>
-          <p>Je eigen team houdt de boekhouding bij. Finable sluit de bank en de afgesproken balansrekeningen aan. Elke maand krijg je een afsluitdossier met de aansluitingen en punten die nog aandacht vragen.</p>
-        </div>
-        <div>
-          <h4 class="fu-prijs-t">Facturen, afsluiting en rapportage</h4>
-          <p>Finable verwerkt ook de inkoopfacturen, zet betaalvoorstellen klaar en levert een managementrapportage met toelichting op afwijkingen. Jij keurt de betalingen goed. De maandprijs omvat dan ook het afgesproken werk rond facturen en rapportage.</p>
-        </div>
-      </div>
-      <div class="fu-prijs-cta" data-cta-location="pricing">
-        <Button href="/indicatie">Vraag je indicatie aan &rarr;</Button>
-        <a href="/prijscheck" class="fu-prijs-link">Doe de prijscheck &rarr;</a>
-        <a href="/finance-hire" class="fu-prijs-link">Vergelijk uitbesteden met een controller aannemen &rarr;</a>
-      </div>
+      <FinancePricingActions />
+      <p class="fu-related"><a href="/finance-hire#vergelijking">Vergelijk aannemen, tijdelijk inhuren en uitbesteden &rarr;</a></p>
     </div>
   </section>
 
-  <!-- VERDIEPING -->
-  <section class="wrap" style="padding-top:72px;padding-bottom:64px">
-    <div class="fu-verd">
-      <div>
-        <div class="lbl" style="margin-bottom:18px">Verdieping</div>
-        <h2 class="fu-h2" style="font-size:clamp(24px,2.8vw,34px);text-wrap:balance">Finance anders organiseren is niet nieuw.</h2>
-      </div>
-      <div>
-        <p>Grote organisaties verdelen financewerk al jaren over lokale teams en gespecialiseerde serviceorganisaties. Niet omdat alles kan worden uitbesteed, maar omdat niet ieder type financewerk door dezelfde persoon of op dezelfde plek hoeft te gebeuren. Dezelfde afweging speelt op kleinere schaal zodra je zelf <a href="/kennis/finance-afdeling-inrichten">een finance-afdeling gaat inrichten</a>.</p>
-        <a href="/kennis/hoe-grote-organisaties-finance-organiseren" class="fu-verd-a">Lees hoe grote organisaties hun finance organiseren &rarr;</a>
-      </div>
-    </div>
-  </section>
+  <nav class="wrap fu-more" aria-label="Verder lezen">
+    <a href="/finance-voor-scaleups#sectoren">Voorbeelden voor groeiende bedrijven &rarr;</a>
+    <a href="/voor-boekhouders">Extra capaciteit voor je kantoor &rarr;</a>
+    <a href="/kennis/finance-afdeling-inrichten">Een finance-afdeling inrichten &rarr;</a>
+    <a href="/kennis/hoe-grote-organisaties-finance-organiseren">Zo organiseren grote bedrijven hun finance &rarr;</a>
+  </nav>
 
   <!-- FAQ + SLOT-CTA (navy) -->
   <section class="faq-navy" style="background:var(--navy)">
@@ -468,7 +332,7 @@ const faq = [
           </div>
           <div class="fu-end-row">
             <Button href="/gesprek">Plan een gesprek &rarr;</Button>
-            <a href="/indicatie" class="fu-cta-alt">Vraag je indicatie aan &rarr;</a>
+            <a href="/indicatie" class="fu-cta-alt">Vraag een prijsindicatie aan &rarr;</a>
           </div>
           <div class="fu-end-tim"><span style="font-family:'Playfair Display',serif;font-weight:600;color:var(--white)">Tim Samsom</span><br>Oprichter Finable</div>
         </div>
@@ -476,6 +340,7 @@ const faq = [
     </div>
   </section>
 
+  </main>
   <Footer />
 
 </div>
@@ -485,12 +350,12 @@ const faq = [
   a{transition:opacity .15s}
   a:hover{opacity:.72}
 
-  /* HERO — 55/45, disciplinelijst rechts (patroon van /aanpak). */
+  /* Hero met snelle toegang tot de inhoud. */
   .fu-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:clamp(36px,4.6vw,72px);align-items:center}
-  .disc{border-left:1px solid rgba(255,255,255,0.22);padding-left:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px)}
-  .disc-row{display:flex;gap:16px;align-items:flex-start}
-  .disc .dn{font-family:'Playfair Display',serif;font-weight:600;font-size:17px;color:var(--white)}
-  .disc .dd{font-size:14px;color:var(--on-dark-secondary)}
+  section[id]{scroll-margin-top:5rem}
+  .fu-nav ul{list-style:none;border-top:1px solid var(--on-dark-line)}
+  .fu-nav li{border-bottom:1px solid var(--on-dark-line)}
+  .fu-nav a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:14px;font-size:15px;font-weight:600;color:var(--white)}
   .fu-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px}
   .fu-cta-alt{font-weight:600;font-size:16px;color:var(--white)}
   .fu-cta-alt:hover{color:var(--terracotta-text);opacity:1}
@@ -498,13 +363,6 @@ const faq = [
   /* Sectiekop: titel links, één kaderende regel rechts. */
   .fu-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:clamp(24px,3.4vw,56px);align-items:end;margin-bottom:44px}
   .fu-head-p{font-size:16px;color:var(--body);line-height:1.7;text-wrap:pretty}
-
-  /* Vijf signalen: genummerde rijen, dunne lijnen, geen tegels. */
-  .fu-sig{list-style:none;border-top:1px solid var(--line)}
-  .fu-sig>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:clamp(12px,1.6vw,24px);padding:22px 0;border-bottom:1px solid var(--line)}
-  .fu-sig-n{font-family:'Playfair Display',Georgia,serif;font-size:19px;color:var(--terracotta);line-height:1.3}
-  .fu-sig h3{font-size:19px;margin-bottom:6px}
-  .fu-sig p{font-size:16px;color:var(--body);line-height:1.65;max-width:720px;text-wrap:pretty}
 
   /* Vier lagen op navy. */
   .fu-lagen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
@@ -535,21 +393,9 @@ const faq = [
   .fu-quote{margin-top:clamp(36px,4vw,48px);padding-left:20px;border-left:3px solid var(--terracotta);font-family:'Playfair Display',Georgia,serif;font-size:clamp(20px,2.2vw,27px);line-height:1.32;color:var(--navy);max-width:820px;text-wrap:balance}
   .fu-quote-sm{margin-top:24px;font-size:clamp(18px,1.8vw,21px)}
 
-  /* Vergelijking: rij per model, vier kolommen. Geen vinkjesmatrix. */
-  /* De container bleedt 18px de marge in, niet de rijen zelf. Met negatieve marges op de
-     Finable-rij liep .fu-cmp buiten zijn eigen box, wat op elke breedte als clipping meet. */
-  .fu-cmp{border-top:1px solid var(--line);margin:0 -18px;padding:0 18px}
-  .fu-cmp-head,.fu-cmp-row{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,0.75fr) minmax(0,1.35fr) minmax(0,1.2fr);gap:clamp(16px,2vw,28px)}
-  .fu-cmp-head{padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--body)}
-  .fu-cmp-row{padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-  .fu-cmp-row.is-fin{background:var(--terracotta-soft);margin:0 -18px;padding:20px 18px;border-bottom-color:var(--terracotta-soft)}
-  .fu-cmp-t{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--navy);line-height:1.25}
-  .fu-cmp-row.is-fin .fu-cmp-t{color:var(--terracotta)}
-  .fu-cmp-v{font-size:15px;color:var(--body);line-height:1.6;text-wrap:pretty}
-  .fu-cmp-k{display:none}
-  .fu-cmp-p{margin-top:26px;font-size:15.5px;color:var(--body);text-wrap:pretty}
-  .fu-cmp-p a{font-weight:600}
-
+  .fu-related{margin-top:24px;color:var(--body);font-size:16px;text-wrap:pretty}
+  .fu-related a,.fu-more a{font-weight:600}
+  .fu-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;padding-block:clamp(28px,4vw,48px)}
   /* Vier stappen. */
   .fu-stap{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
   .fu-stap>li{border-top:1px solid var(--line);padding-top:18px}
@@ -572,28 +418,11 @@ const faq = [
   .fu-case{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:center}
   .fu-case-q{font-family:'Playfair Display',serif;font-size:clamp(23px,2.8vw,34px);color:var(--navy);line-height:1.2;margin-bottom:20px;text-wrap:balance}
 
-  /* Voor wie: twee kolommen met terracotta bullets. */
-  .fu-wie{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px clamp(24px,3vw,48px)}
-  .fu-wie-slot{margin-top:26px;font-size:16px;color:var(--body);max-width:760px;text-wrap:pretty}
-  .fu-wie-slot a{font-weight:600}
-  .fu-wie>li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);font-size:16px;color:var(--body);line-height:1.6;text-wrap:pretty}
-  .fu-wie>li::before{content:"";position:absolute;left:2px;top:20px;width:5px;height:5px;border-radius:999px;background:var(--terracotta)}
-
   /* Prijsfactoren. */
   .fu-prijs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.2vw,32px)}
   .fu-prijs>div{border-top:2px solid var(--terracotta);padding-top:16px}
   .fu-prijs-t{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--navy);margin-bottom:8px}
   .fu-prijs p{font-size:14.5px;color:var(--body);line-height:1.6;text-wrap:pretty}
-  .fu-prijs-cta{margin-top:clamp(36px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:28px;border-top:1px solid var(--line)}
-  .fu-prijs-voorbeelden-title{margin:clamp(32px,4vw,48px) 0 18px;font-size:clamp(20px,2.4vw,26px);color:var(--navy)}
-  .fu-prijs.fu-prijs-voorbeelden{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
-  .fu-prijs-link{color:var(--navy);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
-
-  /* Verdieping: redactioneel, geen tweede CTA. */
-  .fu-verd{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(24px,3.4vw,56px);align-items:start;padding-top:32px;border-top:1px solid var(--line)}
-  .fu-verd p{font-size:16px;color:var(--body);line-height:1.7;text-wrap:pretty}
-  .fu-verd-a{display:inline-block;margin-top:14px;font-size:15px;font-weight:600;color:var(--terracotta)}
-
   /* FAQ + slot-CTA. */
   .fu-end{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:clamp(40px,5vw,64px);align-items:start}
   .fu-end-cta{border-left:1px solid var(--on-dark-line);padding-left:clamp(28px,3vw,48px)}
@@ -615,42 +444,27 @@ const faq = [
 
   @media (max-width:1023px){
     .fu-hero{grid-template-columns:1fr;gap:32px}
-    .disc{border-left:none;padding-left:0}
     .fu-head{grid-template-columns:1fr;gap:16px;align-items:start;margin-bottom:32px}
     .fu-lagen{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
     .fu-niv{grid-template-columns:1fr;gap:26px}
     .fu-stap{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
     .fu-tech{grid-template-columns:1fr;gap:20px}
     .fu-prijs{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-    .fu-verd{grid-template-columns:1fr;gap:18px}
     .fu-end{grid-template-columns:1fr;gap:44px}
     .fu-end-cta{border-left:none;padding-left:0;border-top:1px solid var(--on-dark-line);padding-top:36px}
-    /* Vergelijking: vier kolommen passen vanaf 1024px. Daaronder een blok per model,
-       met de kolomkop als label boven de waarde. Op 768px was de modelkolom 144px breed,
-       te smal voor "administratiekantoor". */
-    .fu-cmp-head{display:none}
-    .fu-cmp-row{grid-template-columns:1fr;gap:10px;padding:20px 0}
-    .fu-cmp-k{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--body);margin-bottom:2px}
-    .fu-cmp-row.is-fin .fu-cmp-k{color:var(--terracotta)}
-    /* Tikdoelen: de globale mobiele regel geeft tekstlinks extra hoogte; in lopende tekst niet nodig. */
-    .fu-chain-p a,.fu-cmp-p a,.fu-ritme>p a{display:inline-block}
+    .fu-chain-p a,.fu-ritme>p a{display:inline-block}
+    .fu-more{grid-template-columns:1fr;gap:0}
   }
   @media (max-width:639px){
     .fu-lagen{grid-template-columns:1fr;gap:24px}
     .fu-stap{grid-template-columns:1fr;gap:22px}
     .fu-prijs{grid-template-columns:1fr;gap:20px}
-    .fu-wie{grid-template-columns:1fr}
-    .fu-sig>li{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:18px 0}
-    .fu-sig h3{font-size:17px}
-    .fu-sig p,.fu-wie>li,.fu-tech p,.fu-verd p,.fu-head-p{font-size:15.5px}
+    .fu-tech p,.fu-head-p{font-size:15.5px}
     /* mobile.css dwingt h2's met clamp(26px…) en clamp(24px…) naar een vaste maat. Voor
        "financewerkzaamheden" is dat op 320px 5px te breed; deze pagina gaat een stap lager. */
     h2.fu-h2{font-size:24px!important}
-    .fu-cmp{margin:0 -16px;padding:0 16px}
-    .fu-cmp-row.is-fin{margin:0 -16px;padding:20px 16px}
     .fu-case{grid-template-columns:1fr;gap:20px}
     .fu-ritme{padding:20px}
-    .fu-prijs-cta{flex-direction:column;align-items:stretch}
     .fu-tim{grid-template-columns:96px minmax(0,1fr);gap:16px}
   }
 </style>

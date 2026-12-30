@@ -18,7 +18,7 @@ export const en: HomeCopy = {
     h2: 'Does this sound familiar?',
     aside: 'Choose the situation closest to yours.',
     items: [
-      { h3: 'A vacancy is still open.', p: 'What could you hand over now, and which role do you want to keep in-house?', link: { href: '/en/finance-hire', label: 'Compare three options' } },
+      { h3: 'A vacancy is still open.', p: 'What could you hand over now, and which role do you want to keep in-house?', link: { href: '/en/finance-hire#vergelijking', label: 'Compare three options' } },
       { h3: 'One person does it all.', p: 'Find out who prepares the numbers, checks the work and follows up on questions.', link: { href: '/en/finance-team#team', label: 'Meet the team' } },
       { h3: 'Your figures arrive late.', p: 'What do you receive once the books close? See a sample file and the next steps.', link: { href: '/en/how-it-works#maandvoorbeeld', label: 'See a month-end close' } },
     ],
@@ -50,7 +50,7 @@ export const en: HomeCopy = {
     title: 'What will it cost per month?',
     body: 'Your monthly fee depends on the work, volume of transactions and complexity. We’ll send a personal estimate within two working days.',
     estimate: { href: '/en/estimate', label: 'Request a price estimate' },
-    compare: { href: '/en/finance-hire', label: 'Compare hiring, interim support and outsourcing' }
+    compare: { href: '/en/finance-hire#vergelijking', label: 'Compare hiring, interim support and outsourcing' }
   },
   case: {
     label: 'Client case · The Good Roll',
@@ -69,7 +69,7 @@ export const en: HomeCopy = {
       { q: 'Can we keep our bookkeeper or accountant?', a: 'Yes. Your accountant can stay involved in annual accounts, tax and other specialist work. We agree with you which parts Finable handles and how we work with the people you already rely on.' },
       { price: true, q: 'How do you set the monthly fee?', a: 'We look at the work you want to hand over, the volume of transactions and the complexity of closing and reporting. Based on that, we prepare an estimate for a fixed monthly fee.' },
     ],
-    alle: { href: '/en/how-it-works', label: 'See all frequently asked questions' },
+    alle: { href: '/en/how-it-works#faq', label: 'See all frequently asked questions' },
   },
   eind: {
     label: 'A personal introduction',

@@ -144,7 +144,7 @@ const { copy: c } = Astro.props;
           <h2 class="kb-h">{c.kantoren.h2}</h2>
           <p class="kb-p">{c.kantoren.p}</p>
         </div>
-        <a href={c.kantoren.cta.href} class="kb-a">{c.kantoren.cta.label} &rarr;</a>
+        <a href={c.kantoren.cta.href} data-cta="pilot_dossier" class="kb-a">{c.kantoren.cta.label} &rarr;</a>
       </div>
     </section>
   )}
@@ -160,7 +160,7 @@ const { copy: c } = Astro.props;
             <details class="fin-faq"><summary><span class="fin-faq-q">{f.q}</span><span class="fin-faq-ic"></span></summary><div class="fin-faq-a"><p>{f.a}</p>{f.price && <a class="home-price-link" href={c.pricing.estimate.href}>{c.pricing.estimate.label} →</a>}</div></details>
           ))}
         </div>
-        <div style="margin-top:26px"><a href={c.faq.alle.href} style="font-weight:600;font-size:15px">{c.faq.alle.label} &rarr;</a></div>
+        <div style="margin-top:26px"><a href={c.faq.alle.href} data-cta="all_faqs" style="font-weight:600;font-size:15px">{c.faq.alle.label} &rarr;</a></div>
       </div>
       <div class="endmod-cta" style="border-left:1px solid var(--on-dark-line);padding-left:clamp(28px,3vw,48px)">
         <div class="lbl" style="margin-bottom:20px">{c.eind.label}</div>
