@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import FinanceWorkExamples from '../../components/FinanceWorkExamples.astro';
+import FinancePricingActions from '../../components/FinancePricingActions.astro';
 import Button from '../../components/Button.astro';
 
 const workstreams = [
@@ -95,6 +97,7 @@ const questions = [
 ];
 
 const pageLinks = [
+  { href: '#werkpakketten', label: 'Two ways to divide the work' },
   { href: '#workstreams', label: 'What you can outsource' },
   { href: '#responsibilities', label: 'Who does and approves the work' },
   { href: '#handover', label: 'How the handover works' },
@@ -117,7 +120,7 @@ const pageLinks = [
           <p class="hero-intro">A dedicated Finable team runs bookkeeping, month-end close, financial control and management reporting for growing companies. Start with one workflow or hand over more of your day-to-day finance. You get one point of contact in the Netherlands and a fixed monthly fee for the work we agree with you.</p>
           <div class="actions" data-cta-location="hero">
             <Button href="/en/book-a-call">Book a call &rarr;</Button>
-            <a href="/en/estimate" class="text-link">Get an estimate &rarr;</a>
+            <a href="/en/estimate" class="text-link">Request a price estimate &rarr;</a>
           </div>
         </div>
         <nav class="page-nav" aria-label="On this page">
@@ -129,6 +132,8 @@ const pageLinks = [
         </nav>
       </div>
     </section>
+
+    <FinanceWorkExamples />
 
     <section id="workstreams" class="wrap section" aria-labelledby="workstreams-title">
       <header class="section-head">
@@ -200,22 +205,8 @@ const pageLinks = [
             <div class="bordered"><dt>{title}</dt><dd>{description}</dd></div>
           ))}
         </dl>
-        <h3 class="pricing-examples-title">Two examples of what the monthly fee can cover</h3>
-        <div class="two-col">
-          <div class="bordered">
-            <h4>Month-end close only</h4>
-            <p>Your team keeps the books up to date. Finable reconciles the bank and the agreed balance-sheet accounts. Each month you get a close file with the reconciliations and anything that still needs attention.</p>
-          </div>
-          <div class="bordered">
-            <h4>Invoices, month-end close and reporting</h4>
-            <p>Finable also processes supplier invoices, prepares payment proposals and delivers a management report that explains variances. Your team approves payments. The monthly fee also covers the agreed invoice processing and reporting work.</p>
-          </div>
-        </div>
-        <div class="actions" data-cta-location="pricing">
-          <Button href="/en/estimate">Get an estimate &rarr;</Button>
-          <a href="/en/cost-check" class="text-link">Check your finance costs &rarr;</a>
-          <a href="/en/finance-hire" class="text-link">Compare outsourcing with hiring &rarr;</a>
-        </div>
+        <FinancePricingActions />
+        <p class="follow-up"><a href="/en/finance-hire#vergelijking">Compare hiring, interim support and outsourcing &rarr;</a></p>
       </div>
     </section>
 
@@ -246,7 +237,7 @@ const pageLinks = [
           <p>Book a call with Tim to discuss what your team handles today and where Finable could help.</p>
           <div class="actions">
             <Button href="/en/book-a-call">Book a call &rarr;</Button>
-            <a href="/en/estimate" class="text-link">Get an estimate &rarr;</a>
+            <a href="/en/estimate" class="text-link">Request a price estimate &rarr;</a>
           </div>
         </div>
       </div>
@@ -395,6 +386,8 @@ const pageLinks = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  #workstreams { padding-top: 10px; }
+
   .bordered {
     border-top: 1px solid var(--line);
     padding-top: 18px;
@@ -482,10 +475,6 @@ const pageLinks = [
 
   .pricing-grid .bordered {
     border-top-color: var(--terracotta);
-  }
-
-  .pricing-examples-title {
-    margin: clamp(32px, 4vw, 48px) 0 18px;
   }
 
   .case {

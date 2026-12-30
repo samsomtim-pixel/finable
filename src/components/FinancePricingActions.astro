@@ -1,0 +1,38 @@
+---
+import Button from './Button.astro';
+import { langOf } from '../lib/i18n';
+
+const en = langOf(Astro.url.pathname) === 'en';
+---
+<div class="pricing-actions" data-cta-location="pricing">
+  <div>
+    <Button href={en ? '/en/estimate' : '/indicatie'}>
+      {en ? 'Request a price estimate' : 'Vraag een prijsindicatie aan'} &rarr;
+    </Button>
+    <p>{en ? 'Get a personal estimate within two working days.' : 'Binnen twee werkdagen ontvang je een eerste inschatting van je maandprijs.'}</p>
+  </div>
+  <div>
+    <p>{en ? 'Already have a quote from Finable?' : 'Heb je al een prijs van Finable?'}</p>
+    <a data-cta="cost_check" href={en ? '/en/cost-check' : '/prijscheck'}>
+      {en ? 'Compare your current costs' : 'Vergelijk met je huidige kosten'} &rarr;
+    </a>
+  </div>
+</div>
+
+<style>
+  .pricing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 48px;
+    margin-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+  p { color: var(--body); font-size: 15px; text-wrap: pretty; }
+  p:last-child { margin-top: 10px; }
+  p + a { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; color: var(--navy); }
+  @media (max-width: 639px) {
+    .pricing-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

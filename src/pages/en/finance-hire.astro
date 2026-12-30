@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import FinanceHireComparison from '../../components/FinanceHireComparison.astro';
 import Button from '../../components/Button.astro';
 
 const vormen = [
@@ -19,24 +20,26 @@ const vormen = [
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
 
   <Header />
+  <main>
 
   <!-- HERO (navy, single column: typography is the visual) -->
   <section class="hero-navy" style="background:var(--navy)">
     <div class="wrap" style="padding-top:48px;padding-bottom:64px">
     <div class="hero" style="display:grid;grid-template-columns:1fr;gap:clamp(36px,4.6vw,68px);align-items:center">
       <div>
-        <div class="lbl" style="margin-bottom:20px">Considering a finance hire?</div>
-        <h1 class="fh-h1" style="font-size:clamp(32px,4vw,50px);line-height:1.07;margin-bottom:20px"><span>You’re looking for finance professionals.</span><span class="em">What does your organisation actually need?</span></h1>
-        <p style="font-size:clamp(16px,1.6vw,19px);color:rgba(255,255,255,.78);max-width:600px;text-wrap:pretty">Should you hire a financial controller, bring in interim support or outsource the work? Start with what needs to get done each month, how much time it takes and which decisions should stay with your team.</p>
-        <p style="font-size:16px;color:rgba(255,255,255,.72);max-width:600px;margin-top:14px;text-wrap:pretty">Finable can run your full finance function, strengthen your existing team or take on specific tasks. You have one dedicated point of contact in the Netherlands and the team works in your systems.</p>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px">
-          <Button href="#alternative">See how Finable can help &rarr;</Button>
-          <a href="/en/book-a-call" style="font-weight:600;font-size:16px;color:var(--terracotta-text)">Discuss your finance needs &rarr;</a>
+        <div class="lbl" style="margin-bottom:20px">Finance vacancy</div>
+        <h1 class="fh-h1" style="font-size:clamp(32px,4vw,50px);line-height:1.07;margin-bottom:20px"><span>Hire a controller, bring in interim cover </span><span class="em">or outsource the work?</span></h1>
+        <p style="font-size:clamp(16px,1.6vw,19px);color:var(--on-dark-secondary);max-width:660px;text-wrap:pretty">Start with the tasks in your job description. Which need someone in your organisation every week, and which could a team handle for you each month?</p>
+        <div data-cta-location="hero" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px">
+          <Button href="#vergelijking" data-cta="compare_roles">Compare the three options &rarr;</Button>
+          <a href="/en/book-a-call?voor=vacature" style="font-weight:600;font-size:16px;color:var(--white)">Discuss your vacancy with Tim &rarr;</a>
         </div>
       </div>
     </div>
     </div>
   </section>
+
+  <FinanceHireComparison />
 
   <div class="wrap"><div class="rule"></div></div>
 
@@ -63,69 +66,12 @@ const vormen = [
       <div class="vdiv" style="background:var(--line)"></div>
       <div class="reveal" style="padding-top:44px">
         <div style="width:44px;height:2px;background:var(--terracotta);margin-bottom:24px"></div>
-        <h2 style="font-size:clamp(28px,3.4vw,42px);line-height:1.14;margin-bottom:24px">That's not just one role.<br>That's a finance function.</h2>
-        <p style="font-size:16px;color:var(--body);max-width:520px;text-wrap:pretty">What starts as one vacancy often combines accounting, financial control, reporting and business control. That does not mean one employee is unsuitable: it depends on the volume per area and on the level you need in each. It is the question worth answering before you start recruiting.</p>
+        <h2 style="font-size:clamp(28px,3.4vw,42px);line-height:1.14;margin-bottom:24px">Which tasks belong together?</h2>
+        <p style="font-size:16px;color:var(--body);max-width:520px;text-wrap:pretty">A controller can investigate changes in margins with your sales team. If that leaves little time for reconciling bank transactions, you could let Finable handle the reconciliations and flag open items for your controller.</p>
+        <p class="fh-alt"><a href="/en/finance-outsourcing#werkpakketten">See two ways to divide the work &rarr;</a></p>
+        <p class="fh-meer"><a href="/en/cases/the-good-roll" data-case-link="the_good_roll">How The Good Roll started with bookkeeping &rarr;</a></p>
       </div>
     </div>
-  </section>
-
-  <div class="wrap"><div class="rule"></div></div>
-
-  <section class="wrap" style="padding-top:64px;padding-bottom:72px">
-    <div style="max-width:700px">
-      <div class="lbl" style="margin-bottom:22px">While you’re hiring</div>
-      <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:26px">The vacancy is open. The work carries on.</h2>
-      <p style="font-size:16px;color:var(--body);margin-bottom:18px;text-wrap:pretty">Invoices, bank transactions and month-end close continue while you recruit. Interim cover can help during the search.</p>
-      <p style="font-size:16px;color:var(--body);text-wrap:pretty">If you redistribute the work in the meantime, take another look at the original job description. You may still need that role, or you may find that the work is better shared between an employee and a team.</p>
-    </div>
-  </section>
-
-  <div class="wrap"><div class="rule"></div></div>
-
-  <!-- THE DECISION -->
-  <section class="wrap" style="padding-top:64px;padding-bottom:72px">
-    <div class="lbl" style="margin-bottom:22px">The decision</div>
-    <h2 style="font-size:clamp(26px,3.2vw,38px);margin-bottom:18px">When should you hire, use interim cover or outsource?</h2>
-    <div style="max-width:700px;margin-bottom:40px">
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Permanent financial controller.</strong> Your bookkeeping is already covered. You need someone to work with budget owners, investigate variances and update the forecast every week. If that adds up to an ongoing role, hiring in-house makes sense.</p>
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Interim controller.</strong> Your controller is away for a set period. Bring someone in to cover the upcoming month-end closes and reports. Agree when and to whom they’ll hand the work back.</p>
-      <p style="font-size:16px;color:var(--body)"><strong>Outsourced finance team.</strong> Invoice processing, month-end close and reporting recur every month and call for different skills. Finable can take on those tasks alongside your own controller. Your team makes budget decisions and approves payments.</p>
-    </div>
-
-    <div class="vgl">
-      <div class="vgl-head">
-        <div class="vgl-dim"></div>
-        <div class="vgl-a">One internal employee</div>
-        <div class="vgl-b">Finable</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Expertise</div>
-        <div class="vgl-a"><span class="vgl-lbl">One internal employee</span>One profile inside your organisation</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Several finance disciplines in one team</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Direction</div>
-        <div class="vgl-a"><span class="vgl-lbl">One internal employee</span>You manage that employee yourself</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>One fixed point of contact in the Netherlands</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Continuity</div>
-        <div class="vgl-a"><span class="vgl-lbl">One internal employee</span>You arrange cover when someone is away</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>The team can absorb the work</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Cost</div>
-        <div class="vgl-a"><span class="vgl-lbl">One internal employee</span>Salary, employer costs and recruitment</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>A fixed monthly fee for the agreed work</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Start</div>
-        <div class="vgl-a"><span class="vgl-lbl">One internal employee</span>Recruiting and onboarding</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Onboarding the team onto your business</div>
-      </div>
-    </div>
-    <p class="vgl-note">Compare the cost of the same work in each setup. If your controller reviews the monthly figures, factor in who keeps the books and prepares those figures. For interim cover, compare the rate, the length of the assignment and the handover. <a href="/en/cost-check">Check your finance costs</a> to compare monthly and annual costs.</p>
-    <p class="vgl-note"><a href="/en/finance-outsourcing#pricing">See two examples of what the monthly fee can cover</a> or read <a href="/en/cases/the-good-roll" data-case-link="the_good_roll">how The Good Roll started with bookkeeping and added month-end close and reporting</a>.</p>
   </section>
 
   <!-- THE ALTERNATIVE · NAVY ANCHOR -->
@@ -210,7 +156,7 @@ const vormen = [
     </div>
     <p class="fh-alt is-plain">Hiring in-house and working with Finable can work well together.</p>
     <div class="vorm-cta">
-      <Button href="/en/book-a-call">Discuss your finance needs &rarr;</Button>
+      <Button href="/en/book-a-call?voor=vacature" style="white-space:normal;text-align:center">Discuss your vacancy with Tim &rarr;</Button>
       <a href="/en/finance-outsourcing" class="vorm-sec">See what an outsourced finance team can take on &rarr;</a>
     </div>
     <p class="fh-meer"><a href="/en/insights/build-finance-function">Map the work before you hire</a> or see <a href="/en/finance-for-scaleups">how finance needs change as your business grows</a>.</p>
@@ -230,15 +176,15 @@ const vormen = [
         <details class="fin-faq"><summary><span class="fin-faq-q">When is an in-house hire the better choice?</span><span class="fin-faq-ic"></span></summary><div class="fin-faq-a"><p>An in-house hire can make sense when there is enough work for a clearly defined role, when finance needs to work closely with internal teams every day, or when you want to recruit and develop your own team. Finable can take on specific tasks alongside that role.</p></div></details>
       </div>
       <div class="vdiv" style="background:var(--on-dark-line)"></div>
-      <div class="cta-p" style="display:grid;grid-template-columns:clamp(120px,15vw,160px) minmax(0,1fr);gap:26px;align-items:start">
+      <div class="cta-p" data-cta-location="closing" style="display:grid;grid-template-columns:clamp(120px,15vw,160px) minmax(0,1fr);gap:26px;align-items:start">
         <div style="aspect-ratio:1/1;border-radius:12px;overflow:hidden"><img src="/images/tim-samsom.webp" alt="Tim Samsom, founder of Finable" width="800" height="699" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
         <div>
           <div class="lbl" style="margin-bottom:16px">Personal introduction</div>
-          <h2 style="font-size:clamp(21px,2.2vw,27px);line-height:1.14;margin-bottom:14px;color:var(--white)">Discuss your finance needs</h2>
+          <h2 style="font-size:clamp(21px,2.2vw,27px);line-height:1.14;margin-bottom:14px;color:var(--white)">What does your vacancy involve?</h2>
           <p style="font-size:15px;color:var(--on-dark-secondary);margin-bottom:22px;text-wrap:pretty">In 30 minutes with Tim, we look at the work on your plate, what should stay in-house and where Finable could take over or support your team.</p>
-          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-            <Button href="/en/book-a-call">Discuss your finance needs &rarr;</Button>
-            <a href="/en/estimate" style="font-weight:600;font-size:15px;color:var(--white)">Get an estimate &rarr;</a>
+          <div style="display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap">
+            <Button href="/en/book-a-call?voor=vacature" style="white-space:normal;text-align:center">Discuss your vacancy with Tim &rarr;</Button>
+            <a href="/en/estimate" style="font-weight:600;font-size:15px;color:var(--white)">Request a price estimate &rarr;</a>
           </div>
           <div style="font-size:14px;color:var(--on-dark-secondary);line-height:1.45;margin-top:20px"><span style="font-family:'Playfair Display',serif;font-weight:600;color:var(--white)">Tim Samsom</span><br>Founder, Finable</div>
         </div>
@@ -247,6 +193,7 @@ const vormen = [
     </div>
   </section>
 
+  </main>
   <Footer />
 
 </div>
@@ -278,36 +225,6 @@ const vormen = [
   a:hover{opacity:.72}
   .cav{font-family:'Caveat',cursive;font-weight:600;color:var(--terracotta);line-height:1.1}
   .cat{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--terracotta);opacity:.7;margin:0 0 4px}
-  /* Vergelijking: één raster, onderwerp links, beide antwoorden op dezelfde rij. Geen vinkjes of
-     scores; het verschil zit in de tekst. Finable krijgt een zachte terracotta kolom.
-     Onder 768px stapelt elke rij tot onderwerp + twee gelabelde antwoorden onder elkaar. */
-  .vgl{border-top:1px solid var(--line)}
-  .vgl-head,.vgl-row{display:grid;grid-template-columns:minmax(0,0.68fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
-  .vgl-head>div,.vgl-row>div{padding:18px 24px}
-  .vgl-head>div:first-child,.vgl-row>div:first-child{padding-left:0}
-  .vgl-head{border-bottom-color:var(--navy)}
-  .vgl-head .vgl-a,.vgl-head .vgl-b{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--body)}
-  .vgl-head .vgl-b{color:var(--terracotta)}
-  .vgl-dim{font-size:15px;font-weight:600;color:var(--navy)}
-  .vgl-a{font-size:15px;color:var(--body);line-height:1.5;text-wrap:pretty}
-  .vgl-b{font-size:15px;color:var(--navy);line-height:1.5;background:var(--terracotta-soft);text-wrap:pretty}
-  .vgl-head .vgl-b{border-radius:10px 10px 0 0}
-  .vgl-row:last-of-type .vgl-b{border-radius:0 0 10px 10px}
-  .vgl-lbl{display:none}
-  .vgl-note{margin-top:28px;max-width:720px;font-size:15px;color:var(--body);line-height:1.65;text-wrap:pretty}
-  .vgl-note + .vgl-note{margin-top:12px}
-  .vgl-note a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
-  @media (max-width:767px){
-    .vgl{border-top:none}
-    .vgl-head{display:none}
-    .vgl-row{grid-template-columns:1fr;gap:10px;padding:20px 0}
-    .vgl-row>div,.vgl-row>div:first-child{padding:0}
-    .vgl-row:first-of-type{padding-top:0}
-    .vgl-dim{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta)}
-    .vgl-b{padding:12px 14px!important;border-radius:10px!important}
-    .vgl-lbl{display:block;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--body);margin-bottom:5px}
-    .vgl-b .vgl-lbl{color:var(--terracotta)}
-  }
   .chk{display:flex;align-items:flex-start;gap:14px;padding:11px 0}
   .chk svg{flex-shrink:0;margin-top:2px}
   .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:16px;align-items:start}

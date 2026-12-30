@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FinanceHireComparison from '../components/FinanceHireComparison.astro';
 import Button from '../components/Button.astro';
 
 /** De vier samenwerkingsvormen. Bewust geformuleerd als verdeling van werkzaamheden, niet als
@@ -21,24 +22,26 @@ const vormen = [
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
 
   <Header />
+  <main>
 
   <!-- HERO (navy, één kolom: typografie is het beeld) -->
   <section class="hero-navy" style="background:var(--navy)">
     <div class="wrap" style="padding-top:48px;padding-bottom:64px">
     <div class="hero" style="display:grid;grid-template-columns:1fr;gap:clamp(36px,4.6vw,68px);align-items:center">
       <div>
-        <div class="lbl" style="margin-bottom:20px">Overweeg je een finance-hire?</div>
-        <h1 class="fh-h1" style="font-size:clamp(32px,4vw,50px);line-height:1.07;margin-bottom:20px"><span>Je zoekt financeprofessionals.</span><span class="em">Maar wat heeft je organisatie écht nodig?</span></h1>
-        <p style="font-size:clamp(16px,1.6vw,19px);color:rgba(255,255,255,.78);max-width:600px;text-wrap:pretty">Een controller aannemen, tijdelijk iemand inhuren of werk uitbesteden? Kijk eerst welke werkzaamheden elke maand terugkomen, hoeveel tijd ze vragen en welke keuzes je intern wilt houden.</p>
-        <p style="font-size:16px;color:rgba(255,255,255,.72);max-width:600px;margin-top:14px;text-wrap:pretty">Finable kan je volledige finance-functie verzorgen, je bestaande team versterken of specifieke onderdelen overnemen. Je hebt één vast aanspreekpunt in Nederland en het team werkt in jullie eigen systemen.</p>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px">
-          <Button href="#alternatief">Bekijk het alternatief &rarr;</Button>
-          <a href="/gesprek" style="font-weight:600;font-size:16px;color:var(--terracotta-text)">Bespreek je financebehoefte &rarr;</a>
+        <div class="lbl" style="margin-bottom:20px">Financevacature</div>
+        <h1 class="fh-h1" style="font-size:clamp(32px,4vw,50px);line-height:1.07;margin-bottom:20px"><span>Een controller aannemen, tijdelijk inhuren </span><span class="em">of finance uitbesteden?</span></h1>
+        <p style="font-size:clamp(16px,1.6vw,19px);color:var(--on-dark-secondary);max-width:660px;text-wrap:pretty">Pak je vacature erbij. Voor welk werk heb je elke week iemand in je organisatie nodig? En welke taken kan een team maandelijks van je overnemen?</p>
+        <div data-cta-location="hero" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px">
+          <Button href="#vergelijking" data-cta="compare_roles">Vergelijk de drie opties &rarr;</Button>
+          <a href="/gesprek?voor=vacature" style="font-weight:600;font-size:16px;color:var(--white)">Bespreek je vacature met Tim &rarr;</a>
         </div>
       </div>
     </div>
     </div>
   </section>
+
+  <FinanceHireComparison />
 
   <div class="wrap"><div class="rule"></div></div>
 
@@ -66,73 +69,12 @@ const vormen = [
       <div class="vdiv" style="background:var(--line)"></div>
       <div class="reveal" style="padding-top:44px">
         <div style="width:44px;height:2px;background:var(--terracotta);margin-bottom:24px"></div>
-        <h2 style="font-size:clamp(28px,3.4vw,42px);line-height:1.14;margin-bottom:24px">Dat is niet één functie.<br>Dat is een finance-functie.</h2>
-        <p style="font-size:16px;color:var(--body);max-width:520px;text-wrap:pretty">Wat begint als één vacature, combineert in de praktijk vaak administratie, financial control, reporting en business control. Dat betekent niet dat één medewerker ongeschikt is: het hangt af van het volume per onderdeel en van het niveau dat je op elk onderdeel nodig hebt. Het is wel de vraag die je wilt beantwoorden vóór je werft.</p>
+        <h2 style="font-size:clamp(28px,3.4vw,42px);line-height:1.14;margin-bottom:24px">Welke taken horen bij elkaar?</h2>
+        <p style="font-size:16px;color:var(--body);max-width:520px;text-wrap:pretty">Je controller bespreekt met sales waarom de marge daalt. Blijft er daardoor weinig tijd over om de bank aan te sluiten? Dan kan Finable de aansluitingen verzorgen en openstaande verschillen aan je controller voorleggen.</p>
+        <p class="fh-alt"><a href="/finance-uitbesteden#werkpakketten">Bekijk twee voorbeelden van werkverdeling &rarr;</a></p>
+        <p class="fh-meer"><a href="/cases/the-good-roll" data-case-link="the_good_roll">Zo begon The Good Roll met de boekhouding &rarr;</a></p>
       </div>
     </div>
-  </section>
-
-  <div class="wrap"><div class="rule"></div></div>
-
-  <!-- HET MOMENT -->
-  <!-- De open vacature als beslismoment, niet als tijdelijke dienst. Finable is en blijft de
-       structurele optie; interim wordt hier alleen benoemd zoals op /aanpak en /finance-uitbesteden,
-       als de vorm die bij een tijdelijke behoefte past. Geen beschikbaarheids- of doorlooptijdclaim. -->
-  <section class="wrap" style="padding-top:64px;padding-bottom:72px">
-    <div style="max-width:700px">
-      <div class="lbl" style="margin-bottom:22px">Het moment</div>
-      <h2 style="font-size:clamp(26px,3vw,36px);margin-bottom:26px">Je vacature staat open. Het werk wacht niet.</h2>
-      <p style="font-size:16px;color:var(--body);margin-bottom:18px;text-wrap:pretty">Zolang je zoekt, gaan de facturen, de bank en de afsluiting gewoon door. De reflex is om dat gat tijdelijk te dichten en daarna alsnog te werven.</p>
-      <p style="font-size:16px;color:var(--body);text-wrap:pretty">Het is ook een moment om een andere vraag te stellen. Als het werk ondertussen toch anders verdeeld wordt, heb je daarna dan nog steeds precies die ene rol nodig? Een interim vult de periode. Of het werk daarna bij één persoon hoort of bij een team, is een losse keuze.</p>
-    </div>
-  </section>
-
-  <div class="wrap"><div class="rule"></div></div>
-
-  <!-- DE AFWEGING -->
-  <section class="wrap" style="padding-top:64px;padding-bottom:72px">
-    <div class="lbl" style="margin-bottom:22px">De afweging</div>
-    <h2 style="font-size:clamp(26px,3.2vw,38px);margin-bottom:18px">Wanneer past een controller, interim of extern team?</h2>
-    <div style="max-width:700px;margin-bottom:40px">
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Controller in dienst.</strong> Je administratie loopt al. Je hebt elke week iemand nodig die budgethouders spreekt, afwijkingen uitzoekt en de forecast bijwerkt. Als dat een vaste rol vult, past iemand in dienst.</p>
-      <p style="font-size:16px;color:var(--body);margin-bottom:12px"><strong>Interim controller.</strong> Je controller is tijdelijk afwezig. Iemand vangt de komende maandafsluitingen en rapportages op. Voor de start spreek je af wanneer en aan wie diegene het werk overdraagt.</p>
-      <p style="font-size:16px;color:var(--body)"><strong>Extern finance-team.</strong> Factuurverwerking, maandafsluiting en rapportage lopen elke maand door en vragen elk om andere expertise. Finable kan die taken overnemen, ook naast je eigen controller. Jij blijft beslissen over budgetten en keurt betalingen goed.</p>
-    </div>
-
-    <div class="vgl">
-      <div class="vgl-head">
-        <div class="vgl-dim"></div>
-        <div class="vgl-a">Eén interne medewerker</div>
-        <div class="vgl-b">Finable</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Expertise</div>
-        <div class="vgl-a"><span class="vgl-lbl">Eén interne medewerker</span>Eén profiel binnen je organisatie</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Meerdere finance-expertises in één team</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Aansturing</div>
-        <div class="vgl-a"><span class="vgl-lbl">Eén interne medewerker</span>Je stuurt de medewerker zelf aan</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Eén vast aanspreekpunt in Nederland</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Continuïteit</div>
-        <div class="vgl-a"><span class="vgl-lbl">Eén interne medewerker</span>Je organiseert vervanging bij uitval</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Het team kan werkzaamheden opvangen</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Kosten</div>
-        <div class="vgl-a"><span class="vgl-lbl">Eén interne medewerker</span>Salaris, werkgeverslasten en werving</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Vaste maandprijs voor de afgesproken taken</div>
-      </div>
-      <div class="vgl-row">
-        <div class="vgl-dim">Start</div>
-        <div class="vgl-a"><span class="vgl-lbl">Eén interne medewerker</span>Werven en inwerken</div>
-        <div class="vgl-b"><span class="vgl-lbl">Finable</span>Team onboarden op jouw bedrijf</div>
-      </div>
-    </div>
-    <p class="vgl-note">Vergelijk de kosten van hetzelfde werk. Beoordeelt je controller de maandcijfers? Neem dan ook mee wie de administratie doet en de cijfers voorbereidt. Kijk bij interim naar het tarief, de looptijd en de overdracht. <a href="/prijscheck">Doe de prijscheck</a> om je maand- en jaarkosten te vergelijken.</p>
-    <p class="vgl-note"><a href="/finance-uitbesteden#prijs">Bekijk twee voorbeelden van werkpakketten</a> of lees <a href="/cases/the-good-roll" data-case-link="the_good_roll">hoe The Good Roll begon met boekhouding en uitbreidde naar afsluiting en rapportage</a>.</p>
   </section>
 
   <!-- HET ALTERNATIEF · NAVY ANKER -->
@@ -220,7 +162,7 @@ const vormen = [
     </div>
     <p class="fh-alt is-plain">Je hoeft niet te kiezen tussen mensen aannemen en finance uitbesteden. Vaak werkt een combinatie juist het best.</p>
     <div class="vorm-cta">
-      <Button href="/gesprek">Bespreek je financebehoefte &rarr;</Button>
+      <Button href="/gesprek?voor=vacature" style="white-space:normal;text-align:center">Bespreek je vacature met Tim &rarr;</Button>
       <a href="/finance-uitbesteden" class="vorm-sec">Lees wat finance uitbesteden in de praktijk betekent &rarr;</a>
     </div>
     <p class="fh-meer">Verder lezen: <a href="/kennis/wanneer-controller-nodig">wanneer een groeiend bedrijf controlling nodig heeft</a> &middot; <a href="/finance-voor-scaleups">wat er in een groeifase op je finance afkomt</a>.</p>
@@ -240,15 +182,15 @@ const vormen = [
         <details class="fin-faq"><summary><span class="fin-faq-q">Wanneer is iemand in dienst een betere keuze?</span><span class="fin-faq-ic"></span></summary><div class="fin-faq-a"><p>Wanneer er structureel genoeg werk is voor een duidelijk afgebakende, volledige finance-rol, finance dagelijks diep onderdeel moet zijn van interne teams, of je finance bewust intern wilt opbouwen en zelf wilt werven, aansturen en opleiden. In die gevallen is een interne aanstelling vaak logischer. We zeggen dat ook eerlijk: beide keuzes kunnen kloppen, afhankelijk van je situatie. Het hoeft bovendien geen of-of te zijn. Naast een interne rol kan Finable onderdelen van de uitvoering voor zijn rekening nemen.</p></div></details>
       </div>
       <div class="vdiv" style="background:var(--on-dark-line)"></div>
-      <div class="cta-p" style="display:grid;grid-template-columns:clamp(120px,15vw,160px) minmax(0,1fr);gap:26px;align-items:start">
+      <div class="cta-p" data-cta-location="closing" style="display:grid;grid-template-columns:clamp(120px,15vw,160px) minmax(0,1fr);gap:26px;align-items:start">
         <div style="aspect-ratio:1/1;border-radius:12px;overflow:hidden"><img src="/images/tim-samsom.webp" alt="Tim Samsom, oprichter van Finable" width="800" height="699" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
         <div>
           <div class="lbl" style="margin-bottom:16px">Persoonlijk kennismaken</div>
-          <h2 style="font-size:clamp(21px,2.2vw,27px);line-height:1.14;margin-bottom:14px;color:var(--white)">Bespreek je financebehoefte</h2>
+          <h2 style="font-size:clamp(21px,2.2vw,27px);line-height:1.14;margin-bottom:14px;color:var(--white)">Wat staat er in je vacature?</h2>
           <p style="font-size:15px;color:var(--on-dark-secondary);margin-bottom:22px;text-wrap:pretty">In 30 minuten met Tim bekijken we welke werkzaamheden er bij jullie liggen, wat intern moet blijven en of Finable daar een passend alternatief of een aanvulling op is.</p>
-          <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-            <Button href="/gesprek">Bespreek je financebehoefte &rarr;</Button>
-            <a href="/indicatie" style="font-weight:600;font-size:15px;color:var(--white)">Vraag je indicatie aan &rarr;</a>
+          <div style="display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap">
+            <Button href="/gesprek?voor=vacature" style="white-space:normal;text-align:center">Bespreek je vacature met Tim &rarr;</Button>
+            <a href="/indicatie" style="font-weight:600;font-size:15px;color:var(--white)">Vraag een prijsindicatie aan &rarr;</a>
           </div>
           <div style="font-size:14px;color:var(--on-dark-secondary);line-height:1.45;margin-top:20px"><span style="font-family:'Playfair Display',serif;font-weight:600;color:var(--white)">Tim Samsom</span><br>Oprichter Finable</div>
         </div>
@@ -257,6 +199,7 @@ const vormen = [
     </div>
   </section>
 
+  </main>
   <Footer />
 
 </div>
@@ -274,41 +217,11 @@ const vormen = [
   /* Doorverwijzing naar de pillar: één regel onder de afweging, geen tweede CTA. */
   .fh-alt{margin-top:clamp(32px,3.4vw,44px);padding-top:26px;border-top:1px solid var(--line);font-size:16px;color:var(--body);text-wrap:pretty}
   .fh-alt a{font-weight:600}
-  /* Vergelijking: één raster, onderwerp links, beide antwoorden op dezelfde rij. Geen vinkjes of
-     scores; het verschil zit in de tekst. Finable krijgt een zachte terracotta kolom.
-     Onder 768px stapelt elke rij tot onderwerp + twee gelabelde antwoorden onder elkaar. */
-  .vgl{border-top:1px solid var(--line)}
-  .vgl-head,.vgl-row{display:grid;grid-template-columns:minmax(0,0.68fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
-  .vgl-head>div,.vgl-row>div{padding:18px 24px}
-  .vgl-head>div:first-child,.vgl-row>div:first-child{padding-left:0}
-  .vgl-head{border-bottom-color:var(--navy)}
-  .vgl-head .vgl-a,.vgl-head .vgl-b{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--body)}
-  .vgl-head .vgl-b{color:var(--terracotta)}
-  .vgl-dim{font-size:15px;font-weight:600;color:var(--navy)}
-  .vgl-a{font-size:15px;color:var(--body);line-height:1.5;text-wrap:pretty}
-  .vgl-b{font-size:15px;color:var(--navy);line-height:1.5;background:var(--terracotta-soft);text-wrap:pretty}
-  .vgl-head .vgl-b{border-radius:10px 10px 0 0}
-  .vgl-row:last-of-type .vgl-b{border-radius:0 0 10px 10px}
-  .vgl-lbl{display:none}
-  .vgl-note{margin-top:28px;max-width:720px;font-size:15px;color:var(--body);line-height:1.65;text-wrap:pretty}
-  .vgl-note + .vgl-note{margin-top:12px}
-  .vgl-note a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
   /* De eind-CTA stond tussen 1024 en 1199px in een kolom die te smal is voor de knoplabel; die heeft
      white-space:nowrap en liep daardoor buiten beeld. Daar stapelt het slot nu, net als onder 1024px. */
   @media (max-width:1199px){
     .end{grid-template-columns:1fr!important;gap:40px!important}
     .end .vdiv{display:none!important}
-  }
-  @media (max-width:767px){
-    .vgl{border-top:none}
-    .vgl-head{display:none}
-    .vgl-row{grid-template-columns:1fr;gap:10px;padding:20px 0}
-    .vgl-row>div,.vgl-row>div:first-child{padding:0}
-    .vgl-row:first-of-type{padding-top:0}
-    .vgl-dim{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta)}
-    .vgl-b{padding:12px 14px!important;border-radius:10px!important}
-    .vgl-lbl{display:block;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--body);margin-bottom:5px}
-    .vgl-b .vgl-lbl{color:var(--terracotta)}
   }
   /* Vier samenwerkingsvormen: 2x2 op desktop, dunne lijnen in plaats van kaarten. De verticale
      lijn hoort bij de rechterkolom, de horizontale bij elke rij; samen vormen ze een rustig

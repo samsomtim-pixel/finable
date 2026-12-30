@@ -1,0 +1,150 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import BookingCalendar from './BookingCalendar.astro';
+import { langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url.pathname);
+const en = lang === 'en';
+const general = en ? {
+  label: 'Book a call',
+  title: 'What’s taking up time', emphasis: 'in finance?',
+  lead: 'In 30 minutes, we’ll look at the work that keeps piling up, what your team wants to keep and where Finable could help.',
+  points: [
+    ['Your current setup', 'Who handles the books, closing and reporting?'],
+    ['What to hand over', 'Which tasks would free up most of your time?'],
+    ['The next step', 'What would a first month together look like?']
+  ],
+  link: 'Request an estimate', href: '/en/estimate', note: 'Prefer a price first? We’ll reply within two working days.'
+} : {
+  label: 'Plan een gesprek',
+  title: 'Welk werk blijft er', emphasis: 'elke maand liggen?',
+  lead: 'In 30 minuten bespreken we hoe je finance nu is geregeld, wat je zelf wilt blijven doen en waar Finable kan helpen.',
+  points: [
+    ['Waar je nu staat', 'Wie doet de administratie, de afsluiting en de rapportage?'],
+    ['Wat je wilt overdragen', 'Welke taken zouden jou of je team de meeste tijd besparen?'],
+    ['De eerste stap', 'Hoe zou de eerste maand samenwerken eruitzien?']
+  ],
+  link: 'Vraag een prijsindicatie aan', href: '/indicatie', note: 'Liever eerst een prijs? Je krijgt binnen twee werkdagen een indicatie.'
+};
+const kantoor = en ? {
+  label: 'For accounting firms',
+  title: 'Which client’s books would you', emphasis: 'start with?',
+  lead: 'In 30 minutes we’ll discuss your software, the volume of transactions and what you want to receive for review. You don’t need to share any client details.',
+  points: [
+    ['One set of books', 'Which file would make a useful pilot and what stays with your firm?'],
+    ['The handover', 'What checks, documentation and delivery date do you need?'],
+    ['Evaluating the pilot', 'We’ll agree how to assess turnaround, corrections and your review time.']
+  ],
+  href: '/en/for-accounting-firms#pilot-dossier', link: 'View a sample file', note: 'See what your firm could receive for review.'
+} : {
+  label: 'Voor boekhoud- en accountantskantoren',
+  title: 'Welke administratie wil je', emphasis: 'als eerste overdragen?',
+  lead: 'In 30 minuten bespreken we met welk pakket je werkt, om hoeveel boekingen het gaat en wat je wilt terugkrijgen. Je hoeft geen klantgegevens mee te nemen.',
+  points: [
+    ['Eén administratie', 'Wat is een geschikte pilot en wat blijft bij jouw kantoor?'],
+    ['Een dossier voor jouw controle', 'Welke aansluitingen en toelichting wil je ontvangen en wanneer?'],
+    ['Samen beoordelen', 'Hoe beoordelen we de doorlooptijd, eventuele correcties en de tijd die de eindcontrole je kost?']
+  ],
+  href: '/voor-boekhouders#pilot-dossier', link: 'Bekijk het voorbeelddossier', note: 'Eerst zien wat je kantoor terugkrijgt?'
+};
+const vacature = en ? {
+  label: 'Hiring in finance',
+  title: 'Which tasks in your vacancy', emphasis: 'need attention now?',
+  lead: 'In 30 minutes we’ll compare hiring, temporary cover and outsourcing. We’ll look at what your team wants to own and what could be handed over.',
+  points: [
+    ['The vacancy', 'Which tasks need to continue while you hire?'],
+    ['Your existing team', 'What needs to stay in-house and what can be done remotely?'],
+    ['Timing and cost', 'How long do you need support and which costs should you compare?']
+  ],
+  href: '/en/finance-hire#vergelijking', link: 'Compare the three options', note: 'Still weighing up your options?'
+} : {
+  label: 'Een vacature in finance',
+  title: 'Welke taken uit je vacature', emphasis: 'moeten nu al gebeuren?',
+  lead: 'In 30 minuten vergelijken we aannemen, tijdelijk inhuren en uitbesteden. Samen kijken we welke rol je intern wilt houden en wat je kunt overdragen.',
+  points: [
+    ['Het werk achter de vacature', 'Welke taken moeten tijdens het zoeken doorgaan?'],
+    ['Je huidige team', 'Wat moet op locatie gebeuren en wat kan op afstand?'],
+    ['Looptijd en kosten', 'Hoelang is hulp nodig en welke kosten neem je mee in de vergelijking?']
+  ],
+  href: '/finance-hire#vergelijking', link: 'Vergelijk de drie opties', note: 'Je eerst verder oriënteren?'
+};
+---
+<Header />
+<main class="talk-navy hero-navy" data-booking-page data-copy={JSON.stringify({ kantoor, vacature })}>
+  <div class="wrap">
+    <div class="layout">
+      <div class="talk-intro">
+        <p class="lbl" data-label>{general.label}</p>
+        <h1><span data-title>{general.title}</span> <span class="em" data-emphasis>{general.emphasis}</span></h1>
+        <p class="lead" data-lead>{general.lead}</p>
+      </div>
+      <div class="talk-booking"><BookingCalendar lang={lang} /></div>
+      <div class="talk-details">
+        <ol>
+          {general.points.map(([title, detail], i) => <li>
+            <span class="num" aria-hidden="true">0{i+1}</span>
+            <div><h2>{title}</h2><p>{detail}</p></div>
+          </li>)}
+        </ol>
+        <div class="talk-contact">
+          <p>{en ? 'Prefer to write to Tim?' : 'Liever rechtstreeks mailen?'}</p>
+          <a href="mailto:tim@finable.nl">tim@finable.nl →</a>
+        </div>
+        <div class="talk-foot">
+          <p data-note>{general.note}</p>
+          <a href={general.href} data-followup>{general.link} →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<Footer />
+
+<script>
+  import { bookingAudience } from '../lib/booking';
+  const page = document.querySelector<HTMLElement>('[data-booking-page]');
+  const audience = bookingAudience(new URL(location.href));
+  if (page && audience !== 'bedrijf') {
+    const variant = JSON.parse(page.dataset.copy!)[audience];
+    for (const key of ['label','title','emphasis','lead','note']) {
+      page.querySelector('[data-' + key + ']')!.textContent = variant[key];
+    }
+    page.querySelectorAll('li').forEach((item, index) => {
+      const [heading, text] = variant.points[index];
+      item.querySelector('h2')!.textContent = heading;
+      item.querySelector('p')!.textContent = text;
+    });
+    const followup = page.querySelector<HTMLAnchorElement>('[data-followup]')!;
+    followup.href = variant.href;
+    followup.textContent = variant.link + ' →';
+    followup.dataset.cta = audience === 'kantoor' ? 'pilot_dossier' : 'compare_roles';
+    // Keep the topic on language switches and on links back to the calendar.
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('header a, footer a')) {
+      if (['/gesprek','/en/book-a-call'].includes(a.pathname)) a.search = '?voor=' + audience;
+    }
+  }
+</script>
+
+<style>
+  .talk-navy{background:var(--navy);color:var(--on-dark-secondary);line-height:1.55}
+  .wrap{padding-block:clamp(34px,4vw,56px) 60px}
+  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);grid-template-areas:"intro booking" "details booking";grid-template-rows:auto 1fr;column-gap:clamp(40px,4.6vw,64px);align-items:start}
+  .talk-intro{grid-area:intro}
+  .talk-intro h1{font-size:clamp(32px,4vw,50px);margin:18px 0 20px;text-wrap:balance}
+  .talk-intro .lead{font-size:clamp(16px,1.65vw,19px);max-width:510px;text-wrap:pretty;margin-bottom:36px}
+  .talk-booking{grid-area:booking;min-width:0}
+  .talk-details{grid-area:details;font-size:15px}
+  ol{list-style:none;display:grid;gap:22px}
+  li{display:flex;gap:18px}
+  li h2{color:var(--warm-white);font-size:20px;margin-bottom:5px}
+  .num{color:var(--terracotta-text);font-size:14px;font-weight:600}
+  .talk-contact{margin-top:30px;border-top:1px solid var(--on-dark-line);padding-top:22px}
+  .talk-foot{margin-top:18px}
+  .talk-details a{display:inline-block;font-size:16px;font-weight:600;padding-block:6px}
+  @media(max-width:1023px){
+    .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "booking" "details";grid-template-rows:auto;gap:26px}
+    .talk-intro .lead{margin:0}
+    .talk-details a{min-height:44px}
+  }
+</style>

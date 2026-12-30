@@ -1,22 +1,5 @@
 import type { HomeCopy } from './home';
 
-/** Corporate namen als context, niet als klantenlijst: alleen typografisch, geen logo's of badges.
- *  Zes organisaties die hun eigen finance- en businessserviceswerk bundelen. Eerder stonden hier ook
- *  EY, KPMG, PwC en Deloitte; die zetten hun deliverycapaciteit mede in voor klantwerk en zijn dus
- *  een ander bewijstype. Zie /kennis/hoe-grote-organisaties-finance-organiseren. */
-const proof = ['HEINEKEN', 'Philips', 'Ahold Delhaize', 'Shell', 'AkzoNobel', 'Bosch'];
-
-/** Primaire bronnen bij de corporate proof, identiek aan de bronnenlijst van het kennisartikel.
- *  Taalonafhankelijk: dit zijn de titels van de bronnen zelf. */
-export const bronnen = [
-  { label: 'HEINEKEN — Business Services & Finance Operations', url: 'https://www.theheinekencompany.com/newsroom/heineken-strengthens-global-capability-footprint-with-official-opening-of-business-services-centre-in-india/' },
-  { label: 'Philips — Global Business Services', url: 'https://www.careers.philips.com/global/en/gbs-global-business-services' },
-  { label: 'Ahold Delhaize — European Business Services', url: 'https://careers.aholddelhaize.com/option/brand/european-business-services' },
-  { label: 'Shell — Business Operations Kraków (PAIH)', url: 'https://www.paih.gov.pl/en/news/20210504-shell_investment_krakow/' },
-  { label: 'AkzoNobel — Global Business Services', url: 'https://careers.akzonobel.com/go/Finance/3998601/' },
-  { label: 'Bosch — Global Business Services', url: 'https://www.bosch.us/careers/bosch-global-business-services/' },
-];
-
 export const nl: HomeCopy = {
   meta: {
     title: 'Finable | Finance-as-a-Service voor groeiende bedrijven',
@@ -25,7 +8,7 @@ export const nl: HomeCopy = {
   hero: {
     h1a: 'Wij runnen je finance.',
     h1b: 'Elke maand.',
-    sub: 'Voor groeiende bedrijven verzorgen we de administratie, maandafsluiting, controlling en rapportage. Je kunt starten met één onderdeel. Je hebt één Nederlands aanspreekpunt en betaalt een vaste maandprijs.',
+    sub: 'Voor groeiende bedrijven verzorgen we de administratie, maandafsluiting, controlling en rapportage. Start met één onderdeel, één aanspreekpunt in Nederland en een vaste maandprijs.',
     cta: { href: '/gesprek', label: 'Plan een gesprek' },
     secondary: { href: '/hoe-het-werkt', label: 'Bekijk hoe Finable werkt' },
     leadRole: 'Jouw aanspreekpunt in Nederland',
@@ -33,45 +16,41 @@ export const nl: HomeCopy = {
   },
   herken: {
     h2: 'Herken je dit?',
-    aside: 'Drie situaties waarin bedrijven ons bellen.',
+    aside: 'Kies de situatie die bij je past.',
     items: [
-      { h3: 'Je finance-vacature blijft open.', p: 'Goede mensen zijn schaars en duur.' },
-      { h3: 'Finance hangt aan één persoon.', p: 'Te veel risico als iemand uitvalt.' },
-      { h3: 'Je stuurt te veel op gevoel.', p: 'Je mist actuele inzichten om te groeien.' },
+      { h3: 'Je financevacature blijft open.', p: 'Welk werk kun je nu al overdragen en welke rol houd je intern?', link: { href: '/finance-hire#vergelijking', label: 'Vergelijk de drie opties' } },
+      { h3: 'Alles hangt aan één persoon.', p: 'Bekijk wie het werk uitvoert, de cijfers controleert en vragen oppakt.', link: { href: '/aanpak#team', label: 'Ontmoet het team' } },
+      { h3: 'Je cijfers komen te laat.', p: 'Wat ligt er op tafel zodra de boeken dicht zijn? Bekijk een voorbeeld met open punten en afspraken.', link: { href: '/hoe-het-werkt#maandvoorbeeld', label: 'Bekijk een maandafsluiting' } },
     ],
   },
   kantoren: {
-    label: 'Ook voor financi\u00eble dienstverleners',
-    h2: 'Meer klanten bedienen, zonder je team uit te breiden.',
-    p: 'Finable ondersteunt ook boekhoud- en accountantskantoren met extra capaciteit, als verlengstuk van hun eigen team.',
-    cta: { href: '/voor-boekhouders', label: 'Bekijk de mogelijkheden' },
+    label: 'Voor boekhoud- en accountantskantoren',
+    h2: 'Probeer het met één administratie.',
+    p: 'Bekijk hoe het dossier eruitziet en welke vragen jouw kantoor nog beoordeelt.',
+    cta: { href: '/voor-boekhouders#pilot-dossier', label: 'Bekijk het voorbeelddossier' },
   },
   ervaring: { label: 'Ervaring van het team achter Finable' },
-  functie: {
-    label: 'De finance-functie',
-    h2: 'Finable runt je dagelijkse finance.',
-    flow: ['Dagelijkse finance', 'Maandafsluiting', 'Controlling', 'Rapportage & inzicht'],
-    trio: ['Eén team.', 'Eén aanspreekpunt.', 'Eén vaste maandprijs.'],
-  },
-  verandert: {
-    label: 'Finance verandert',
-    h2: 'Grote organisaties organiseren werk allang zo.',
-    body: 'Grote organisaties verdelen werk al jaren over lokale teams, internationale specialisten en eigen gespecialiseerde servicecenters.',
-    concl: 'Finable maakt die manier van werken toegankelijk voor groeiende bedrijven.',
-    proof,
-    bronnenLabel: 'Bronnen bekijken',
-    bronnen,
-    read: { href: '/kennis/hoe-grote-organisaties-finance-organiseren', label: 'Lees hoe grote organisaties hun finance organiseren' },
-  },
-  situatie: {
-    h2: 'Wat past bij jouw situatie?',
-    compare: { href: '/finance-hire', label: 'Bekijk de volledige vergelijking' },
-    items: [
-      { label: 'Iemand aannemen', p: 'Dichtbij, maar afhankelijk van één persoon.' },
-      { label: 'Een interimmer', p: 'Snel capaciteit, maar tijdelijk.' },
-      { label: 'Accountant uitbreiden', p: 'Vertrouwd, maar niet op dagelijkse finance ingericht.' },
-      { label: 'Finable', p: 'Een vast team dat de finance-functie overneemt.', link: { href: '/finance-uitbesteden', label: 'Meer over finance uitbesteden' } },
+  example: {
+    label: 'Een voorbeeld',
+    title: 'Je boekhouder blijft. Wij sluiten de maand af.',
+    body: 'Je kunt met één onderdeel beginnen. Samen bepalen we vooraf welke rekeningen we controleren en wanneer je het dossier ontvangt.',
+    steps: [
+      ['Je boekhouder', 'Verwerkt de facturen en bankmutaties in je eigen pakket.'],
+      ['Finable', 'Sluit de bank en de afgesproken balansrekeningen aan. We zoeken verschillen uit en lichten ze toe.'],
+      ['Jij', 'Ontvangt de aansluitingen, een lijst met open punten en per punt wie het oppakt.'],
     ],
+    link: { href: '/hoe-het-werkt#maandvoorbeeld', label: 'Bekijk het maanddossier' },
+  },
+  team: {
+    title: 'Wie werkt er aan jouw cijfers?',
+    body: 'Tim is je aanspreekpunt in Nederland. Het team in India verzorgt de afgesproken werkzaamheden. Waar nodig kijkt een senior Chartered Accountant mee. Je weet vooraf wie het werk doet en wie akkoord geeft.',
+    link: { href: '/aanpak#team', label: 'Bekijk de mensen en hun rol' },
+  },
+  pricing: {
+    title: 'Wat kost het per maand?',
+    body: 'De maandprijs hangt af van de taken, het aantal boekingen en de complexiteit. Je ontvangt binnen twee werkdagen een persoonlijke indicatie.',
+    estimate: { href: '/indicatie', label: 'Vraag een prijsindicatie aan' },
+    compare: { href: '/finance-hire#vergelijking', label: 'Aannemen, interim of uitbesteden?' }
   },
   case: {
     label: 'Klantcase · The Good Roll',
@@ -82,25 +61,15 @@ export const nl: HomeCopy = {
     link: { href: '/cases/the-good-roll', label: 'Bekijk de case' },
     fotoAlt: 'Sander de Klerk van The Good Roll',
   },
-  zekerheden: {
-    h2: 'Waar je op kunt rekenen',
-    aside: 'Een samenwerking die met je meegroeit.',
-    items: [
-      { label: 'Vast team', p: 'Een vaste bezetting die je organisatie leert kennen.' },
-      { label: 'Vast aanspreekpunt', p: 'Eén persoon in Nederland die je bedrijf kent en met je bespreekt wat er in de cijfers opvalt.' },
-      { label: 'Controle in het proces', p: 'Inhoudelijke controles en reviews horen bij het vaste werkproces.' },
-      { label: 'Vaste maandprijs', p: 'Vooraf duidelijk wat we overnemen en wat het kost.' },
-    ],
-  },
   faq: {
     label: 'Veelgestelde vragen',
     items: [
-      { q: 'Voor welke bedrijven is Finable bedoeld?', a: 'Finable is bedoeld voor groeiende bedrijven die hun finance professioneler willen organiseren zonder direct een volledige interne finance-afdeling op te bouwen. Vaak gaat het om organisaties waar de dagelijkse administratie inmiddels meer vraagt, de afhankelijkheid van één persoon te groot wordt of waar structurele capaciteit ontbreekt voor maandafsluiting, controlling en rapportage. We kijken daarbij niet alleen naar de omvang van een organisatie, maar vooral naar de werkzaamheden en complexiteit achter de finance-functie.' },
-      { q: 'Welke finance-werkzaamheden kan Finable overnemen?', a: 'Dat verschilt per organisatie. Finable kan werkzaamheden verzorgen van dagelijkse finance en maandafsluiting tot controlling en rapportage voor management en andere stakeholders. We beginnen daarom niet met een standaardpakket, maar met wat er vandaag al staat. Wat goed werkt kan blijven staan; waar capaciteit of expertise ontbreekt, kan Finable overnemen. Dat kan één onderdeel van finance zijn, maar ook vrijwel de volledige dagelijkse finance. De verdeling kan later worden aangepast wanneer de organisatie of behoefte verandert.' },
-      { q: 'Vervangt Finable onze boekhouder of accountant?', a: 'Niet noodzakelijk. We kijken eerst welke onderdelen van de huidige inrichting goed functioneren en hoe Finable daarop kan aansluiten. Een accountant kan bijvoorbeeld betrokken blijven bij de jaarrekening, fiscale werkzaamheden of andere specialistische vraagstukken, terwijl Finable de dagelijkse finance, maandafsluiting, controlling en rapportage verzorgt. Voor de start spreken we duidelijk af welke werkzaamheden bij welke partij liggen, zodat verantwoordelijkheden helder zijn en werkzaamheden niet dubbel worden uitgevoerd.' },
-      { q: 'Hoe wordt de maandprijs bepaald?', a: 'De maandprijs hangt af van het werk dat Finable overneemt en de omvang en complexiteit van de finance-organisatie. Denk bijvoorbeeld aan de werkzaamheden die binnen de samenwerking vallen, het volume dat verwerkt moet worden en de complexiteit rondom afsluiting, controlling en rapportage. Op basis van de huidige situatie en de gewenste verdeling maken we vooraf een passende indicatie.' },
+      { q: 'Voor welke bedrijven is Finable bedoeld?', a: 'We werken met groeiende bedrijven die meer boekingen, meerdere administraties of terugkerende rapportagevragen krijgen. Soms ontbreekt er tijd, soms de kennis om de maand af te sluiten.' },
+      { q: 'Kunnen we met één taak beginnen?', a: 'Ja. We kunnen bijvoorbeeld alleen de inkoopfacturen verwerken of de maandafsluiting verzorgen. Vooraf leggen we vast wat je overdraagt, wie controleert en wat je terugkrijgt.' },
+      { q: 'Kunnen we onze boekhouder of accountant houden?', a: 'Ja. Je boekhouder kan de administratie blijven doen en je accountant kan betrokken blijven bij de jaarrekening en belastingzaken. We spreken met elkaar af waar ieders verantwoordelijkheid begint en eindigt.' },
+      { q: 'Hoe bepalen jullie de maandprijs?', a: 'We kijken naar het werk dat je wilt overdragen, het volume en de complexiteit. Je ontvangt binnen twee werkdagen een eerste indicatie.', price: true },
     ],
-    alle: { href: '/hoe-het-werkt', label: 'Bekijk alle veelgestelde vragen' },
+    alle: { href: '/hoe-het-werkt#faq', label: 'Bekijk alle veelgestelde vragen' },
   },
   eind: {
     label: 'Persoonlijk kennismaken',

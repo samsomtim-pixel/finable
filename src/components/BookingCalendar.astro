@@ -11,7 +11,7 @@ const copy = lang === 'en'
       duration: '30 minutes · Online',
       portraitAlt: 'Tim Samsom, founder of Finable',
       calendarLabel: 'Pick a date and time for your call with Tim',
-      direct: 'Choose a time in Calendly',
+      direct: 'Choose a time with Tim',
       confirmation: "No obligations. You'll receive a confirmation by email.",
     }
   : {
@@ -20,7 +20,7 @@ const copy = lang === 'en'
       duration: '30 minuten · vrijblijvend',
       portraitAlt: 'Tim Samsom, oprichter van Finable',
       calendarLabel: 'Kies een datum en tijd voor je gesprek met Tim',
-      direct: 'Kies een tijd in Calendly',
+      direct: 'Kies een tijd met Tim',
       confirmation: 'Geen verplichtingen. Je ontvangt een bevestiging per e-mail.',
     };
 
@@ -52,7 +52,7 @@ const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffff
 </div>
 
 <style>
-  .book-card{--terracotta-text:var(--terracotta);background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,34px);min-width:0}
+  .book-card{color:var(--navy);--terracotta-text:var(--terracotta);background:var(--white);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,34px);min-width:0}
   .book-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-bottom:24px}
   .book-intro .lbl{margin-bottom:12px}
   .book-intro h2{font-size:clamp(22px,2.4vw,28px);line-height:1.14;margin-bottom:8px}
@@ -69,13 +69,16 @@ const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffff
 </style>
 
 <script>
-  import { hasConsent, language, onConsentChange, trackOnce, utmParams } from '../scripts/analytics';
+  import { bookingAudience } from '../lib/booking';
+  import { captureAttribution, hasConsent, language, onConsentChange, trackOnce, utmParams } from '../scripts/analytics';
 
   const region = document.querySelector<HTMLElement>('[data-booking-calendar]');
   const widget = region?.querySelector<HTMLElement>('[data-calendly]');
   const direct = region?.querySelector<HTMLAnchorElement>('[data-calendly-direct]');
 
   if (region && widget && direct) {
+    const audience = bookingAudience(new URL(location.href));
+    captureAttribution();
     const directUrl = direct.href;
     const embedUrl = widget.dataset.url!;
     const calendlyOrigin = new URL(directUrl).origin;
@@ -85,7 +88,12 @@ const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffff
 
     const attributedUrl = (base: string) => {
       const url = new URL(base);
+      if (hasConsent('analytics') !== true) return url;
       for (const [key, value] of Object.entries(utmParams())) url.searchParams.set(key, value);
+      // A direct link opens Calendly outside the site. Keep the topic identifiable there.
+      if (audience !== 'bedrijf' && !url.searchParams.has('utm_content')) {
+        url.searchParams.set('utm_content', 'finable_' + audience);
+      }
       return url;
     };
 
@@ -117,7 +125,7 @@ const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffff
     direct.addEventListener('click', updateDirectUrl);
     updateLayout();
     new ResizeObserver(updateLayout).observe(region);
-    onConsentChange(updateEmbedUrl);
+    onConsentChange(() => { updateDirectUrl(); updateEmbedUrl(); });
 
     type CalendlyMessage = { event?: string; payload?: { height?: string } };
     window.addEventListener('message', (event: MessageEvent<CalendlyMessage | null>) => {
@@ -132,7 +140,7 @@ const embedUrl = `${calendlyUrl}?hide_event_type_details=1&background_color=ffff
       }
       if (event.data?.event === 'calendly.event_scheduled') {
         trackOnce('book_call_complete', 'book_call_complete', {
-          booking_provider: 'calendly', booking_type: '30min', language: language(), page_path: location.pathname,
+          booking_provider: 'calendly', booking_audience: audience, booking_type: '30min', language: language(), page_path: location.pathname,
         });
       }
     });

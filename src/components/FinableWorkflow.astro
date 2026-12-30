@@ -1,0 +1,168 @@
+---
+import { langOf } from '../lib/i18n';
+import FinanceContact from './FinanceContact.astro';
+const en = langOf(Astro.url.pathname) === 'en';
+const handover = en ? [
+  ['Walk through your last close', 'Tim looks at the work you already do, the systems you use and where things slow down.'],
+  ['Agree on tasks and fees', 'We record what our team will deliver, who checks the work, what needs your approval and the fixed monthly fee.'],
+  ['Set up the handover', 'We agree on access, go through the first files together and record how to handle exceptions.'],
+] : [
+  ['Je laatste afsluiting bekijken', 'Tim kijkt met je mee. Wie doet het werk, welke systemen gebruik je en waar loopt de afsluiting vast?'],
+  ['Werk en prijs afspreken', 'We leggen vast wat ons team oplevert, wie controleert, waar jij akkoord op geeft en welke vaste maandprijs daarbij hoort.'],
+  ['Het werk overdragen', 'We regelen de afgesproken toegang, lopen samen de eerste dossiers door en leggen vast hoe we omgaan met uitzonderingen.'],
+];
+const close = en ? [
+  ['Execute', 'Your team enters the invoices and bank transactions. One invoice covers a software subscription for the entire calendar year.'],
+  ['Close', 'Finable reconciles the bank and the agreed balance sheet accounts. The team spots that the entire subscription was charged to January.'],
+  ['Review', 'We check the contract dates and the agreed accounting policy. In this example, the cost is spread equally over twelve months.'],
+  ['Report', 'The close file shows the proposed adjustment and the remaining prepaid balance. The invoice and calculation support the entry.'],
+  ['Discuss', 'Tim walks you through the effect on January’s result. You approve the adjustment before the team posts it.'],
+] : [
+  ['Uitvoeren', 'Je team boekt de facturen en bankmutaties. Eén factuur gaat over een softwareabonnement voor het hele kalenderjaar.'],
+  ['Afsluiten', 'Finable sluit de bank en de afgesproken balansrekeningen aan. Het team ziet dat het hele abonnement als kosten in januari is geboekt.'],
+  ['Controleren', 'We controleren de looptijd op het contract en de afspraken over de verwerking. In dit voorbeeld verdelen we de kosten gelijk over twaalf maanden.'],
+  ['Rapporteren', 'In het maanddossier staan de voorgestelde correctie en het vooruitbetaalde bedrag, met de factuur en de berekening erbij.'],
+  ['Bespreken', 'Tim legt uit wat er verandert in het resultaat van januari. Jij geeft akkoord voordat het team de correctie boekt.'],
+];
+const file = en ? [
+  ['Invoice for January to December', '€1,200'],
+  ['Expense for January', '€100'],
+  ['Prepayment for February to December', '€1,100'],
+] : [
+  ['Factuur januari t/m december', '€ 1.200'],
+  ['Kosten in januari', '€ 100'],
+  ['Vooruitbetaald voor februari t/m december', '€ 1.100'],
+];
+const questions = en ? [
+  ['Can we keep our accounting software?', 'Where possible, our team works in the systems you already use. We discuss any changes with you before making them.'],
+  ['Who gets access to our financial data?', 'Before we start, we agree which people need access to which systems and information for their tasks. We also document the arrangements for data processing, reviews and approvals.'],
+  ['Can we change the work you do later?', 'Yes. For example, you can add management reporting or bring bookkeeping back in-house. We agree on any changes to responsibilities and the monthly fee in advance.'],
+  ['What if we want to bring finance back in-house?', 'Before we start, we document where records are kept, which exports are available, how the handover works and what notice period applies.'],
+] : [
+  ['Kunnen we ons boekhoudpakket houden?', 'Waar mogelijk werkt ons team in de systemen die jullie al gebruiken. Als een aanpassing nodig lijkt, bespreken we die eerst met je.'],
+  ['Wie krijgt toegang tot onze financiële gegevens?', 'Vóór de start bepalen we per taak wie toegang nodig heeft tot welke systemen en informatie. We leggen ook de afspraken over gegevensverwerking, controle en goedkeuring vast.'],
+  ['Kunnen we later meer of minder werk overdragen?', 'Ja. Je kunt bijvoorbeeld managementrapportages toevoegen of de boekhouding weer zelf doen. We bespreken vooraf wat dit verandert aan de taakverdeling en de maandprijs.'],
+  ['Wat als we finance weer intern willen organiseren?', 'We leggen vóór de start vast waar de administratie staat, welke exports beschikbaar zijn, hoe de overdracht werkt en welke opzegtermijn geldt.'],
+];
+---
+<main>
+  <section class="hero-navy">
+    <div class="wrap workflow-hero">
+      <div>
+        <div class="lbl">{en ? 'How Finable works' : 'Zo werkt Finable'}</div>
+        <h1>{en ? 'From the first call' : 'Van kennismaking'} <span class="em">{en ? 'to your first close.' : 'tot je eerste maandafsluiting.'}</span></h1>
+        <p>{en
+          ? 'You decide where we start. If your bookkeeping runs smoothly, your team can keep it. We can take care of the close and flag anything that needs a decision.'
+          : 'Jij bepaalt waar we beginnen. Loopt de boekhouding goed? Dan kan je team die blijven doen. Wij kunnen de maand afsluiten en de punten voorleggen waarover jij beslist.'}</p>
+        <a href="#maandvoorbeeld">{en ? 'See a month-end example' : 'Bekijk een voorbeeld van de maandafsluiting'} ↓</a>
+      </div>
+      <ol class="handover">
+        {handover.map(([title, detail], i) => (
+          <li><span aria-hidden="true">0{i + 1}</span><div><h2>{title}</h2><p>{detail}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="maandvoorbeeld" class="wrap close-example" aria-labelledby="example-heading">
+    <div class="lbl">{en ? 'Month-end close · worked example' : 'Maandafsluiting · rekenvoorbeeld'}</div>
+    <h2 id="example-heading">{en ? 'How much of an annual invoice belongs in January?' : 'Een jaarfactuur in januari. Wat hoort bij deze maand?'}</h2>
+    <div class="close-grid">
+      <ol class="cycle">
+        {close.map(([title, detail]) => <li><h3>{title}</h3><p>{detail}</p></li>)}
+      </ol>
+      <div>
+        <figure>
+          <figcaption>
+            <span class="lbl">{en ? 'Sample close file' : 'Voorbeeld maanddossier'}</span>
+            <strong>{en ? 'January · software' : 'Januari · software'}</strong>
+          </figcaption>
+          <dl>
+            {file.map(([label, amount]) => <div><dt>{label}</dt><dd>{amount}</dd></div>)}
+          </dl>
+          <small>{en ? 'Illustrative amounts, excluding VAT.' : 'Fictieve bedragen, exclusief btw.'}</small>
+          <div class="effect">
+            <h3>{en ? 'Effect on the result' : 'Effect op het resultaat'}</h3>
+            <p>{en
+              ? 'The adjustment improves January’s result by €1,100. The payment stays the same.'
+              : 'Na de correctie valt het resultaat van januari € 1.100 hoger uit. Het betaalde bedrag blijft gelijk.'}</p>
+          </div>
+          <p class="approval"><span aria-hidden="true"></span>{en ? 'Awaiting your approval' : 'Wacht op jouw akkoord'}</p>
+        </figure>
+        <p class="note">{en
+          ? 'In this example, you approve the adjustment. We agree who can approve each type of entry before we start.'
+          : 'In dit voorbeeld geef jij akkoord op de correctie. Wie welke boekingen mag goedkeuren, spreken we vooraf af.'}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="links">
+    <div class="wrap routes">
+      <h2>{en ? 'What would you like to hand over?' : 'Wat wil je overdragen?'}</h2>
+      <div>
+        <a href={en ? '/en/finance-team#team' : '/aanpak#team'}>{en ? 'Meet the team and see who reviews the work' : 'Bekijk wie het werk uitvoert en controleert'} →</a>
+        <a href={en ? '/en/finance-outsourcing' : '/finance-uitbesteden'}>{en ? 'Explore tasks you can outsource' : 'Bekijk welk werk je kunt uitbesteden'} →</a>
+      </div>
+    </div>
+  </section>
+
+  <FinanceContact
+    questions={questions}
+    heading={en ? 'How did your last close go?' : 'Hoe ging je laatste maandafsluiting?'}
+    description={en ? 'Tell Tim which tasks took the most time. Together you can work out which part to hand over first.' : 'Vertel Tim welke taken de meeste tijd kostten. Samen bekijken jullie welk onderdeel je als eerste zou kunnen overdragen.'}
+  />
+</main>
+
+<style>
+  .hero-navy{background:var(--navy)}
+  .wrap.workflow-hero,.wrap.close-example,.wrap.routes{padding-block:clamp(44px,6vw,76px)}
+  .workflow-hero,.close-grid,.routes{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,86px)}
+  .workflow-hero{align-items:center}
+  h1{font-size:clamp(38px,4.7vw,62px);line-height:1.05;margin:20px 0 22px;text-wrap:balance}
+  .workflow-hero p{color:var(--on-dark-secondary);font-size:clamp(16px,1.55vw,19px);max-width:48ch;text-wrap:pretty}
+  .workflow-hero a,.routes a{display:inline-block;font-weight:600}
+  .workflow-hero a{margin-top:20px}
+  ol{list-style:none}
+  .handover li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;border-top:1px solid var(--on-dark-line);padding:20px 0}
+  .handover li:last-child{padding-bottom:0}
+  .handover span{font-size:14px;color:var(--terracotta-text);font-weight:600;letter-spacing:.08em}
+  .handover h2{color:var(--warm-white);font-size:clamp(21px,2vw,25px)}
+  .handover p{font-size:15px;line-height:1.55;margin-top:8px}
+  .close-example h2,.routes h2{font-size:clamp(26px,3.3vw,42px);line-height:1.12;text-wrap:balance}
+  .close-example h2{max-width:30ch;margin:16px 0 clamp(32px,4vw,48px)}
+  .cycle li{position:relative;padding-left:28px}
+  .cycle li+li{margin-top:24px}
+  .cycle li::before{content:'';position:absolute;left:1px;top:7px;background:var(--terracotta);width:10px;height:10px;border-radius:50%}
+  .cycle li:not(:last-child)::after{content:'';position:absolute;top:23px;left:5px;width:2px;bottom:-16px;background:var(--line)}
+  h3{font-size:22px;line-height:1.2;margin-bottom:6px}
+  .cycle p,.effect p,.note{color:var(--body);text-wrap:pretty}
+  figure{border:1px solid var(--line);border-top:4px solid var(--navy);box-shadow:0 12px 32px rgb(27 58 92 / 7%);border-radius:4px 4px 14px 14px;padding:clamp(20px,3vw,36px)}
+  figcaption strong{display:block;font-size:clamp(21px,2vw,26px);margin-top:4px}
+  dl{margin:18px 0 10px}
+  dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  dl div:last-child{border-bottom:1px solid var(--line)}
+  dt{font-size:15px;color:var(--body);line-height:1.5}
+  dd{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.45}
+  small,.note{font-size:14px;color:var(--body)}
+  .effect{margin-block:24px 18px}
+  .effect h3{font-size:19px}
+  .approval{display:flex;align-items:center;gap:10px;color:var(--terracotta);font-size:14px;font-weight:600}
+  .approval span{width:9px;height:9px;border-radius:50%;background:currentColor}
+  .note{margin-top:20px}
+  .links{background:var(--section)}
+  .wrap.routes{padding-block:clamp(32px,4vw,54px);align-items:center}
+  .routes div{display:grid;justify-items:start;gap:10px}
+  @media(max-width:850px){
+    .workflow-hero,.close-grid,.routes{grid-template-columns:1fr}
+    .handover p{max-width:62ch}
+    .close-example h2{max-width:34ch}
+    .routes div{gap:0}
+    .routes a{padding-block:10px}
+    .workflow-hero a{margin-top:6px}
+  }
+  @media(max-width:400px){
+    .handover li{gap:12px}
+    dt{font-size:14px}
+    dd{font-size:15px}
+  }
+</style>
