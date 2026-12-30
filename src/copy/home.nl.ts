@@ -34,6 +34,7 @@ export const nl: HomeCopy = {
     label: 'Een voorbeeld',
     title: 'Je boekhouder blijft. Wij sluiten de maand af.',
     body: 'Je kunt met één onderdeel beginnen. Samen bepalen we vooraf welke rekeningen we controleren en wanneer je het dossier ontvangt.',
+    work: { href: '/finance-uitbesteden#werkpakketten', label: 'Bekijk welke financiële werkzaamheden je kunt uitbesteden' },
     steps: [
       ['Je boekhouder', 'Verwerkt de facturen en bankmutaties in je eigen pakket.'],
       ['Finable', 'Sluit de bank en de afgesproken balansrekeningen aan. We zoeken verschillen uit en lichten ze toe.'],
