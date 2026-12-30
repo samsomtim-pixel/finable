@@ -16,7 +16,7 @@ const herkenning = [
 
 const capabilities = [
   {
-    t: 'Day-to-day finance',
+    t: 'Day-to-day bookkeeping',
     items: ['Processing and coding purchase invoices', 'Processing sales invoices', 'Posting bank and credit card transactions', 'Processing expense claims', 'Listing outstanding customer invoices', 'Maintaining bookkeeping records'],
   },
   {
@@ -41,7 +41,7 @@ const faq = [
 <Layout
   title="Outsourced Bookkeeping for Dutch Accounting Firms | Finable"
   breadcrumbs={[{ name: 'Home', path: '/en' }, { name: 'Dutch bookkeeping and accounting firms' }]}
-  description="Extra capacity for Dutch accounting firms. Finable helps with recurring bookkeeping, backlogs, month-end close and working papers for year-end."
+  description="Outsource client bookkeeping for your accounting firm in the Netherlands. Start with one client and retain responsibility for client contact and final sign-off."
 >
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
 
@@ -52,7 +52,7 @@ const faq = [
       <div class="vb-hero-copy">
         <div class="lbl" style="margin-bottom:18px">For bookkeeping and accounting firms in the Netherlands</div>
         <h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin-bottom:20px;text-wrap:balance">Serve more clients <span class="em">with your current team.</span></h1>
-        <p style="font-size:clamp(17px,1.7vw,20px);color:var(--on-dark-secondary);max-width:640px;text-wrap:pretty">Finable processes invoices, reconciles bank accounts and prepares the month-end close. Your firm keeps the client relationship and final sign-off.</p>
+        <p style="font-size:clamp(17px,1.7vw,20px);color:var(--on-dark-secondary);max-width:640px;text-wrap:pretty">Finable records invoices and reconciles bank accounts for your clients. Your team has more time to advise them and stays in charge of client communication and final sign-off.</p>
         <div class="vb-hero-cta">
           <Button href={booking}>Discuss a pilot with Tim &rarr;</Button>
           <a href="#pilot-dossier" class="vb-hero-alt" data-cta="pilot_dossier">View sample working papers &darr;</a>
@@ -71,7 +71,7 @@ const faq = [
           </li>
           <li>
             <strong>Your firm signs off</strong>
-            <p>You review the file and tell us what could work better.</p>
+            <p>You check the reconciliations, resolve any outstanding questions with your client and sign off.</p>
           </li>
         </ol>
       </div>
@@ -115,7 +115,7 @@ const faq = [
   </section>
 
   <section class="wrap vb-block" id="work-you-can-outsource">
-    <h2>What can you hand over to Finable?</h2>
+    <h2>Which bookkeeping tasks can you outsource for each client?</h2>
     <div class="vb-caps">
       {capabilities.map((c) => (
         <div class="vb-cap">
