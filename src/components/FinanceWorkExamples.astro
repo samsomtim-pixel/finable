@@ -4,33 +4,36 @@ const en = langOf(Astro.url.pathname) === 'en';
 const examples = en ? [
   {
     title: 'Month-end close only',
-    work: 'Finable reconciles the bank and the agreed balance sheet accounts.',
-    output: 'A monthly close file with reconciliations and open items.',
-    team: 'Your team keeps the books up to date and decides how to resolve open items.'
+    work: 'We reconcile the bank and the four balance sheet accounts. We check any differences against the underlying invoices.',
+    output: 'A close file with supporting documents, proposed corrections and an owner for each open item.',
+    team: 'Your bookkeeper continues to record transactions. You approve any corrections.'
   },
   {
     title: 'Invoices, month-end close and reporting',
-    work: 'Finable also processes supplier invoices, prepares payment proposals and explains variances.',
+    work: 'We also record all 200 invoices, prepare a payment list and explain where costs differ from your budget.',
     output: 'A close file, payment proposals and a management report with commentary.',
-    team: 'Your team approves payments and decides how to act on the figures.'
+    team: 'Your bookkeeper still records bank transactions. You approve corrections and release payments.'
   }
 ] : [
   {
     title: 'Alleen de maandafsluiting',
-    work: 'Finable sluit de bank en de afgesproken balansrekeningen aan.',
-    output: 'Een maandelijks afsluitdossier met de aansluitingen en openstaande verschillen.',
-    team: 'Je team houdt de boekhouding bij en beslist hoe je openstaande punten afhandelt.'
+    work: 'We sluiten de bank en de vier balansrekeningen aan. Bij verschillen zoeken we de bijbehorende facturen erbij.',
+    output: 'Een maanddossier met de onderbouwing, voorgestelde correcties en per open punt wie het oppakt.',
+    team: 'Je boekhouder verwerkt de facturen en bankmutaties. Jij keurt de correcties goed.'
   },
   {
     title: 'Facturen, afsluiting en rapportage',
-    work: 'Finable verwerkt daarnaast inkoopfacturen, zet betaalvoorstellen klaar en verklaart afwijkingen.',
+    work: 'We boeken ook de 200 inkoopfacturen, zetten betalingen klaar en leggen uit waar de kosten afwijken van je begroting.',
     output: 'Een afsluitdossier, betaalvoorstellen en een managementrapportage met toelichting.',
-    team: 'Je keurt betalingen goed en beslist welke acties je aan de cijfers verbindt.'
+    team: 'Je boekhouder verwerkt de bankmutaties. Jij keurt correcties en betalingen goed.'
   }
 ];
 ---
 <section id="werkpakketten" class="wrap examples" aria-labelledby="examples-title">
-  <h2 id="examples-title">{en ? 'Two ways to divide the work' : 'Twee voorbeelden van werkpakketten'}</h2>
+  <h2 id="examples-title">{en ? 'Two ways to split the work for a Dutch BV' : 'Financiële administratie uitbesteden met je eigen boekhouder'}</h2>
+  <p class="situation">{en
+    ? 'Imagine your Dutch BV receives 200 supplier invoices a month. Your bookkeeper records the invoices and bank transactions. You want someone to check four balance sheet accounts and explain any differences before you close the month.'
+    : 'Stel, je bv ontvangt 200 inkoopfacturen per maand. Je boekhouder verwerkt de facturen en bankmutaties. Voor je de maand afsluit, wil je weten of vier balansrekeningen kloppen en waar eventuele verschillen vandaan komen.'}</p>
   <div class="examples-grid">
     {examples.map(({title, work, output, team}) => (
       <article>
@@ -43,6 +46,11 @@ const examples = en ? [
       </article>
     ))}
   </div>
+  <p class="file-link">
+    <a data-cta="close_example" href={en ? '/en/how-it-works#maandvoorbeeld' : '/hoe-het-werkt#maandvoorbeeld'}>
+      {en ? 'See how a €1,200 software invoice appears in the January close' : 'Bekijk hoe een softwarefactuur van € 1.200 in het maanddossier komt'}&nbsp;&rarr;
+    </a>
+  </p>
   <div class="example-links">
     <a href={en ? '/en/estimate' : '/indicatie'}>{en ? 'Request a price estimate' : 'Vraag een prijsindicatie aan'} &rarr;</a>
     <a data-cta="work_pricing" href={en ? '#pricing' : '#prijs'}>{en ? 'How we calculate your monthly fee' : 'Zo bepalen we de maandprijs'} &rarr;</a>
@@ -51,7 +59,9 @@ const examples = en ? [
 </section>
 <style>
   .examples { padding-block: clamp(36px, 5vw, 64px); scroll-margin-top: 5rem; }
-  h2 { font-size: clamp(26px, 3.2vw, 40px); text-wrap: balance; margin-bottom: 30px; }
+  h2 { font-size: clamp(26px, 3.2vw, 40px); text-wrap: balance; margin-bottom: 14px; }
+  .situation { max-width: 76ch; margin-bottom: 28px; }
+  .file-link { margin-top: 24px; color: var(--navy); }
   .examples-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 68px); }
   article { border-top: 2px solid var(--terracotta); padding-top: 20px; }
   h3 { font-size: clamp(21px, 2.2vw, 26px); text-wrap: balance; line-height: 1.24; margin-bottom: 12px; }

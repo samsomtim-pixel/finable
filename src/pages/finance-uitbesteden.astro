@@ -19,7 +19,7 @@ import FinancePricingActions from '../components/FinancePricingActions.astro';
 import Button from '../components/Button.astro';
 
 const pageLinks = [
-  { href: '#werkpakketten', label: 'Twee voorbeelden van werkpakketten' },
+  { href: '#werkpakketten', label: 'Twee manieren om de administratie te verdelen' },
   { href: '#werkzaamheden', label: 'Wat je kunt uitbesteden' },
   { href: '#verantwoordelijkheden', label: 'Wie controleert en beslist' },
   { href: '#overdracht', label: 'Hoe de overdracht werkt' },
@@ -89,7 +89,7 @@ const prijsfactoren = [
 const faq = [
   {
     q: 'Wat betekent finance uitbesteden?',
-    a: 'Dat je financewerk structureel door een externe partij laat uitvoeren in plaats van door eigen medewerkers. Dat kan alleen de administratie zijn, maar ook een breder deel van de finance-functie: dagelijkse finance, maandafsluiting, controlling en rapportage. Wat je uitbesteedt, bepaal je zelf.',
+    a: 'Bij finance outsourcing laat je een extern team terugkerend financieel werk doen. Je kunt je eigen boekhouder houden en alleen de maandafsluiting uitbesteden. Of je draagt ook de verwerking van facturen en de rapportage over.',
   },
   {
     q: 'Welke financewerkzaamheden kan ik uitbesteden?',
@@ -97,7 +97,7 @@ const faq = [
   },
   {
     q: 'Is finance uitbesteden hetzelfde als boekhouding uitbesteden?',
-    a: 'Nee. Boekhouding uitbesteden dekt het vastleggen en verwerken. De finance-functie is breder: daar horen ook de afsluiting, de controle op de cijfers, de rapportage en het gesprek daarover bij. Het eerste is vaak al geregeld; het tweede blijft makkelijk liggen.',
+    a: 'Boekhouding gaat over het vastleggen van transacties. Bij de maandafsluiting controleren we ook of bedragen in de juiste periode staan. In de rapportage lees je bijvoorbeeld waarom de kosten hoger zijn dan begroot.',
   },
   {
     q: 'Vervangt Finable mijn boekhouder of accountant?',
@@ -113,7 +113,7 @@ const faq = [
   },
   {
     q: 'Wat kost finance uitbesteden?',
-    a: 'De maandprijs wordt bepaald door het werk dat Finable overneemt en de omvang en complexiteit daarvan: de werkzaamheden binnen de samenwerking, het volume dat verwerkt moet worden en de complexiteit rondom afsluiting, controlling en rapportage. Omzet gebruiken we niet als maatstaf. Eerst bepalen we de scope, daarna volgt een vaste maandprijs.',
+    a: 'Vooraf spreken we een vaste maandprijs af. We kijken naar het aantal facturen, de administraties en de controles en rapportages die je nodig hebt. Je omzet bepaalt de prijs niet.',
   },
   {
     q: 'Wanneer is uitbesteden interessanter dan een controller aannemen?',
@@ -289,7 +289,7 @@ const faq = [
           <div class="lbl" style="margin-bottom:18px">Prijs</div>
           <h2 id="fu-prijs-title" class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wat kost finance uitbesteden?</h2>
         </div>
-        <p class="fu-head-p">We bepalen de vaste maandprijs vooraf op basis van het werk dat je overdraagt, het volume en de complexiteit.</p>
+        <p class="fu-head-p">In het <a href="#werkpakketten" data-cta="pricing_work_examples">voorbeeld met 200 inkoopfacturen</a> boekt je boekhouder die facturen zelf of neemt Finable dat over. In het eerste geval spreken we een vaste maandprijs af voor de afsluiting. In het tweede vallen ook de factuurverwerking, betaalvoorstellen en rapportage onder de afgesproken maandprijs.</p>
       </div>
       <div class="fu-prijs">
         {prijsfactoren.map((p) => (
@@ -419,6 +419,7 @@ const faq = [
   .fu-case-q{font-family:'Playfair Display',serif;font-size:clamp(23px,2.8vw,34px);color:var(--navy);line-height:1.2;margin-bottom:20px;text-wrap:balance}
 
   /* Prijsfactoren. */
+  #prijs .fu-head-p a{font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:.2em}
   .fu-prijs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.2vw,32px)}
   .fu-prijs>div{border-top:2px solid var(--terracotta);padding-top:16px}
   .fu-prijs-t{font-family:'Playfair Display',Georgia,serif;font-size:18px;color:var(--navy);margin-bottom:8px}
