@@ -73,6 +73,7 @@ export const language = (): 'nl' | 'en' => (document.documentElement.lang === 'e
  * geweigerde parameters verdwijnen stil (en worden in debugmodus gemeld).
  */
 export function trackEvent(eventName: string, parameters: Params = {}): void {
+  if (document.documentElement.dataset.finableAnalytics === 'excluded') return;
   const name = normaliseKey(eventName);
   if (!name) return;
   const payload: Record<string, unknown> = { event: name };

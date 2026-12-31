@@ -24,6 +24,7 @@ const lang = langOf(path);
 const alt = hreflang ? alternatePair(path) : undefined;
 const canonical = absolute(path, site);
 const ogImage = new URL('/og.png', site).href;
+const isAnalyticsTestEnvironment = !import.meta.env.PROD || process.env.VERCEL_ENV === 'preview';
 // Organization-schema met uitsluitend geverifieerde gegevens (geen reviews, aantallen, prijzen of oprichtingsdatum).
 const organization = {
   '@context': 'https://schema.org',
@@ -81,6 +82,49 @@ const articleSchema = article
   <script define:vars={{ lang }}>
     window.ckySettings = { ...window.ckySettings, documentLang: lang };
   </script>
+  <!-- Set the exclusion before GTM can run consent initialization or send its first event. -->
+  <script define:vars={{ isAnalyticsTestEnvironment }}>
+    const url = new URL(window.location.href);
+    const preference = url.searchParams.get('finable_internal');
+    const changedPreference = preference === '1' || preference === '0';
+    const qaLanding = url.searchParams.get('utm_source') === 'finable_qa' &&
+      url.searchParams.get('utm_medium') === 'test';
+    const browserKey = 'finable_analytics_internal';
+    const sessionKey = 'finable_analytics_qa';
+    let internalBrowser = preference === '1';
+    let qaSession = qaLanding;
+
+    try {
+      if (preference === '1') {
+        localStorage.setItem(browserKey, '1');
+      } else if (preference === '0') {
+        localStorage.removeItem(browserKey);
+      } else {
+        internalBrowser = localStorage.getItem(browserKey) === '1';
+      }
+    } catch { /* The preference still applies to this page if storage is unavailable. */ }
+
+    try {
+      if (preference === '0') {
+        sessionStorage.removeItem(sessionKey);
+      } else if (qaLanding) {
+        sessionStorage.setItem(sessionKey, '1');
+      } else {
+        qaSession = sessionStorage.getItem(sessionKey) === '1';
+      }
+    } catch { /* A marked QA landing still stays untracked. */ }
+
+    if (isAnalyticsTestEnvironment || changedPreference || internalBrowser || qaSession) {
+      document.documentElement.dataset.finableAnalytics = 'excluded';
+      window['ga-disable-G-MMC5Q1PWZN'] = true;
+    }
+
+    if (changedPreference) {
+      // Avoid copying the browser-only setting when sharing a page URL.
+      url.searchParams.delete('finable_internal');
+      window.history.replaceState(window.history.state, '', url.href);
+    }
+  </script>
   <!-- Google Tag Manager -->
   <script is:inline>
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -130,6 +174,7 @@ const articleSchema = article
           (window.vaq = window.vaq || []).push(arguments);
         };
         window.va('beforeSend', (event) => {
+          if (document.documentElement.dataset.finableAnalytics === 'excluded') return null;
           const url = new URL(event.url, window.location.origin);
           url.search = '';
           url.hash = '';
