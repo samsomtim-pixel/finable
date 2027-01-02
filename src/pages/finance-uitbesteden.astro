@@ -23,7 +23,7 @@ const pageLinks = [
   { href: '#werkzaamheden', label: 'Wat je kunt uitbesteden' },
   { href: '#verantwoordelijkheden', label: 'Wie controleert en beslist' },
   { href: '#overdracht', label: 'Hoe de overdracht werkt' },
-  { href: '#prijs', label: 'Hoe we de maandprijs bepalen' },
+  { href: '#prijs', label: 'Wat uitbesteden kost' },
 ];
 
 /** De vier werkstromen, met voorbeelden uit /aanpak en /hoe-het-werkt. */
@@ -130,8 +130,8 @@ const faq = [
 ];
 ---
 <Layout
-  title="Finance en financiële administratie uitbesteden · Finable"
-  description="Besteed je financiële administratie, maandafsluiting, controlling en rapportage uit. Eén vast team en een maandprijs op basis van het afgesproken werk."
+  title="Financiële administratie uitbesteden voor het mkb | Finable"
+  description="Financiële administratie uitbesteden voor je groeiende mkb-bedrijf? Bekijk wat Finable kan overnemen en hoe we je vaste maandprijs bepalen."
   breadcrumbs={[{ name: 'Finable', path: '/' }, { name: 'Finance uitbesteden' }]}
 >
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
@@ -144,7 +144,7 @@ const faq = [
     <div class="wrap" style="padding-top:56px;padding-bottom:72px">
       <div class="fu-hero">
         <div>
-          <div class="lbl" style="margin-bottom:26px">Finance uitbesteden</div>
+          <div class="lbl" style="margin-bottom:26px">Voor groeiende mkb-bedrijven</div>
           <h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.06;margin-bottom:26px">Je finance uitbesteden <span class="em">zonder de controle uit handen te geven.</span></h1>
           <p style="font-size:clamp(17px,1.7vw,20px);color:rgba(255,255,255,.78);max-width:520px;text-wrap:pretty">Besteed je financiële administratie, maandafsluiting, controlling en managementrapportage uit aan één vast team. Begin met één onderdeel, met een Nederlands aanspreekpunt en een vaste maandprijs voor het afgesproken werk.</p>
           <div class="fu-cta" data-cta-location="hero">
@@ -287,9 +287,9 @@ const faq = [
       <div class="fu-head">
         <div>
           <div class="lbl" style="margin-bottom:18px">Prijs</div>
-          <h2 id="fu-prijs-title" class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wat kost finance uitbesteden?</h2>
+          <h2 id="fu-prijs-title" class="fu-h2" style="font-size:clamp(26px,3.2vw,40px);text-wrap:balance">Wat kost het om je financiële administratie uit te besteden?</h2>
         </div>
-        <p class="fu-head-p">In het <a href="#werkpakketten" data-cta="pricing_work_examples">voorbeeld met 200 inkoopfacturen</a> boekt je boekhouder die facturen zelf of neemt Finable dat over. In het eerste geval spreken we een vaste maandprijs af voor de afsluiting. In het tweede vallen ook de factuurverwerking, betaalvoorstellen en rapportage onder de afgesproken maandprijs.</p>
+        <p class="fu-head-p">Je betaalt een vaste maandprijs voor het afgesproken werk. Die hangt af van wat je overdraagt, hoeveel facturen en bankmutaties je hebt en welke controles of rapportages je nodig hebt. Het <a href="#werkpakketten" data-cta="pricing_work_examples">voorbeeld met 200 inkoopfacturen</a> laat zien wat de prijs bepaalt als je alleen de maandafsluiting overdraagt of ook de factuurverwerking, betaalvoorstellen en rapportage.</p>
       </div>
       <div class="fu-prijs">
         {prijsfactoren.map((p) => (
