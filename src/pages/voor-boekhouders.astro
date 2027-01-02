@@ -11,7 +11,7 @@ const booking = bookingPath('nl', Astro.url.pathname);
 const herkenning = [
   { t: 'Je kantoor groeit', d: 'Je wilt nieuwe klanten aannemen. Draag de terugkerende boekingen over en houd tijd voor hun vragen.' },
   { t: 'Het werk stapelt zich op', d: 'Laat achterstallige boekingen en aansluitingen uitzoeken, zodat je team verder kan met de maandafsluiting.' },
-  { t: 'Een collega valt uit', d: 'Spreek af wie het werk opvangt tijdens afwezigheid of zolang een vacature openstaat.' },
+  { t: 'Een collega valt uit', d: 'Finable kan het boekhoudwerk tijdelijk opvangen als een collega afwezig is of een vacature openstaat. Spreek vooraf af welke administraties je overdraagt.' },
 ];
 
 const capabilities = [
@@ -39,8 +39,8 @@ const faq = [
 ];
 ---
 <Layout
-  title="Klantadministraties uitbesteden | Finable voor kantoren"
-  description="Boekhouding uitbesteden als administratie- of accountantskantoor? Begin met één klantadministratie. Je kantoor houdt het klantcontact en de eindcontrole."
+  title="Boekhoudwerk uitbesteden voor accountantskantoren | Finable"
+  description="Besteed als administratie- of accountantskantoor boekhoudwerk uit aan Finable. Begin met één klantadministratie en houd het klantcontact en de eindcontrole."
 >
 <div style="max-width:100%;overflow-x:hidden;background:var(--white)">
 
@@ -51,7 +51,7 @@ const faq = [
       <div class="vb-hero-copy">
         <div class="lbl" style="margin-bottom:18px">Voor administratie- en accountantskantoren</div>
         <h1 style="font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin-bottom:20px;text-wrap:balance">Meer klanten bedienen <span class="em">met je huidige team.</span></h1>
-        <p style="font-size:clamp(17px,1.7vw,20px);color:var(--on-dark-secondary);max-width:640px;text-wrap:pretty">Laat Finable de facturen en bankmutaties van je klanten boeken. Zo houdt je team meer tijd over voor advies. Het klantcontact en de eindcontrole blijven bij je kantoor.</p>
+        <p style="font-size:clamp(17px,1.7vw,20px);color:var(--on-dark-secondary);max-width:640px;text-wrap:pretty">Wil je uitvoerend boekhoudwerk uitbesteden? Begin met één klantadministratie. Finable boekt facturen en bankmutaties. Jouw kantoor houdt het klantcontact en doet de eindcontrole.</p>
         <div class="vb-hero-cta">
           <Button href={booking}>Bespreek een pilot met Tim &rarr;</Button>
           <a href="#pilot-dossier" class="vb-hero-alt" data-cta="pilot_dossier">Bekijk een voorbeelddossier &darr;</a>
@@ -100,7 +100,7 @@ const faq = [
 
   <section style="background:var(--section)">
     <div class="wrap vb-block">
-      <h2>Wanneer heeft je kantoor extra hulp nodig?</h2>
+      <h2>Wanneer helpt extra boekhoudcapaciteit?</h2>
       <div class="vb-rec">
         {herkenning.map((x) => (
           <div>
